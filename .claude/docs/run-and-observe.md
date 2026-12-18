@@ -24,8 +24,8 @@ three unattended ways to look, each answering a different question:
 | The `godot` MCP server (`run_project`, `get_debug_output`, `stop_project`) | What does the windowed run print: errors, warnings, the game's own `print`s? | Yes, no picture |
 | `.claude/scripts/godot-shot.sh` | What is on screen at frame N? | Yes, PNGs |
 
-The MCP server (Coding-Solo/godot-mcp, started by `.claude/scripts/godot-mcp.sh`
-from `.mcp.json`) takes no screenshot; `godot-shot.sh` does. Use all three for a
+The MCP server (Coding-Solo/godot-mcp, written into the game's `.mcp.json` by
+`setup/link.sh`) takes no screenshot; `godot-shot.sh` does. Use all three for a
 visible change.
 
 ## The procedure
@@ -94,8 +94,9 @@ then `get_viewport().get_texture().get_image().save_png(path)`, then
 
 `godot` is not always on the `PATH` (on macOS it is inside the `.app`, on Windows
 wherever it was unzipped). `bash .claude/scripts/godot-bin.sh` prints the binary
-it finds (`$GODOT`, `$GODOT_PATH`, the `PATH`, then the usual macOS app folders),
-and `godot-shot.sh` and `godot-mcp.sh` use it. `engine.path` in `project.yaml`, when
+it finds (`$GODOT`, `$GODOT_PATH`, the `PATH`, then where `setup/install-tools.sh` installs it on
+macOS, Linux and Windows),
+and `godot-shot.sh` and `setup/link.sh` (for `.mcp.json`) use it. `engine.path` in `project.yaml`, when
 set, is where the editor lives. Absence from the `PATH` is not absence of Godot:
 resolve it before concluding "no engine on this machine".
 

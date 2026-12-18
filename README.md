@@ -9,27 +9,39 @@ v1.3.0 (MIT), réduit à Godot seul et maintenu ici de façon indépendante.
 
 ## Utilisation dans un jeu
 
-Le toolkit ne s'utilise pas seul : un repo de jeu l'inclut comme sous-module.
+Le toolkit ne s'utilise pas seul : un repo de jeu l'inclut comme sous-module `toolkit/`,
+avec deux fichiers à sa racine, copiés depuis `setup/template/` :
+
+- `setup.sh` : le seul point d'entrée, identique sur macOS, Linux et Windows (Git Bash,
+  déjà requis par Claude Code sous Windows) : `bash setup.sh`.
+- `.toolkit.env` : les versions du jeu (`GODOT_FULL=4.7.2`, `GDUNIT_VERSION=v6.2.3`).
 
 ```bash
 git submodule add https://github.com/tienedev/godot-ai-toolkit.git toolkit
-bash toolkit/setup/link.sh        # relie .claude/, .mcp.json, copie project.yaml
+cp toolkit/setup/template/setup.sh toolkit/setup/template/.toolkit.env .
+bash setup.sh
 ```
 
-`setup/install-tools.sh <version>` installe ce qui manque sur la machine (Godot à la
-version exacte, vérifié par SHA-512 ; node, uv, jq via Homebrew sur macOS).
+`setup.sh` récupère le sous-module puis lance `setup/game-setup.sh`, qui :
 
-`setup/link.sh` crée dans le jeu un lien par skill, agent, règle, hook et script du
-toolkit. Le jeu peut ajouter ses propres skills à côté (dossiers réels) ; un fichier du
-jeu portant le même nom qu'un élément du toolkit a la priorité. Les liens sont commités
-dans le jeu : un `git clone --recurse-submodules` suffit pour que Claude Code les charge.
-Relancer `link.sh` après chaque mise à jour du toolkit (le `make toolkit-update` du jeu
-le fait).
+1. installe ce qui manque (`setup/install-tools.sh`) : Godot à la version exacte, sans
+   droits admin et vérifié par SHA-512 ; node, uv, jq, python via Homebrew (macOS),
+   winget/choco/scoop (Windows, plus `make`) ou les commandes à lancer (Linux) ;
+2. met les fichiers Claude Code du toolkit dans le jeu (`setup/link.sh`) : liens
+   symboliques sur macOS/Linux, copies sur Windows. Ils ne sont **jamais commités**
+   (exclus localement via `.git/info/exclude`) et sont régénérés à chaque `setup.sh` ;
+3. écrit `.mcp.json` pour cette machine (chemin de Godot, `cmd /c npx` sous Windows) ;
+4. installe gdUnit4, importe le projet Godot, puis affiche ce qui manque.
 
-Exemple complet : le repo [bajail](https://github.com/tienedev/bajail) et son `Makefile`.
+Le jeu peut ajouter ses propres skills et agents à côté (dossiers réels, commités). Pour
+remplacer un élément du toolkit par une version du jeu, lister son chemin
+(ex. `.claude/skills/cut`) dans `.claude/toolkit-overrides`. `bash setup.sh --doctor`
+dit ce qui manque sans rien changer.
 
-Plateformes : macOS et Linux. Sous Windows, les liens symboliques demandent le mode
-développeur et `git config core.symlinks true`.
+La CI du toolkit (`.github/workflows/selftest.yml`) rejoue cette installation sur macOS,
+Linux et Windows à chaque push, à partir de `setup/fixture-game/`.
+
+Exemple complet : le repo [bajail](https://github.com/tienedev/bajail).
 
 ## Ce qui est dedans
 
@@ -39,17 +51,17 @@ développeur et `git config core.symlinks true`.
 | `.claude/agents/` | 39 agents : directeurs (créa, technique, prod, art), leads, spécialistes, et 5 spécialistes Godot (GDScript, shaders, C#, GDExtension) |
 | `.claude/hooks/` | Garde-fous : messages de commit, JSON des données, lecture des gros docs, push sur branche protégée, notifications macOS/Linux |
 | `.claude/rules/` | Règles de code par dossier (`src/gameplay`, `src/ui`, `.tscn`, shaders, tests…) |
-| `.claude/scripts/` | Outils des skills, dont `godot-shot.sh` (captures d'écran), `godot-mcp.sh`, `godot-bin.sh`, `with-timeout.sh` |
+| `.claude/scripts/` | Outils des skills, dont `godot-shot.sh` (captures d'écran), `godot-bin.sh`, `with-timeout.sh` |
 | `.claude/genres/` | Fiches par genre, utilisées par `/prototype` pour poser les bonnes questions |
-| `.mcp.json` | Serveur MCP [godot-mcp](https://github.com/Coding-Solo/godot-mcp) (version épinglée dans `godot-mcp.sh`) |
+| `setup/` | Installation dans un jeu : `game-setup.sh`, `install-tools.sh`, `link.sh` (écrit aussi `.mcp.json` avec [godot-mcp](https://github.com/Coding-Solo/godot-mcp), version épinglée), `template/`, `fixture-game/` |
 | `project.yaml` | Modèle de configuration, copié une fois dans le jeu |
 | `studio-tests/` | Tests des skills et agents eux-mêmes (`/skill-test`, `/skill-improve`) |
 
 ## Voir le jeu tourner
 
 - **MCP `godot`** : `run_project`, `get_debug_output`, `stop_project`, `get_project_info`,
-  création de scènes et de nœuds. Lancé par `.claude/scripts/godot-mcp.sh`, qui trouve
-  Godot tout seul (`$GODOT`, `godot` dans le PATH, ou `/Applications/Godot*.app`).
+  création de scènes et de nœuds. Déclaré dans le `.mcp.json` que `setup/link.sh` écrit pour
+  chaque machine.
 - **Captures** : `bash .claude/scripts/godot-shot.sh res://scene.tscn <dossier> --at 1,30,60`
   enregistre des images précises via le Movie Maker de Godot (cadence fixe, donc
   reproductible ; `--all` pour toute une animation). Ouvre une fenêtre quelques secondes.

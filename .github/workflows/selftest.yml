@@ -1,0 +1,77 @@
+# Runs a game's setup on macOS, Linux and Windows, from a minimal fixture game
+# (setup/fixture-game) and the game template (setup/template): Godot download
+# and install, .claude/ linking (symlinks, or copies on Windows), .mcp.json,
+# gdUnit4 tests, the godot MCP server answering, and the session-start hook.
+#
+# Not covered: winget/Homebrew installs of node, uv and jq (the runners have
+# them, or setup-uv adds uv); Claude Code itself.
+name: selftest
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  setup:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: toolkit-src
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Build a game repo from the fixture and the template
+        run: |
+          cp -R toolkit-src/setup/fixture-game game
+          cp toolkit-src/setup/template/setup.sh toolkit-src/setup/template/.toolkit.env game/
+          mkdir game/toolkit
+          git -C toolkit-src archive HEAD | tar -x -C game/toolkit
+          cd game && git init -q && git config user.email ci@example.com && git config user.name ci
+
+      - name: bash setup.sh
+        working-directory: game
+        run: bash setup.sh
+
+      - name: Toolkit entries are in place and out of git
+        working-directory: game
+        run: |
+          bash toolkit/setup/link.sh --check
+          test -f .claude/skills/start/SKILL.md
+          test -f .claude/agents/godot-specialist.md
+          test -f .claude/settings.json
+          left=$(git status --porcelain -uall .claude | grep -v technical-preferences.md || true)
+          [ -z "$left" ] || { echo "toolkit files visible to git:"; echo "$left"; exit 1; }
+
+      - name: gdUnit4 tests run
+        working-directory: game
+        run: |
+          set -o pipefail
+          export MSYS2_ARG_CONV_EXCL="res://"
+          GODOT=$(GODOT_VERSION=4.7.2 bash toolkit/.claude/scripts/godot-bin.sh)
+          echo "Godot: $GODOT"
+          "$GODOT" --headless --path . -s -d --remote-debug tcp://127.0.0.1:0 \
+            res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests --ignoreHeadlessMode | tail -20
+
+      - name: The godot MCP server answers
+        working-directory: game
+        run: |
+          py=python3; $py --version >/dev/null 2>&1 || py=python
+          $py toolkit/setup/mcp-probe.py
+
+      - name: Hooks run
+        working-directory: game
+        run: echo '{}' | CLAUDE_PROJECT_DIR="$PWD" bash .claude/hooks/session-start.sh

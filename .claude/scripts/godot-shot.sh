@@ -74,9 +74,13 @@ rm -f "$OUT"/shot-*.png
 TMP=$(mktemp -d "${TMPDIR:-/tmp}/godot-shot.XXXXXX")
 LOG="$OUT/godot-shot.log"
 
+# A native Windows Godot (Git Bash) needs Windows paths, and res:// left alone.
+native() { if command -v cygpath >/dev/null 2>&1; then cygpath -w "$1"; else echo "$1"; fi; }
+export MSYS2_ARG_CONV_EXCL="res://"
+
 # --quit-after counts frames; one more than the last frame wanted.
-"$BIN" --path "$PROJECT" --resolution "$SIZE" --fixed-fps "$FPS" \
-  --write-movie "$TMP/f.png" --quit-after $(( LAST + 1 )) "$SCENE" >"$LOG" 2>&1
+"$BIN" --path "$(native "$PROJECT")" --resolution "$SIZE" --fixed-fps "$FPS" \
+  --write-movie "$(native "$TMP")/f.png" --quit-after $(( LAST + 1 )) "$SCENE" >"$LOG" 2>&1
 
 ls "$TMP"/f*.png >/dev/null 2>&1 || { echo "log	$LOG"; rm -rf "$TMP"; echo "Godot wrote no frame: see $LOG" >&2; exit 3; }
 

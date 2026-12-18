@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 — 2026-12-18
+
+- Windows (Git Bash) en plus de macOS et Linux : installation de Godot, outils via
+  winget/choco/scoop, copies au lieu de liens symboliques, `.mcp.json` avec `cmd /c npx`.
+- Les fichiers du toolkit ne sont plus commités dans le jeu : `setup.sh` les génère
+  (exclus localement de git). Remplacements explicites via `.claude/toolkit-overrides`.
+- `setup/game-setup.sh`, `setup/template/` (setup.sh, .toolkit.env), `setup/fixture-game/`,
+  `setup/mcp-probe.py`, CI `selftest` sur les trois systèmes.
+- `.mcp.json` et `godot-mcp.sh` retirés du toolkit : `.mcp.json` est généré par machine.
+
 ## 0.2.0 — 2026-12-18
 
 - `setup/install-tools.sh` : installe Godot (version exacte, SHA-512 vérifié), node, uv, jq.
