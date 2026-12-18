@@ -30,10 +30,9 @@ failures, or did not complete: [timeout | compile, parse or build error | no
 results file]) | NOT ASSESSED ([reason, e.g. zero tests executed, runner could
 not run]) | NOT RUN ([reason]) | WAIVED (qa.level: minimal — no game tests)]
 
-[Unity: one Status line per test platform — `EditMode:` and `PlayMode:`.]
-
-[WAIVED only:] **Build check**: [PASS — `[command]` exit 0 | FAIL — [reason] |
-NOT RUN — [commands.smoke and commands.build unset | executable not found]]
+**Parse check**: [PASS — `[command]` exit 0 | FAIL — [the PARSE FAIL lines] | NOT RUN — [reason]]
+**Boot check**: [PASS — `[command]` exit 0 | FAIL — [reason] | NOT RUN — [reason]]
+**Live run (godot MCP)**: [PASS | PASS WITH WARNINGS — [lines] | FAIL — [first error line] | NOT RUN — [reason]]
 
 [If FAIL, list failing tests:]
 - `[test name]` — [brief failure description from runner output]
@@ -107,19 +106,19 @@ Any platform with one or more FAIL checks contributes to the overall FAIL verdic
 **FAIL** if ANY of:
 - Automated test suite ran and reported one or more test failures
 - The automated suite did not complete: a timeout, a compile, parse or build
-  error, or no results file after the run (Phase 2 names each engine's form)
-- The build check (WAIVED path) failed: a non-zero exit, a timeout, or a Godot
-  `SCRIPT ERROR` or no-main-scene line
+  error (exit 1 or 105, Phase 2)
+- The parse check, the boot check or the live run reported FAIL: a
+  `PARSE FAIL`, a non-zero exit, a timeout, a `SCRIPT ERROR` or no-main-scene
+  line, or an error in the godot MCP debug output
 - Any Batch 1 (core stability) check returned FAIL
 - Any Batch 2 (primary sprint mechanic or regression check) returned FAIL
 
 **NOT ASSESSED** if ANY of:
 - The automated suite is **unconfirmed NOT RUN** — nobody has reported a result
-- The runner could not run (gdUnit4 103 or 104, gdUnit4 or the Unity Test
-  Framework not installed), or it ran and executed zero tests
-  (`No test cases found`, `testcasecount="0"`, `No automation tests matched`)
-- Unity Play Mode tests exist and are `PlayMode: NOT RUN`, unconfirmed — the
-  Edit Mode result does not cover them
+- The runner could not run (gdUnit4 103 or 104, gdUnit4 not installed), or it
+  ran and executed zero tests (`No test cases found`)
+- At the WAIVED level, the boot check and the live run are both NOT RUN — no
+  automated observation of the build exists
 - A Batch 1 or Batch 2 check could not be executed (no build, engine not
   configured, platform unavailable) as opposed to executing and failing —
   including a Batch 1 answer that the build was not launched this session
@@ -136,13 +135,16 @@ Any platform with one or more FAIL checks contributes to the overall FAIL verdic
   NOT RUN **and the person has confirmed the result from their local IDE or CI**
 - All Batch 1 and Batch 2 smoke checks PASS
 - At least one warning: a Logic/Integration story with MISSING test evidence,
-  a runner warning on a passing suite (gdUnit4 101 — orphan nodes leaked), or
+  a runner warning on a passing suite (gdUnit4 101 — orphan nodes leaked),
+  warning lines in the live run, a live run NOT RUN (godot MCP unavailable), or
   a NOT RUN suite the person confirmed
 
 **PASS** if ALL of:
 - Automated tests PASS, or WAIVED (`qa.level: minimal` and no game tests exist —
-  the build check, when `commands.smoke` or `commands.build` is set, and the
-  launch and critical-path batches below then carry the verdict)
+  the parse check, boot check, live run, and the launch and critical-path
+  batches below then carry the verdict)
+- Parse check, boot check and live run PASS (a parse check NOT RUN because the
+  code root holds no `.gd` file is fine)
 - All smoke checks in all batches PASS or N/A
 - No MISSING test evidence entries
 

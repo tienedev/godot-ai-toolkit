@@ -10,28 +10,29 @@ After setup is complete, output:
 ```
 Engine Setup Complete
 =====================
-Engine:          [name] [version]
-Language:        [GDScript | C# | GDScript + C# | C# | C++ + Blueprint | Blueprint + C++ | TypeScript]
+Engine:          Godot [version]
+Language:        [GDScript | C# | GDScript + C#][ + GDExtension (C++)]
 Knowledge Risk:  [LOW/MEDIUM/HIGH]
 Reference Docs:  [created/skipped]
 CLAUDE.md:       [updated]
 Tech Prefs:      [created/updated]
 project.yaml:    [created/updated]
+project.godot:   [created | already present | NOT VERIFIED — <reason>]
 Agent Config:    [verified]
 
 Next Steps:
-1. Review docs/engine-reference/<engine>/VERSION.md
+1. Review docs/engine-reference/godot/VERSION.md
 ```
 
 Then print **one** Next-Steps list: the main path, at every tier, in `/next-step`'s
 order (make a game, change it after you play it, grow it). Pick it by `/next-step`'s
-test: is there a game yet (`prototypes/*/index.html`, or 10 or more source files in
+test: is there a game yet (a prototype in `prototypes/`, or 10 or more source files in
 the code root)?
 
 **No game yet:**
 ```
-2. Make a game: run /prototype and say the game in one line. On Web it is
-   playable; on an engine it is a quick test build.
+2. Make a game: run /prototype and say the game in one line. It builds a
+   quick Godot test build.
 3. Play it, then ask for changes in plain words ("make the jump higher").
 4. Not sure what comes next? /next-step names the one next step.
 ```

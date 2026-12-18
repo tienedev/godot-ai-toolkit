@@ -1,6 +1,6 @@
 # Chipset: board-and-abstract
 
-A one-shot is one full game against the AI, or one deal of a solo card game.
+A prototype is one full game against the AI, or one deal of a solo card game.
 
 **Camera:** `static`, the board or table filling the window; `fixed` for a 3D board on a table.
 **Research:** needs primary research: our research has no row for board, table or abstract games,
@@ -22,7 +22,7 @@ None yet: our research has no entry for this genre's staples (see Research).
   moving a piece feels like the real thing, and a sloppy drop is never a wrong move. Break it when:
   moves are typed or picked from a list.
 - **count-up**: Where the game scores, the count plays out one item at a time, each a step higher in
-  pitch on top of the starter's pitch variation, and a solitaire's last cards fly home in a rising
+  pitch, and a solitaire's last cards fly home in a rising
   run. Why: the total builds where the player can follow it. Break it when: nothing is counted, a
   game won by one position, as chess is by checkmate.
 - **game-end**: The end is shown on the board: the winning line lit or the beaten king tipped over,
@@ -48,7 +48,7 @@ None yet: our research has no entry for this genre's staples (see Research).
 - **Feeling:** the player feels clever by seeing a few moves ahead and watching the plan work,
   because the board showed every threat and the AI played fair.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Online play and a rating → needs a server: not built yet
 - A book of set positions to solve → grow it

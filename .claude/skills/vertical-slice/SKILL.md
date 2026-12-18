@@ -3,7 +3,7 @@ name: vertical-slice
 description: "Pre-production validation — end-to-end build to confirm the full loop is achievable before committing to Production. After GDDs, architecture, UX specs."
 argument-hint: "[--review full|lean|solo]"
 user-invocable: true
-allowed-tools: Read, Glob, Grep, Write, Edit, Agent, AskUserQuestion, Bash(bash "*/.claude/skills/vertical-slice/../../hooks/yaml-helper.sh" resolve_config *)
+allowed-tools: Read, Glob, Grep, Write, Edit, Agent, AskUserQuestion, Bash(bash "*/.claude/skills/vertical-slice/../../hooks/yaml-helper.sh" resolve_config *), Bash(godot --headless *), Bash(bash .claude/scripts/godot-shot.sh *), mcp__godot__run_project, mcp__godot__get_debug_output, mcp__godot__stop_project
 model: sonnet
 ---
 
@@ -130,11 +130,10 @@ If yes, create the directory. Every file must begin with:
 [comment] Date: [Current date]
 ```
 
-Write `[comment]` in each file's own comment syntax — `#` in GDScript (`.gd`) and
-Python, `//` in C#, C++ and JavaScript, `--` in Lua, `<!-- … -->` in HTML and
-Markdown. A header in another language's syntax is a parse error, not a label.
-Files that cannot hold a comment (JSON, engine-generated scene and project
-files) are exempt.
+Write `[comment]` in each file's own comment syntax — `#` in GDScript (`.gd`),
+`//` in C#, C++ and `.gdshader`, `<!-- … -->` in Markdown. A header in another
+language's syntax is a parse error, not a label. Files that cannot hold a comment
+(JSON, and the scene, resource and project files Godot writes) are exempt.
 
 **Quality standards** — higher than concept prototype, not full production:
 - Follow architecture layers from `docs/architecture/control-manifest.md`
@@ -143,8 +142,10 @@ files) are exempt.
 - Basic error handling on critical paths
 - Placeholder art acceptable; representative art preferred
 
-**Multi-turn loop:** After writing the initial files, ask the user to run the
-build and report what they observe. Iterate until the complete game loop cycle
+**Multi-turn loop:** After writing the initial files, check the build yourself
+first, as `.claude/docs/run-and-observe.md` says: the parse check, a run through the
+`godot` MCP server for errors, and a screenshot you look at. Then ask the user to
+play it and report what they observe. Iterate until the complete game loop cycle
 is demonstrable. Each round:
 1. User runs → reports errors or observations
 2. Agent fixes errors or adjusts systems
@@ -413,8 +414,6 @@ checkpoint is where to resume — and, after asking, update REPORT.md and its
   not refactored from it and does not import from `prototypes/`
 - If recommendation is PROCEED, production implementation is written from scratch
   using the slice as a design reference only
-- This is the engine route. A browser one-shot does not go through a slice to become the game:
-  it grows in place from `/prototype`.
 - Scope cuts are acceptable; quality cuts are not — a low-quality slice proves nothing
 - Total effort: 1–3 weeks. If longer, scope is too large — cut the slice, not the quality.
 - Day 3 sunk cost rule: if the full game loop cycle is not demonstrable by then,

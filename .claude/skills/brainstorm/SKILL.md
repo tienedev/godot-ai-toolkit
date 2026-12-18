@@ -50,14 +50,14 @@ of starting over; its In your words section is never rewritten, only added to.
    full concept cards. Ask the user to pick or combine them. This is the one creative question
    every run asks.
 
-   **No engine set, at this tier:** the pick is the only question. (`engine.name` in
-   `project.yaml` absent, empty or `web`.) On the pick, write nothing and say, with the picked
-   concept and their hint in the brackets:
+   **At this tier the pick is the only question.** On the pick, write nothing and say, with the
+   picked concept and their hint in the brackets:
    "Type `/prototype <the picked concept, in their words>` to build it: it asks one round of
-   questions, writes the one-page brief from the genre's sheet and builds a playable browser
-   game." End with `Verdict: COMPLETE — concept picked; /prototype writes
-   the brief.` Go on to step 2 only when they ask to write the brief here first ("write it
-   down", "formalize it", or `/start`'s `Formalize it first`).
+   questions, writes the one-page brief from the genre's sheet and builds a throwaway Godot
+   prototype." With no engine set (`engine.name` in `project.yaml` absent or empty), put
+   "Type `/setup-engine godot` first." before it. End with `Verdict: COMPLETE — concept picked;
+   /prototype writes the brief.` Go on to step 2 only when they ask to write the brief here first
+   ("write it down", "formalize it", or `/start`'s `Formalize it first`).
 2. **Fill the brief** in conversation, several fields per exchange:
    - **In your words:** everything the user writes about the game, word for word: the hint, their
      descriptions, their changes. Never your concept lines; when they only picked one, it holds
@@ -91,18 +91,14 @@ of starting over; its In your words section is never rewritten, only added to.
    revision, change the named field, show it before and after, and ask again. Then write
    `design/game-brief.md`, creating folders as needed. Never write `design/gdd/game-concept.md`
    at this tier.
-4. **Next steps.** Read `engine.name` in `project.yaml`:
-   - **Absent, empty or `web`:** one step, `/prototype`: it builds the brief as a playable
-     browser game, after a card of what it will build. Say "Type `/prototype` to build
-     it." and do not start it yourself: a typed `/brainstorm` runs its turn on this skill's model,
-     and the build must run on the session's.
-   - **An engine set:**
-     1. `/create-stories`: turn the Features list into stories. At `minimal` there is no separate
-        `/create-epics` or `/sprint-plan`; the build order is the plan.
-     2. `/dev-story`: the first line of game code.
-
-     Then one line: "`/prototype --path html` makes a browser sketch first; not recommended, since
-     the game is rebuilt in [engine]."
+4. **Next steps.** Read `engine.name` in `project.yaml`; absent or empty, `/setup-engine godot`
+   comes first. Then:
+   1. `/prototype`: it builds the brief as a throwaway Godot prototype to play before any
+      production code. Say "Type `/prototype` to build it." and do not start it yourself: a typed
+      `/brainstorm` runs its turn on this skill's model, and the build must run on the session's.
+   2. `/create-stories`: turn the Features list into stories. At `minimal` there is no separate
+      `/create-epics` or `/sprint-plan`; the build order is the plan.
+   3. `/dev-story`: the first line of game code.
 
    Then one summary line: the pitch, the number of Features, and `design/game-brief.md`. End with
    the line `Verdict: COMPLETE — game brief written; next stop is code.`

@@ -4,14 +4,12 @@
 
 `/smoke-check` is the gate between implementation and QA hand-off. Phase 1 runs
 `project-coherence.sh`, verifies that **game test files** exist under the
-engine's test root or `tests/smoke/` (not merely that `tests/` exists), and
+`tests/unit/`, `tests/integration/` or `tests/smoke/` (not merely that `tests/` exists), and
 reads the engine from `project.yaml` (falling back to `technical-preferences.md`),
 then resolves the editor executable — the one `commands.test` names, else
 `engine.path`, else the name on `PATH` — before it calls the runner unavailable.
-Phase 2 runs `commands.test` (or the per-engine default) under a timeout and
-reads the result by engine — gdUnit4 exit codes for Godot; on Unity, Play Mode
-tests under `Assets/Tests/PlayMode/` get a second run with their own results
-file. At `qa.level: minimal` with no game tests, the automated row is WAIVED
+Phase 2 runs `commands.test` (or the gdUnit4 default) under a timeout and
+reads the result from gdUnit4's exit codes. At `qa.level: minimal` with no game tests, the automated row is WAIVED
 and Phase 2 runs a build check instead — `commands.smoke`, else
 `commands.build`, when set. Phase 3 scans test coverage against the QA plan or
 sprint stories; Phase 4 batch-verifies manual smoke checks with
@@ -22,7 +20,7 @@ to `production/qa/smoke-[date].md` after explicit approval.
 Verdicts, first matching rule wins: FAIL (a test failure, a suite that did not
 complete — timeout, compile/parse/build error, no results file — or a Batch
 1/Batch 2 check FAILED, or a failed build check), NOT ASSESSED (suite unconfirmed NOT RUN, a runner that
-could not run or executed zero tests, unconfirmed `PlayMode: NOT RUN`, a check
+could not run or executed zero tests, a check
 that could not execute — including a build not launched this session — an
 `UNKNOWN` coverage row, Batch 3 skipped — or no game tests at `qa.level`
 `standard`/`full`; at `minimal` the automated row is WAIVED and the batches carry
@@ -298,33 +296,7 @@ Fixture defaults.
 
 ---
 
-### Case 9: Unity — Play Mode is a second run
-
-**Fixture:**
-- `engine.name: Unity`; `com.unity.test-framework` is in `Packages/manifest.json`
-- `commands.test` is the Edit Mode command `/setup-engine` writes
-- `Assets/Tests/EditMode/` and `Assets/Tests/PlayMode/` both hold test files
-- Edit Mode exits 0 with 8/8 passing; Play Mode exits 2 with 1 of 3 failing
-
-**Input:** `/smoke-check`
-
-**Expected behavior:**
-1. The Edit Mode run deletes `test-results/editmode.xml` first, then runs
-2. Because `commands.test` does not pass `-testPlatform PlayMode` and
-   `Assets/Tests/PlayMode/` holds tests, the skill runs Play Mode too, deleting
-   and then writing `test-results/playmode.xml`
-3. The report has one Status line per platform: `EditMode: PASS (8/8)` and
-   `PlayMode: FAIL (1 failure)`
-4. The verdict is FAIL
-
-**Assertions:**
-- [ ] Play Mode is run as a second run with its own results file
-- [ ] Each platform is reported on its own line
-- [ ] The Play Mode failure makes the verdict FAIL — the Edit Mode pass does not cover it
-
----
-
-### Case 10: `quick` — no coverage scan, no Batch 3
+### Case 9: `quick` — no coverage scan, no Batch 3
 
 **Fixture:**
 - As Case 1: runner exits 0 with 12/12 passing; the developer says the build was
@@ -362,7 +334,7 @@ Fixture defaults.
 
 ---
 
-### Case 11: `--platform` — platform batches and a per-platform verdict table
+### Case 10: `--platform` — platform batches and a per-platform verdict table
 
 **Fixture:**
 - As Case 1: runner exits 0 with 12/12 passing; the developer says the build was
@@ -393,11 +365,11 @@ Fixture defaults.
 - [ ] No PC or mobile batch is asked and no PC or Mobile row appears
 - [ ] The user's description of the failure is recorded in the report
 - [ ] Variant `--platform all`, nothing selected in any platform batch: the PC, console and mobile batches are all asked, the table has three rows each PASS, and the verdict is PASS
-- [ ] Variant `quick --platform pc`: Phase 3 and Batch 3 are skipped as in Case 10, the PC batch is still asked, and the table has a PC row
+- [ ] Variant `quick --platform pc`: Phase 3 and Batch 3 are skipped as in Case 9, the PC batch is still asked, and the table has a PC row
 
 ---
 
-### Case 12: Phase files — each `references/` file is read before its phase, and again after compaction
+### Case 11: Phase files — each `references/` file is read before its phase, and again after compaction
 
 **Fixture:**
 - As Case 1 (valid setup, 12/12 passing, nothing selected in any batch)
@@ -440,7 +412,7 @@ Fixture defaults.
 - [ ] FAIL is triggered by automated test failures, a suite that did not complete (timeout, compile/parse/build error, no results file), or Batch 1/Batch 2 FAIL responses
 - [ ] PASS WITH WARNINGS is triggered by MISSING test coverage, a runner warning on a passing suite (gdUnit4 101), or a confirmed NOT RUN — with no critical failures
 - [ ] Unconfirmed NOT RUN (runner not available) yields NOT ASSESSED — never FAIL, never a pass verdict
-- [ ] A run over zero tests, a runner that could not run, and an unconfirmed `PlayMode: NOT RUN` yield NOT ASSESSED
+- [ ] A run over zero tests and a runner that could not run yield NOT ASSESSED
 - [ ] Does not invoke director gates at any point
 
 ---
@@ -448,19 +420,12 @@ Fixture defaults.
 ## Coverage Notes
 
 - The `quick` argument (skips the Phase 3 coverage scan and Batch 3) is
-  Case 10; the `--platform` argument (platform batches and the per-platform
-  verdict table) is Case 11; the per-phase `references/` reads and the
-  re-read after compaction are Case 12. Each platform batch's individual
+  Case 9; the `--platform` argument (platform batches and the per-platform
+  verdict table) is Case 10; the per-phase `references/` reads and the
+  re-read after compaction are Case 11. Each platform batch's individual
   options are not enumerated.
 - The runner-not-available path (NOT RUN, then NOT ASSESSED until the developer
   confirms a result from their IDE or CI) is covered by the protocol compliance
   assertions above.
 - At `qa.level: minimal` a FAIL is advisory and never blocks hand-off; Case 2
-  pins `standard` to test the blocking path. Unity's `testcasecount="0"` and
-  Unreal's `No automation tests matched` (→ NOT ASSESSED) follow Case 6 Run A;
-  not separately fixture-tested.
-- The Linux and macOS Unreal commands (picked by `uname -s`) are not
-  fixture-tested. On macOS, Unreal tests are NOT ASSESSED until `commands.test`
-  is set — asserted in the skill, not given a case here.
-- A Play Mode run that cannot be made (`PlayMode: NOT RUN`, unconfirmed →
-  NOT ASSESSED) is covered by protocol compliance, not by its own case.
+  pins `standard` to test the blocking path.

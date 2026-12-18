@@ -247,7 +247,7 @@ Fixture defaults.
   keys — `modes.rigor` defaults to `minimal`, so `workflow`, `qa.level` and the
   review mode resolve to `minimal` / `minimal` / `solo`
 - `design/game-brief.md` with working title "Lantern Keeper", a Goal & fail state,
-  3 Features items (the first `[x]`, built by the one-shot; the other two `[ ]`)
+  3 Features items (the first `[x]`, built by the prototype; the other two `[ ]`)
   and a Build order
 - `docs/engine-reference/godot/VERSION.md` is absent
 - No `production/epics/` directory

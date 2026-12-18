@@ -1,6 +1,6 @@
 # Chipset: auto-battler
 
-There is no tested way to build deep simulation yet: a one-shot uses a small roster with simple automatic
+There is no tested way to build deep simulation yet: a prototype uses a small roster with simple automatic
 attacks and fixed opponent teams.
 
 **Camera:** `static`, the board and shop fit the window; `strategy` for a wider battlefield.
@@ -55,7 +55,7 @@ pools and teams uploaded by other players need a server: not built yet.
   that combination win the fight, because the fight shows each ability in the order it goes off
   ([superautopets-1]).
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - A larger roster and more opponent teams → grow it
 - Equipment crafting and branching unit upgrades → add it as a feature

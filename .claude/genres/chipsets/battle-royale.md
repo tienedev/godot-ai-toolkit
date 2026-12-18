@@ -45,7 +45,7 @@ anti-cheat. It has no entry for the drop, the closing zone or scavenging weapons
 - **Feeling:** the player feels clutch survival by winning the last fight in the last circle,
   because the zone forced it and every earlier choice of where to go and what to carry led there.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - A real crowd of players on other machines, servers and matchmaking
   → needs a server: not built yet

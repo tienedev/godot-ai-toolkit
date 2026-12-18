@@ -19,7 +19,6 @@
       "Bash(bash .claude/scripts/agent-check.sh *)",
       "Bash(bash .claude/scripts/compat-inventory.sh *)",
       "Bash(bash .claude/scripts/cut-read.sh *)",
-      "Bash(bash .claude/scripts/game-read.sh *)",
       "Bash(bash .claude/scripts/gdd-structure-check.sh *)",
       "Bash(bash .claude/scripts/md-section.sh list *)",
       "Bash(bash .claude/scripts/md-section.sh extract *)",
@@ -32,7 +31,6 @@
       "Bash(bash .claude/scripts/review-scope.sh *)",
       "Bash(bash .claude/scripts/story-facts.sh *)",
       "Bash(bash .claude/scripts/story-status.sh *)",
-      "Bash(bash .claude/scripts/web-detect.sh *)",
       "Bash(bash .claude/scripts/write-guard.sh *)",
       "Bash(bash .claude/hooks/yaml-helper.sh resolve_config *)",
       "Bash(bash .claude/hooks/yaml-helper.sh get_yaml_key *)",
@@ -40,7 +38,14 @@
       "Bash(bash .claude/hooks/yaml-helper.sh resolve_setting *)",
       "Bash(bash .claude/hooks/yaml-helper.sh is_locally_overridable *)",
       "Bash(bash .claude/hooks/yaml-helper.sh validate_enum_value *)",
-      "Bash(bash .claude/hooks/yaml-helper.sh validate_yaml_enum *)"
+      "Bash(bash .claude/hooks/yaml-helper.sh validate_yaml_enum *)",
+      "Bash(bash .claude/scripts/godot-shot.sh *)",
+      "Bash(bash .claude/scripts/godot-bin.sh)",
+      "mcp__godot__run_project",
+      "mcp__godot__stop_project",
+      "mcp__godot__get_debug_output",
+      "mcp__godot__get_project_info",
+      "mcp__godot__get_godot_version"
     ],
     "deny": [
       "Bash(rm -rf *)",
@@ -117,8 +122,6 @@
       "Bash(chmod 777*)",
       "Read(**/.env*)",
       "Edit(**/.env*)",
-      "Edit(**/*.uasset)",
-      "Edit(**/*.umap)",
       "PowerShell(Remove-Item *-Recurse*)",
       "PowerShell(Remove-Item * -r*)",
       "PowerShell(Remove-Item -r*)",
@@ -318,5 +321,8 @@
         ]
       }
     ]
-  }
+  },
+  "enabledMcpjsonServers": [
+    "godot"
+  ]
 }

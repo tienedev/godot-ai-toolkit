@@ -1,6 +1,6 @@
 # Chipset: visual-novel
 
-There is no tested way to build long branching stories yet: a one-shot is one short scene with a few
+There is no tested way to build long branching stories yet: a prototype is one short scene with a few
 choices and a few endings.
 
 **Camera:** `static`; the art changes by scene, and nothing moves the view.
@@ -53,7 +53,7 @@ choices and a few endings.
 - **Feeling:** the player feels responsible for someone by choosing what to say to them, because the
   story answers that choice before the scene ends.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Routes that split and rejoin with what you chose → add it as a feature
 - Consequences that show up chapters later → add it as a feature

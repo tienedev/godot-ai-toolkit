@@ -9,7 +9,7 @@ or before finalizing any engine-specific implementation approach
 
 **Context to pass**:
 - The specific API or feature being used
-- Engine version and LLM knowledge cutoff (from `docs/engine-reference/[engine]/VERSION.md`)
+- Engine version and LLM knowledge cutoff (from `docs/engine-reference/godot/VERSION.md`)
 - Relevant excerpt from breaking-changes or deprecated-apis docs
 
 **Prompt**:

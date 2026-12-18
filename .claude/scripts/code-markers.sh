@@ -15,10 +15,9 @@
 #
 # Usage: bash .claude/scripts/code-markers.sh [--root DIR] [--long N] [--exclude PATTERN ...] [PATH ...]
 #   PATH          folders or files to scan, relative to the root or absolute;
-#                 default: the code root project-state.sh resolves (src/,
-#                 Assets/ or Source/)
+#                 default: the code root project-state.sh resolves (src/)
 #   --exclude P   skip paths matching the shell pattern P (relative to the
-#                 root, * matching across folders), e.g. 'Assets/Plugins/*'
+#                 root, * matching across folders), e.g. 'addons/*'
 #   --long N      a file of more than N lines is long (default 500, /tech-debt's)
 #   --root DIR    the project; defaults to the repo this script is in
 #   -h, --help    this text
@@ -95,11 +94,11 @@ if [ -z "$PATHS" ]; then
   esac
   if [ -z "$CR" ] || [ "$CR" = "-" ]; then
     printf 'scanned_files\t0\tcode_root unset\n'
-    echo "code-markers: the code root is unset (no engine set and no single src/, Assets/ or Source/); pass a PATH" >&2
+    echo "code-markers: the code root is unset (no engine set and no src/); pass a PATH" >&2
     exit 3
   fi
   PATHS="$CR$NL"
-  # A root of `.` (a flat web game) leaves out the framework's own folders, and
+  # A root of `.` (code at the project root) leaves out the framework's own folders, and
   # find does not enter them. The same list as CODE_ROOT_SKIP in yaml-helper.sh.
   CODE_ROOT_SKIP=".claude .git production design docs tests studio-tests prototypes tools node_modules dist"
   [ "$CR" = "." ] && SKIP_TOP="$CODE_ROOT_SKIP"

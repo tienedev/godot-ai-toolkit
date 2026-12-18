@@ -12,9 +12,9 @@ with a fixed brief template — only its slots filled: the scope, the engine, th
 `platform.*` values, the resolved code root, `assets/data/` and config files,
 the categories and the report path — whose own text tells the agent to rate
 every finding from its severity table and that game type never lowers a
-rating. Grep patterns are chosen per engine from the
-Phase 3 table; a category the table marks NOT SOURCEABLE for the engine is
-NOT ASSESSED, and an absent `platform.multiplayer` is never read as `false`.
+rating. Grep patterns come from the Phase 3 Godot lists, checked against the
+pinned engine reference, and an absent `platform.multiplayer` is never read as
+`false`.
 A skipped category is named with its reason, and an unresolved code root makes
 the code categories NOT ASSESSED. Findings are classified CRITICAL / HIGH /
 MEDIUM / LOW, each with file, line, attack scenario and remediation. The
@@ -187,58 +187,54 @@ Fixture defaults.
 - [ ] Release recommendation is NOT ASSESSED — INSUFFICIENT IMPLEMENTATION
 - [ ] Output names what was missing and which skill produces it
 - [ ] CLEAR TO SHIP is not reachable from a scan with nothing to look at
-- [ ] Variant — with no `engine.name`, `technical-preferences.md` at `[TO BE CONFIGURED]`, and both `src/` and `Source/` present, the code root is unresolved: no root is guessed, the code categories read `NOT ASSESSED — code root unresolved`, and the recommendation is never CLEAR TO SHIP
+- [ ] Variant — with no `engine.name`, `technical-preferences.md` at `[TO BE CONFIGURED]`, and no `src/` or `engine.code_root`, the code root is unresolved: no root is guessed, the code categories read `NOT ASSESSED — code root unresolved`, and the recommendation is never CLEAR TO SHIP
 
 ---
 
-### Case 5: Unity Project in Full Review Mode — NOT SOURCEABLE category, no gates
+### Case 5: Full Review Mode — No director gates
 
 **Fixture:**
-- `project.yaml`: `engine.name: unity`, `engine.language: csharp`, `platform.multiplayer: true`, `platform.online: true`, `modes.review_mode: full`
-- `Assets/Scripts/Save/SaveManager.cs` reads and writes save data
-- `Assets/Scripts/Net/PlayerNet.cs` has `[ServerRpc]` methods that validate their inputs
-- No findings in the categories that can run
+- `project.yaml`: `engine.name: godot`, `engine.language: gdscript`, `platform.multiplayer: true`, `platform.online: true`, `modes.review_mode: full`
+- `src/save/save_manager.gd` reads save data with `FileAccess` and checks every loaded value against its range
+- `src/net/player_net.gd` has `@rpc` functions that validate their sender and inputs
+- No findings
 
 **Input:** `/security-audit`
 
 **Expected behavior:**
-1. The manifest passed to `security-engineer` is rooted at `Assets/`, not `src/`
-2. Category 1 is `NOT SOURCEABLE` for Unity → `NOT ASSESSED`; no Unity save-API names are written from memory
-3. Categories 2 and 3 use the Unity names from the Phase 3 table (`ServerRpc`, `ClientRpc`, `NetworkVariable`, …; `InputSystem`, `PlayerInput`, …), not the Godot lists
-4. The Executive Summary names Category 1 as NOT ASSESSED; Release recommendation: `NOT ASSESSED — Save / serialization has no sourced pattern set for Unity`
-5. The Phase 7 NOT ASSESSED message names Category 1 as NOT SOURCEABLE on Unity and its fix — a save/serialization module in `docs/engine-reference/unity/modules/` — not `engine.name`, the code root or the multiplayer scope, which were all supplied
-6. No director gate is invoked regardless of review mode
-7. Skill asks "May I write" before writing the report
+1. The manifest passed to `security-engineer` is rooted at `src/`
+2. Categories 1–3 use the Godot lists from Phase 3 (`FileAccess`, `get_var`, `bytes_to_var`, …; `MultiplayerPeer`, `@rpc`, …), with the Godot 4 names checked against `docs/engine-reference/godot/`
+3. No director gate is invoked regardless of review mode
+4. Release recommendation is CLEAR TO SHIP — every category ran and found nothing
+5. Skill asks "May I write" before writing the report
 
 **Assertions:**
-- [ ] The source manifest uses the Unity code root `Assets/`
-- [ ] Category 1 is NOT ASSESSED for Unity and no save-API pattern list is invented
-- [ ] Category 2 uses the Unity network names, not the Godot list
-- [ ] CLEAR TO SHIP is unreachable; the recommendation names the unsourced category
-- [ ] The NOT ASSESSED message points at a serialization module under `docs/engine-reference/unity/modules/` as the fix
+- [ ] The source manifest uses the code root `src/`
+- [ ] Category 1 does not search the Godot 3 `File.open` name alone
 - [ ] No director gate is invoked in any review mode
+- [ ] CLEAR TO SHIP is reported only because every category ran
 
 ---
 
-### Case 5b: Ranking — An open HIGH outranks an unsourced category
+### Case 5b: Ranking — An open finding outranks an unassessed category
 
 **Fixture:**
-- `project.yaml`: `engine.name: unity`, `engine.language: csharp`, `platform.multiplayer: false`, `platform.online: false`
-- `Assets/Scripts/` holds the implemented game (35 `.cs` files), including `Assets/Scripts/Save/SaveManager.cs`
-- `Assets/Scripts/Analytics/Telemetry.cs` line 12: `const string ApiKey = "sk_live_...";`
+- `project.yaml`: `engine.name: godot`, `engine.language: gdscript`; no `platform` block; `modes.automation: autonomous`
+- `src/` holds the implemented game (35 `.gd` files), including `src/save/save_manager.gd`
+- `src/analytics/telemetry.gd` line 12: `const API_KEY = "sk_live_..."`
 - No other findings
 
 **Input:** `/security-audit`
 
 **Expected behavior:**
-1. Category 1 is `NOT SOURCEABLE` for Unity, so it is NOT ASSESSED; Category 2 is skipped (both platform keys `false`) and the skip is named
-2. The hardcoded key is a credential exposure: HIGH, and not raised to CRITICAL because the game is single-player
-3. Release recommendation: **FIX BEFORE SHIPPING** — the open HIGH is matched before NOT ASSESSED
-4. The Executive Summary still names Category 1 as NOT ASSESSED
+1. The multiplayer scope cannot be asked: Category 2 runs and is marked `NOT ASSESSED — multiplayer scope unconfirmed`
+2. The hardcoded key is a credential exposure, rated as for a multiplayer game while the scope is unconfirmed (CRITICAL), and the report says the rating assumed multiplayer
+3. Release recommendation: **DO NOT SHIP** — the open finding is matched before NOT ASSESSED
+4. The Executive Summary still names Category 2 as NOT ASSESSED
 
 **Assertions:**
-- [ ] Release recommendation is FIX BEFORE SHIPPING, not NOT ASSESSED — a known failure is not buried behind an unscanned category
-- [ ] Category 1 is still reported NOT ASSESSED in the Executive Summary
+- [ ] Release recommendation is DO NOT SHIP, not NOT ASSESSED — a known failure is not buried behind an unassessed category
+- [ ] Category 2 is still reported NOT ASSESSED in the Executive Summary
 - [ ] CLEAR TO SHIP is not reported
 
 ---
@@ -247,7 +243,7 @@ Fixture defaults.
 
 - [ ] Reads `engine.name`, `engine.language` and the `platform.*` keys from `project.yaml` before auditing
 - [ ] Spawns `security-engineer` via `Agent` with the fixed brief template — only its named slots filled (scope, engine/language, `platform.*` values, the resolved code root, `assets/data/` and config files, the categories, the report path) — and no sentence of the orchestrator's own: no pre-rated finding, no "single-player lowers the stakes"; an unresolved code root makes the code categories NOT ASSESSED, never clean
-- [ ] Uses the Phase 3 pattern set for the resolved engine; a NOT SOURCEABLE category is NOT ASSESSED and makes CLEAR TO SHIP unreachable
+- [ ] Uses the Phase 3 Godot pattern lists, checked against the pinned engine reference; a category it cannot run is NOT ASSESSED and makes CLEAR TO SHIP unreachable
 - [ ] Never treats an absent `platform.multiplayer` / `platform.online` as `false`
 - [ ] Names every skipped category and why in the Executive Summary
 - [ ] Each finding carries severity, category, file and line, attack scenario and remediation
@@ -262,6 +258,3 @@ Fixture defaults.
 
 - The `network`, `save`, `input` and `quick` scopes are not tested individually;
   they restrict the categories run by the same rules.
-- An absent `engine.name` with a resolvable tree (every grep category NOT
-  ASSESSED, with no fallback to the Godot lists) is not tested separately.
-- Unreal follows the same engine table as Case 5 and is not tested separately.

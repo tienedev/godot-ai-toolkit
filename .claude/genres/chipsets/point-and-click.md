@@ -1,6 +1,6 @@
 # Chipset: point-and-click
 
-There is no tested way to build large authored content yet: a one-shot is a few drawn screens and one chain
+There is no tested way to build large authored content yet: a prototype is a few drawn screens and one chain
 of puzzles, each proved solvable.
 
 **Camera:** `static`, one drawn screen at a time; `follow2d` for a wide scene that scrolls,
@@ -55,7 +55,7 @@ of puzzles, each proved solvable.
 - **Feeling:** the player feels the eureka of using the right thing on the lock they saw first,
   because the answer was in plain view all along.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Many screens and a long puzzle chain → grow it
 - Conversations whose choices change the story → add it as a feature

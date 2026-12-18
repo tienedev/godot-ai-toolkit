@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # content-count.sh — the counts /content-audit works out by hand: the named
 # content the entity registry plans (entries, deprecated ones left out), the
-# content files found on disk per engine and per content type, and a
+# content files found on disk per content type, and a
 # specified / found pair's percentage and status band, with the gap table's
 # totals.
 #
@@ -22,8 +22,8 @@
 #                   entities.yaml's entities and items sections, read through
 #                   registry.sh, deprecated ones left out
 #   found [--engine E] [--files]
-#                   content files on disk for the engine (godot, unity,
-#                   unreal or web; default: engine.name as project-state.sh reads it)
+#                   content files on disk (--engine godot; default:
+#                   engine.name from project.yaml, Godot when unset)
 #   band FOUND SPECIFIED
 #                   the percentage and status band of one pair
 #   gap             rows `system<TAB>type<TAB>specified<TAB>found` on stdin:
@@ -42,32 +42,24 @@
 # truncated, not rounded, to one decimal, so a printed value never sits on the
 # far side of a band edge (99.96% prints 99.9, never 100.0).
 #
-# Where `found` looks, per engine (the skill's Phase 2 globs, with the engine
-# rules it gives): assets/ and
-#   godot   src/            levels and characters only; no data/ needed under src/
-#   unity   Assets/         every type; no data/ segment needed
-#   unreal  Content/        every type; no data/ segment needed (Source/ holds
-#                           C++ only and is not searched)
-# A root is looked for by its exact name, so Assets/ and assets/ are two roots
-# even on a case-insensitive disk. Each root is printed present or absent.
+# Where `found` looks (the skill's Phase 2 globs): assets/ and src/ (levels
+# and characters only under src/; no data/ needed there). A root is looked
+# for by its exact name; each root is printed present or absent.
 # Under assets/ the four data types (characters, items, abilities, quests)
 # need a data/ folder as the first folder, as the skill's assets/data/** globs
 # do; levels and dialogue do not.
-#   levels      the engine's scene files: .tscn, .unity, .umap (one extension
-#               per engine, not all three); by levels counts them in folders
+#   levels      the scene files (.tscn); by levels counts them in folders
 #               named levels, areas, maps, worlds or stages. A UI scene counts
 #               too, as the skill says to count every match.
 #   characters  folders enemies, characters, npcs (npcs: the skill's heading
 #               names NPCs but its globs do not)
-#   items       folders items, equipment, loot; on Unity also any file named
-#               *Item*.asset (by items *Item*.asset)
+#   items       folders items, equipment, loot
 #   abilities   folders abilities, skills, spells
 #   quests      folders quests, missions, objectives (objectives likewise)
 #   dialogue    .dialogue, .csv, .ink files under any root but src/ (by ext)
 # Folder names compare in any case (items and Items). Files in them count when
-# their extension is one of the engine's data extensions: godot json, tres,
-# asset and, for characters, yaml, tscn and prefab, and for quests json and
-# yaml only; unity json, yaml, asset, prefab; unreal uasset. A file in two
+# their extension is one of the data extensions: json, tres, asset and, for
+# characters, yaml, tscn and prefab, and for quests json and yaml only. A file in two
 # folders of a type counts once in the type and once in each folder row.
 #
 # Output: TSV.
@@ -97,7 +89,7 @@
 #              from the rows and totals and named
 #
 # Exit codes: 0 answered; 1 the root cannot be read, or a script it needs is
-# missing; 2 usage error; 3 found: no engine, or an engine without rules
+# missing; 2 usage error; 3 found: an engine other than Godot is set
 # (prints its engine row); gap: no row with numbers; 4 registry: the layout is
 # unsupported (registry.sh's LAYOUT rows are printed); found: none of the
 # engine's roots exists, so nothing was scanned. Reads only; never writes,
@@ -273,8 +265,7 @@ if [ -n "$ENGINE_ARG" ]; then
   RAW="$ENGINE_ARG"; ESRC="flag"
 else
   # engine.name from project.local.yaml, then project.yaml, read by the shared
-  # yaml-get.awk as project-state.sh reads it (and much faster than running it);
-  # only when neither names one, project-state.sh's legacy fallback decides.
+  # yaml-get.awk as project-state.sh reads it; Godot when neither names one.
   RAW=""; ESRC=""
   [ -f "$HERE/yaml-get.awk" ] || { echo "content-count: $HERE/yaml-get.awk is missing; pass --engine" >&2; exit 1; }
   for yf in project.local.yaml project.yaml; do
@@ -283,39 +274,22 @@ else
       [ -z "$RAW" ] || ESRC="$yf"
     fi
   done
-  if [ -z "$RAW" ] && [ -f "$HERE/project-state.sh" ]; then
-    ROW=$(bash "$HERE/project-state.sh" --root . | awk -F'\t' '$1 == "engine" { print $2 "\t" $3 }')
-    RAW="${ROW%%"$TAB"*}"; ESRC="${ROW#*"$TAB"}"
-  fi
 fi
-if [ -z "$RAW" ] || [ "$RAW" = "-" ]; then
-  printf 'engine\t-\tunset\n'
-  echo "content-count: no engine is set (engine.name in project.yaml); pass --engine" >&2
+if [ -z "$RAW" ] || [ "$RAW" = "-" ]; then RAW=Godot; ESRC=default; fi
+LOW=$(printf '%s' "$RAW" | tr '[:upper:]' '[:lower:]')
+if [ "$LOW" != godot ]; then
+  if [ "$ESRC" = flag ]; then usage "--engine takes godot, got $RAW"; fi
+  printf 'engine\t%s\t%s\n' "$RAW" "$ESRC"
+  echo "content-count: engine $RAW has no content rules here (godot)" >&2
   exit 3
 fi
-LOW=$(printf '%s' "$RAW" | tr '[:upper:]' '[:lower:]')
+ENG=godot
 # cell COLUMN -- the engine's cell of the engine table (engine-row.awk), empty for `-`.
 ETAB="$HERE/../engines/engines.tsv"
 [ -f "$ETAB" ] && [ -f "$HERE/engine-row.awk" ] || { echo "content-count: the engine table $ETAB or engine-row.awk is missing" >&2; exit 1; }
-cell() { awk -F'\t' -v engine="$RAW" -v col="$1" -f "$HERE/engine-row.awk" "$ETAB"; }
-# The rules below differ per engine, so the engine keeps its own case.
-case "$LOW" in
-  godot) ENG=godot ;;
-  unity) ENG=unity ;;
-  unreal*) ENG=unreal ;;
-  web) ENG=web ;;
-  *)
-    if [ "$ESRC" = flag ]; then usage "--engine takes godot, unity, unreal or web, got $RAW"; fi
-    printf 'engine\t%s\t%s\n' "$RAW" "$ESRC"
-    echo "content-count: engine $RAW has no content rules here (godot, unity, unreal or web)" >&2
-    exit 3 ;;
-esac
-# The roots, from the engine table: assets/, then the engine's asset root
-# (Unity Assets/, Unreal Content/), or its code root where that asset root is
-# assets/ itself (Godot src/, Web src/). Web's data files sit in data/.
-AROOT=$(cell asset_root); CROOT=$(cell code_root)
-if [ "$AROOT" = assets ]; then ROOTS="assets $CROOT"; else ROOTS="assets $AROOT"; fi
-[ "$ENG" = web ] && ROOTS="assets data $CROOT"
+cell() { awk -F'\t' -v engine=godot -v col="$1" -f "$HERE/engine-row.awk" "$ETAB"; }
+# The roots, from the engine table: the asset root (assets/), then the code root (src/).
+ROOTS="$(cell asset_root) $(cell code_root)"
 printf 'engine\t%s\t%s\n' "$ENG" "$ESRC"
 
 PRESENT=""; NPRES=0
@@ -332,9 +306,9 @@ LIST=""
 # shellcheck disable=SC2086
 [ -z "$PRESENT" ] || LIST=$(find $PRESENT -type f 2>/dev/null | sort)
 
-printf '%s\n' "$LIST" | ENG="$ENG" SHOWFILES="$SHOWFILES" awk '
+printf '%s\n' "$LIST" | SHOWFILES="$SHOWFILES" awk '
   BEGIN {
-    BINMODE = 3; eng = ENVIRON["ENG"]
+    BINMODE = 3
     ng = split("levels characters items abilities dialogue quests", G, " ")
     nfl["levels"] = split("levels areas maps worlds stages", t1, " ")
     nfl["characters"] = split("enemies characters npcs", t2, " ")
@@ -344,12 +318,9 @@ printf '%s\n' "$LIST" | ENG="$ENG" SHOWFILES="$SHOWFILES" awk '
     nfl["quests"] = split("quests missions objectives", t6, " ")
     for (i = 1; i <= 6; i++) { FL["levels", i] = t1[i]; FL["characters", i] = t2[i]; FL["items", i] = t3[i]
       FL["abilities", i] = t4[i]; FL["dialogue", i] = t5[i]; FL["quests", i] = t6[i] }
-    if (eng == "unity") { nfl["items"]++; FL["items", nfl["items"]] = "*Item*.asset" }
   }
-  # Is e one of the engine data extensions for type g.
+  # Is e one of the data extensions for type g.
   function extok(g, e) {
-    if (eng == "unreal") return (e == "uasset")
-    if (eng == "unity") return (e == "json" || e == "yaml" || e == "asset" || e == "prefab")
     if (g == "characters") return (e == "json" || e == "tres" || e == "asset" || e == "yaml" || e == "tscn" || e == "prefab")
     if (g == "quests") return (e == "json" || e == "yaml")
     return (e == "json" || e == "tres" || e == "asset")
@@ -368,13 +339,11 @@ printf '%s\n' "$LIST" | ENG="$ENG" SHOWFILES="$SHOWFILES" awk '
     # The first folder to look in: under assets/ only below assets/data/.
     first = 2; datalock = 0
     if (root == "assets") { datalock = 1; first = (n >= 3 && tolower(seg[2]) == "data") ? 3 : n }
-    srcroot = (eng == "godot" && root == "src")
+    srcroot = (root == "src")
     for (gi = 1; gi <= ng; gi++) {
       g = G[gi]; hit = 0; nh = 0
-      # Web has no scene files: its levels are data files in a levels/ folder.
-      if (g == "levels" && eng != "web") {
-        sceneext = (eng == "godot") ? "tscn" : ((eng == "unity") ? "unity" : "umap")
-        if (ext != sceneext) continue
+      if (g == "levels") {
+        if (ext != "tscn") continue
         hit = 1
         for (i = 2; i < n; i++) { w = tolower(seg[i]); if (isfolder(g, w) && !(w in hs)) { hs[w] = 1; hn[++nh] = w } }
       } else if (g == "dialogue") {
@@ -386,7 +355,6 @@ printf '%s\n' "$LIST" | ENG="$ENG" SHOWFILES="$SHOWFILES" awk '
         if (extok(g, ext)) {
           for (i = first; i < n; i++) { w = tolower(seg[i]); if (isfolder(g, w) && !(w in hs)) { hs[w] = 1; hn[++nh] = w; hit = 1 } }
         }
-        if (eng == "unity" && g == "items" && root == "Assets" && ext == "asset" && index(fname, "Item") > 0) { hit = 1; hn[++nh] = "*Item*.asset" }
       }
       if (hit) {
         tot[g]++

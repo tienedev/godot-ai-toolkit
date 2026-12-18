@@ -49,7 +49,7 @@ room by room; `topdown` for top-down horror; `static` for a room watched through
 - **Feeling:** the player feels psychological dread by listening for the hunter while searching a
   room, because looking costs attention and the sound comes before the sight.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - A hunter that learns where you hide → not tested yet: ask for it after play and the AI will try it untested
 - A mansion of locked doors, keys and puzzles → grow it

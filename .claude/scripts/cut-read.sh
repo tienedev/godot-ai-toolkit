@@ -1,13 +1,10 @@
 #!/usr/bin/env bash
 # cut-read.sh — what /cut reads to see what exists, as rows: the brief's Features and their marks,
-# its Keep, Avoid and Out of scope lines and its Dates line; project.goal; the built game's last
-# check record (a one-shot) or smoke command (a project); the feel log; the
-# polish list; and the stories traced to a Features item. It proposes nothing: which item to cut,
-# and why, is /cut's call.
+# its Keep, Avoid and Out of scope lines and its Dates line; project.goal; the project's smoke
+# command; the feel log; the polish list; and the stories traced to a Features item. It proposes
+# nothing: which item to cut, and why, is /cut's call.
 #
-# The game is the one design/game-brief.md describes: the one-shot whose prototypes/<name>/brief.md
-# is the same text (or, failing that, has the same title), else the project itself. A root with a
-# package.json is a project, a grown one-shot included.
+# The game is the project design/game-brief.md describes (a throwaway prototype is never cut).
 #
 # Usage: bash .claude/scripts/cut-read.sh [--today YYYY-MM-DD] [--target YYYY-MM-DD] [--root DIR]
 #   --today    the date the rows count from; default today
@@ -16,9 +13,7 @@
 #   -h, --help this text
 #
 # Output: TSV.
-#   brief          <path>                      a brief /cut writes: design/game-brief.md, and the
-#                                              game's folder copy while it is the same text
-#   brief_differs  <path>                      the game's folder copy is other text: not written
+#   brief          <path>                      the brief /cut writes: design/game-brief.md
 #   brief          none                        no design/game-brief.md (exit 1)
 #   title          <working title>
 #   feature        <n> built|not_yet <item>    the Features list, numbered as /create-stories does
@@ -32,10 +27,7 @@
 #   goal           <value> set|unknown <file> | - unset   project.local.yaml, then project.yaml
 #   dates          asked|not_asked|guess       asked for sell, early_access and publisher; guess
 #                                              when the goal is unset or not one of the nine
-#   game           one-shot <folder> | project .
-#   record         <path> <time> fresh|stale [<a game file newer than it>] | none
-#   open           <check> <why or ->          a fail in the record not marked deliberate
-#   smoke          <command> | none <why>      a project: the engine table's smoke command
+#   smoke          <command> | none <why>      the engine table's smoke command
 #   feel           <path> <passes> | none
 #   polish         <path> <open> <ticked> | none | other_game <its title>
 #   polish_row     open|ticked <row>
@@ -91,20 +83,7 @@ BRIEF=design/game-brief.md
 [ -f "$BRIEF" ] || { printf 'brief\tnone\n'; exit 1; }
 yget() { [ -f "$2" ] && YG_PATH=$1 awk -f "$HERE/yaml-get.awk" "$2"; }
 
-# ---- Which game: a one-shot whose brief is this one, or the project -----------------------------
-GAME=project; FOLDER=""; COPY=""
-if [ ! -f package.json ]; then
-  TL=$(grep -m1 '^# Game Brief:' "$BRIEF" | tr -d '\r'); SAME=""
-  for d in prototypes/*/; do
-    d=${d%/}; [ -f "$d/brief.md" ] || continue
-    if cmp -s "$d/brief.md" "$BRIEF"; then COPY=$d; break; fi
-    [ -z "$SAME" ] && [ -n "$TL" ] && [ "$(grep -m1 '^# Game Brief:' "$d/brief.md" | tr -d '\r')" = "$TL" ] && SAME=$d
-  done
-  FOLDER=${COPY:-$SAME}; [ -n "$FOLDER" ] && GAME=one-shot
-fi
 printf 'brief\t%s\n' "$BRIEF"
-if [ -n "$COPY" ]; then printf 'brief\t%s\n' "$COPY/brief.md"
-elif [ -n "$FOLDER" ]; then printf 'brief_differs\t%s\n' "$FOLDER/brief.md"; fi
 
 # ---- The brief ------------------------------------------------------------------------------------
 awk -v today="$TODAY" "$DATES"'
@@ -168,49 +147,16 @@ case "$GOAL" in
 esac
 printf 'dates\t%s\n' "$D"
 
-# ---- The built game -------------------------------------------------------------------------------
-if [ "$GAME" = one-shot ]; then
-  printf 'game\tone-shot\t%s\n' "$FOLDER"
-  EV="$FOLDER/evidence"; REC="$EV/check-run.yaml"
-  if [ -f "$REC" ]; then
-    # Stale when a game file changed after the record: the brief, feel log and polish list are
-    # not the game, and the evidence and dist folders are the checks' and the share's.
-    NEWER=$(find "$FOLDER" \( -path "$EV" -o -path "$FOLDER/dist" \) -prune -o -type f \
-      ! -name brief.md ! -name feel-log.md ! -name polish-list.md -newer "$REC" -print 2>/dev/null | head -1)
-    awk -v rec="$REC" -v newer="$NEWER" '
-      function flush() {
-        if (id == "") return
-        if (res == "fail" && mk != "deliberate") open_[++no] = id "\t" (why == "" ? "-" : why)
-        id = ""
-      }
-      { sub(/\r$/, "") }
-      /^time: / { tm = substr($0, 7); gsub(/"/, "", tm); next }
-      /^checks:/ { inc = 1; next }
-      /^[a-z_]+:/ { flush(); inc = 0; next }
-      inc && /^  - id: / { flush(); id = substr($0, 9); res = ""; mk = ""; why = ""; next }
-      inc && /^    result: / { res = substr($0, 13); next }
-      inc && /^    mark: / { mk = substr($0, 11); next }
-      inc && /^    why: / { why = substr($0, 10); sub(/^"/, "", why); sub(/"$/, "", why); gsub(/\\"/, "\"", why); next }
-      END {
-        flush()
-        print "record\t" rec "\t" (tm == "" ? "-" : tm) "\t" (newer == "" ? "fresh" : "stale\t" newer)
-        for (i = 1; i <= no; i++) print "open\t" open_[i]
-      }' "$REC"
-  else printf 'record\tnone\n'; fi
-  FL="$FOLDER/feel-log.md"
+# ---- The smoke command -----------------------------------------------------------------------
+ENG=""
+for yf in project.local.yaml project.yaml; do [ -n "$ENG" ] || ENG=$(yget engine.name "$yf"); done
+if [ -z "$ENG" ]; then printf 'smoke\tnone\tno engine set\n'
 else
-  printf 'game\tproject\t.\n'
-  printf 'record\tnone\n'
-  ENG=""
-  for yf in project.local.yaml project.yaml; do [ -n "$ENG" ] || ENG=$(yget engine.name "$yf"); done
-  if [ -z "$ENG" ]; then printf 'smoke\tnone\tno engine set\n'
-  else
-    CMD=$(awk -F'\t' -v engine="$ENG" -v col=smoke -f "$HERE/engine-row.awk" "$HERE/../engines/engines.tsv" 2>/dev/null)
-    if [ -n "$CMD" ]; then printf 'smoke\t%s\n' "$CMD"
-    else printf 'smoke\tnone\tthe engine table has no smoke command for %s\n' "$ENG"; fi
-  fi
-  FL=design/feel-log.md
+  CMD=$(awk -F'\t' -v engine="$ENG" -v col=smoke -f "$HERE/engine-row.awk" "$HERE/../engines/engines.tsv" 2>/dev/null)
+  if [ -n "$CMD" ]; then printf 'smoke\t%s\n' "$CMD"
+  else printf 'smoke\tnone\tthe engine table has no smoke command for %s\n' "$ENG"; fi
 fi
+FL=design/feel-log.md
 
 # ---- The feel log ------------------------------------------------------------------------------
 if [ -f "$FL" ]; then

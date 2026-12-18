@@ -53,7 +53,7 @@
 - **Feeling:** the player feels speed on the edge of control by holding a drift through a corner,
   because the slide is easy to start and leaving it at the right moment pays off.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Cars that deform and handle worse when hit → not tested yet: ask for it after play and the AI will try it untested
 - Force feedback and haptics → not tested yet: ask for it after play and the AI will try it untested

@@ -50,9 +50,9 @@ if [ -f "project.yaml" ] && [ -f ".claude/hooks/yaml-helper.sh" ]; then
   if [ -n "$ENGINE_NAME" ]; then
     FRESH_PROJECT=false
   fi
-  # A project that names its own code root (engine.code_root, often `.` for a
-  # flat web game with no engine set) is set up, whatever its folders are
-  # called. The source-file test below only looks in src/, Assets/ and Source/.
+  # A project that names its own code root (engine.code_root) is set up,
+  # whatever its folders are called. The source-file test below only looks in
+  # src/.
   # A key that is set but unusable (`<TAB>invalid<TAB><reason>`) counts too: the
   # project named a code root, and session-start already says NOT ASSESSED for it.
   if [ "$FRESH_PROJECT" = true ]; then
@@ -84,17 +84,13 @@ if [ -f "design/gdd/game-concept.md" ] || [ -f "design/game-brief.md" ]; then
   FRESH_PROJECT=false
 fi
 
-# Check if source code exists.
-#
-# All three code roots, not just `src/`. Per .claude/docs/directory-structure.md
-# `src/` is the Godot row; Unity builds from `Assets/` and Unreal from
-# `Source/`. Testing only `src/` meant a Unity project with a full codebase
-# could still be greeted with "NEW PROJECT ... Run: /start".
+# Check if source code exists in `src/`, the Godot code root
+# (.claude/docs/directory-structure.md).
 #
 # Tested directly rather than through resolve_code_root: this check runs before
 # the config helper is guaranteed to be sourced, and "is there any code at all"
 # does not need the engine to be known.
-for _root in src Assets Source; do
+for _root in src; do
   [ -d "$_root" ] || continue
   SRC_CHECK=$(find "$_root" -type f \( -name "*.gd" -o -name "*.cs" -o -name "*.cpp" -o -name "*.c" -o -name "*.h" -o -name "*.hpp" -o -name "*.rs" -o -name "*.py" -o -name "*.js" -o -name "*.ts" \) 2>/dev/null | head -1)
   if [ -n "$SRC_CHECK" ]; then
@@ -131,7 +127,7 @@ fi
 if [ "$FRESH_PROJECT" = true ]; then
   echo ""
   echo "🚀 NEW PROJECT: No engine configured, no game concept, no source code."
-  echo "   This looks like a fresh start! Run: /start"
+  echo "   This looks like a fresh start! Run: /start (or /setup-engine godot if you know the way)"
   echo ""
   echo "💡 To get a comprehensive project analysis, run: /project-stage-detect"
   echo "==================================="
@@ -172,14 +168,9 @@ fi
 
 # --- Resolve the engine-specific code root for checks 1, 3 and 4 ------------
 #
-# Checks 1, 3 and 4 were all hardcoded to `src/`, which .claude/docs/directory-
-# structure.md defines as the GODOT row of the code-root table -- Unity uses
-# `Assets/`, Unreal `Source/`. On those two engines every directory test below
-# failed, the source-file count came back 0, and NONE of the three checks ran.
-# A project with 200 undocumented Unity systems produced the same empty output
-# as a fully documented one.
+# The root is `src/` unless engine.code_root names another.
 #
-# Only the ROOT is engine-specific. The `core/`, `engine/` and `gameplay/`
+# Only the ROOT is configurable. The `core/`, `engine/` and `gameplay/`
 # sub-layout is CCGS's own convention, unchanged by the engine, so it stays
 # literal.
 #
@@ -198,10 +189,10 @@ if [ "$DOC_CHECKS" = true ] && [ -z "$CODE_ROOT" ]; then
     echo "ℹ️  NOT CHECKED: the code root is invalid ($(printf '%s' "$_DG_CR" | cut -f3))."
     echo "    Checks 1, 3 and 4 (design and architecture docs for existing code) did NOT run."
     echo "    Suggested action: fix engine.code_root in project.yaml, or remove it to use the engine's folder"
-  elif [ -d src ] || [ -d Assets ] || [ -d Source ]; then
+  elif [ -d src ]; then
     echo "ℹ️  NOT CHECKED: code exists but the code root is ambiguous (engine.name unset, and the tree does not name one unambiguously)."
     echo "    Checks 1, 3 and 4 (design and architecture docs for existing code) did NOT run."
-    echo "    Suggested action: /setup-engine, or set engine.name in project.yaml"
+    echo "    Suggested action: /setup-engine godot, or set engine.name in project.yaml"
   fi
 fi
 
@@ -246,8 +237,9 @@ if [ -d "prototypes" ]; then
       # Normalize path separators for Windows
       proto_dir=$(echo "$proto_dir" | sed 's|\\|/|g')
 
-      # Check for README.md or CONCEPT.md; a one-shot from /prototype keeps its brief.md instead
-      if [ ! -f "${proto_dir}/README.md" ] && [ ! -f "${proto_dir}/CONCEPT.md" ] && [ ! -f "${proto_dir}/brief.md" ]; then
+      # A README.md or CONCEPT.md, or what /prototype writes: REPORT.md after play,
+      # SPIKE-NOTE.md for a spike
+      if [ ! -f "${proto_dir}/README.md" ] && [ ! -f "${proto_dir}/CONCEPT.md" ] && [ ! -f "${proto_dir}/REPORT.md" ] && [ ! -f "${proto_dir}/SPIKE-NOTE.md" ]; then
         proto_name=$(basename "$proto_dir")
         UNDOCUMENTED_PROTOS+=("$proto_name")
       fi
@@ -256,7 +248,7 @@ if [ -d "prototypes" ]; then
     if [ ${#UNDOCUMENTED_PROTOS[@]} -gt 0 ]; then
       echo "⚠️  GAP: ${#UNDOCUMENTED_PROTOS[@]} undocumented prototype(s) found:"
       for proto in "${UNDOCUMENTED_PROTOS[@]}"; do
-        echo "    - prototypes/$proto/ (no README, CONCEPT doc or brief)"
+        echo "    - prototypes/$proto/ (no README, REPORT or SPIKE-NOTE)"
       done
       echo "    Suggested action: /reverse-document concept prototypes/[name]"
     fi

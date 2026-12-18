@@ -1,6 +1,6 @@
 # Chipset: sandbox
 
-There is no tested way to build deep simulation yet: a one-shot sandbox is one small space with a
+There is no tested way to build deep simulation yet: a prototype sandbox is one small space with a
 few materials and tools whose rules are few and readable, never a whole simulated world.
 
 **Camera:** `first`, building and breaking up close; `orbit` around a small build site;
@@ -52,7 +52,7 @@ few materials and tools whose rules are few and readable, never a whole simulate
 - **Feeling:** the player feels creative ownership by building something and then using it, because
   the pieces snap together easily and the thing works.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - A world that keeps running out of sight → not tested yet: ask for it after play and the AI will try it untested
 - People and police who react to trouble → not tested yet: ask for it after play and the AI will try it untested

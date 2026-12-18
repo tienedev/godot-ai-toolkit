@@ -6,39 +6,37 @@ that is `null`, empty or missing has no block here, and its files go to the
 **Primary** block. For depth on one point, read that specialist's agent file by
 heading (`.claude/agents/<name>.md`), never whole.
 
-Before any version-qualified claim, read `docs/engine-reference/<engine>/VERSION.md`
+Before any version-qualified claim, read `docs/engine-reference/godot/VERSION.md`
 and grep `deprecated-apis.md` and `breaking-changes.md` there for the API. An API
 the reference does not cover is marked unverified, never asserted from memory.
 
-## Code files (`specialists.code`: `.gd`, `.cs`, `.cpp`, `.ts`/`.js`)
+## Code files (`specialists.code`: `.gd`, `.cs`, GDExtension `.cpp`/`.rs`)
 
 - **Frame-rate independence**: every movement, timer and rate in a per-frame
-  callback is scaled by delta (`_process`/`_physics_process` delta, `Time.deltaTime`,
-  `DeltaSeconds`, the frame's `dt`). A fixed step per frame is a defect.
+  callback is scaled by delta (`_process`/`_physics_process` delta). A fixed step per frame is a defect.
 - **Hot paths**: no allocation per frame (new arrays, dictionaries, strings,
-  `new`, `instantiate()`, closures, LINQ, `get_node()`/`$Path`/`GetComponent`/`querySelector`
-  lookups) inside update loops; cache in `_ready`/`@onready`/`Awake`/constructor.
-- **Lifetime**: a node, actor or object that can be freed is checked before use
-  (`is_instance_valid`, `IsValid`, null) when it is held past the frame it was
+  `new`, `instantiate()`, closures, LINQ, `get_node()`/`$Path`/`GetNode<T>()`
+  lookups) inside update loops; cache in `_ready`/`@onready`/`_Ready()`.
+- **Lifetime**: a node or object that can be freed is checked before use
+  (`is_instance_valid`, `IsInstanceValid`, null) when it is held past the frame it was
   fetched in: a stored reference to something freed elsewhere, a signal or
-  callback that fires after `queue_free()`/`Destroy`.
+  callback that fires after `queue_free()`.
 - **Language idioms**: static typing (GDScript), no Godot 3 syntax (`yield`,
-  string `connect`); Unity: no `Find` or `GetComponent` per frame, no boxing in
-  hot paths; Unreal: `UPROPERTY` on every `UObject*` the GC must see; Web: no
-  DOM work in the game loop.
+  string `connect`); C#: `partial` on every node class, no boxing `Variant` in hot
+  paths; GDExtension: a node handed to the tree is not `memdelete()`d.
 - **Signals and events**: connected once, disconnected when the listener goes
   first; no synchronous call chains disguised as signals.
 
-## Shader files (`specialists.shader`: `.gdshader`, `.hlsl`, `.shader`, `.usf`, shader graphs)
+## Shader files (`specialists.shader`: `.gdshader`, `.gdshaderinc`, visual shaders)
 
 - Renderer and shader type fit the project (`shader_type`, render mode,
-  Forward+/Mobile/Compatibility, URP/HDRP).
+  Forward+/Mobile/Compatibility).
 - Per-pixel cost: texture samples, branches on per-pixel values, loops with a
   variable count, `discard` on opaque surfaces, overdraw on transparent ones.
 - Precision and range: division by a value that can reach zero, `pow` of a
   negative base, normalising a zero vector, unclamped values fed to colour.
 - Uniforms have hints and sane defaults; time-based effects use the engine's
-  `TIME` (or equivalent), never a CPU-side per-frame uniform update.
+  `TIME`, never a CPU-side per-frame uniform update.
 
 ## UI files (`specialists.ui`: screens, widgets, HUD, menus)
 
@@ -55,9 +53,9 @@ the reference does not cover is marked unverified, never asserted from memory.
 - Scene and node structure: ownership clear, no reaching up the tree
   (`get_parent().get_parent()`), no absolute paths to other scenes' nodes.
 - Lifecycle hooks used for what they are for (`_ready` vs `_enter_tree`,
-  `Awake` vs `Start`, `BeginPlay`); nothing relies on sibling order.
+  `_init`); nothing relies on sibling order.
 - Autoloads, singletons and managers hold no game state another system writes.
-- Files the editor writes (`.tscn`, `.tres`, `.uid`, `.meta`, `.uasset`) are
+- Files the editor writes (`.tscn`, `.tres`, `.uid`, `.import`) are
   consistent with the scripts that use them.
 
 ## Limits

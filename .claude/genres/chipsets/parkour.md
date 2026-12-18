@@ -46,7 +46,7 @@
 - **Feeling:** the player feels kinetic flow by chaining a vault into a wall run into a slide
   without losing speed, because each clean move carries its speed into the next.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - A ghost of your best run to race → change it after play
 - A grapple and swinging → add it as a feature

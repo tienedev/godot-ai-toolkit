@@ -142,13 +142,13 @@ Fixture defaults.
 **Fixture:**
 - `CLAUDE.md` exists; `.claude/agents/gameplay-programmer.md` exists
 - `project.yaml` has no `engine.name`, technical-preferences has
-  `[TO BE CONFIGURED]`, and both `src/` and `Assets/` exist (ambiguous tree)
+  `[TO BE CONFIGURED]`, no `src/` exists, and the code lives in `game/`
 
 **Input:** `/onboard gameplay-programmer`
 
 **Expected behavior:**
-1. Skill tries to resolve the code root and finds it unresolved (two candidate
-   roots, no engine set)
+1. Skill tries to resolve the code root and finds it unresolved (no `src/`,
+   no engine set)
 2. It does not default to `src/`
 3. The code-dependent sections (Project Architecture, Key Files) are written as
    `NOT ASSESSED — code root unresolved` rather than filled from a guess — the

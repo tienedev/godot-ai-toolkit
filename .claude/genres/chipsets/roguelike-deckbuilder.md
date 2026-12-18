@@ -1,7 +1,7 @@
 # Chipset: roguelike-deckbuilder
 
 A run that builds a deck card by card on the way up a generated map; the card battler is a duel
-between two decks built beforehand. A one-shot is one short run: a few floors and a boss.
+between two decks built beforehand. A prototype is one short run: a few floors and a boss.
 
 **Camera:** `static`, the fight seen from the player's side; `fixed` for cards on a 3D table.
 
@@ -27,7 +27,7 @@ between two decks built beforehand. A one-shot is one short run: a few floors an
   order they happen; the enemy turn and long chains speed up on a key. Why: the player sees why each
   number changed. Break it when: a speed run where cards resolve at once on purpose.
 - **rising-count**: Damage and score count up one hit or trigger at a time, each step higher in
-  pitch on top of the starter's pitch variation, and a kill or a beaten target lands with a burst.
+  pitch, and a kill or a beaten target lands with a burst.
   Why: a good turn builds, and the big total feels earned. Break it when: every card does one plain
   thing and nothing chains.
 - **hand-feel**: The hand fans out, a card under the pointer lifts and explains its keywords, it is
@@ -55,7 +55,7 @@ between two decks built beforehand. A one-shot is one short run: a few floors an
 - **Feeling:** the player feels clever by winning with a deck they trimmed, because they skipped
   weak rewards and the winning turn played out in order.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Several characters, each with its own cards → grow it
 - Written events with choices → add it as a feature

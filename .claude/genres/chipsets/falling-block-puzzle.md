@@ -19,8 +19,8 @@ ghost piece, or the bonus for clearing several rows at once.
   with the head at any speed. Break it when: one tap places a piece, a slow casual game played with
   the mouse.
 - **clear-beat**: Cleared rows flash and hold for a beat before the stack drops with a thud; in a
-  chain each step plays in its real order, louder than the last, on top of the starter's rising
-  pitch. Why: the player watches the payoff they set up. Break it when: speed is everything, a mode
+  chain each step plays in its real order, louder and higher than the last.
+  Why: the player watches the payoff they set up. Break it when: speed is everything, a mode
   where clears vanish at once.
 
 ## Feel variants
@@ -43,7 +43,7 @@ ghost piece, or the bonus for clearing several rows at once.
 - **Feeling:** the player feels a clutch rescue by clearing a tall stack just below the top, because
   the danger was plain and one big clear turned the run.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - A hold slot that keeps one piece for later → change it after play
 - Spins and other trick clears scored as specials → change it after play

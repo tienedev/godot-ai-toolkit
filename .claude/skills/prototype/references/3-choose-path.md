@@ -7,13 +7,14 @@
 
 **In this file:**
 
-- Path: Engine (engine project)
+- Path: Engine (a Godot project)
 - Path: Paper (rules document + play log)
-- The path question (the browser sketch is its third option)
+- The path question
 
-This route runs when the project names an engine. Select the prototype path. If `--path
-engine` or `--path paper` was typed after the skill name, use that. Otherwise, use this
-quick-reference first, then read the full path details below:
+Select the prototype path. If `--path engine` or `--path paper` was typed after the skill
+name, use that. A game asked for to play ("make me a game", a brief just built with Build it)
+is the Engine path: ask nothing. Otherwise, use this quick-reference first, then read the full
+path details below:
 
 | Genre | Recommended path | Key reason |
 |-------|-----------------|------------|
@@ -32,33 +33,23 @@ quick-reference first, then read the full path details below:
 
 **Rule of thumb:** "Does this feel right?" → Engine. "Are these rules interesting?" or "Is this logic correct?" → Paper.
 
-### Path: Engine (engine project)
+### Path: Engine (a Godot project)
 
 **Best for:** Action games, platformers, physics-heavy games, anything where
 moment-to-moment feel IS the hypothesis, tested in the engine the game ships in.
 
 Expect several rounds of iteration: this is normal, not a failure.
 
-**Limitation — requires engine installed and running.** This path is a
-multi-turn collaborative loop:
-1. You write the code
-2. User runs it in the engine
-3. User reports errors or observations
-4. You fix and iterate
+**Requires Godot installed.** You write the project, run it and read its errors
+yourself (`references/5b-check.md`), and look at its screenshots; the person plays it
+and says how it feels; you change it and check it again.
 
 **Sunk cost rule:** If the user has been iterating for more than 2 hours without
 reaching a playable state, stop. The scope is too large or the question is wrong.
 Reframe the hypothesis and simplify aggressively, or switch to Paper path.
 
-**Output:** A minimal runnable engine project in `prototypes/[name]-concept/`.
-
-**Lighter alternative — Love2D (Lua):** If the project engine (Godot, Unity, Unreal)
-feels too heavy to stand up for a throwaway build, consider Love2D — a minimal 2D
-framework that installs in minutes, requires no project scaffolding, and renders
-natively. Balatro was made in it. It is heavier than opening a browser and lighter
-than setting up a full engine project. Best for 2D
-action/platformer feel validation when the project engine is 3D-first or takes
-significant time to configure.
+**Output:** A minimal runnable Godot project in `prototypes/<name>/`, 2D or 3D as the
+brief's Look says.
 
 ---
 
@@ -87,8 +78,8 @@ cannot tell you whether jumping feels right or whether explosions feel satisfyin
 **Narrative tools for this path:** For dialogue-heavy and story-driven games, skip the
 generic rules doc — use a dedicated narrative scripting tool instead:
 - **Twine** — zero-code hypertext fiction; ideal for branching structure experiments and choice-impact testing
-- **Ink** (Inkle) — plain-text scripting language used in *80 Days*, *Heaven's Vault*, and *Overboard*; exports directly to Unity and Godot
-- **Yarn Spinner** — dialogue scripting used in *A Short Hike*, *DREDGE*, and *Night in the Woods*; integrates natively with Unity and Godot
+- **Ink** (Inkle) — plain-text scripting language used in *80 Days*, *Heaven's Vault*, and *Overboard*; runs in Godot through a plugin
+- **Yarn Spinner** — dialogue scripting used in *A Short Hike*, *DREDGE*, and *Night in the Woods*; runs in Godot through a plugin
 
 All three let you write and playtest branching dialogue in minutes. Key metric for
 narrative prototypes: **time to first emotional beat** — how many exchanges before
@@ -96,16 +87,12 @@ the player feels something? If it takes more than 3-4 exchanges, the opening is 
 
 ---
 
-Assess which path best fits the hypothesis, then ask with the question tool, with your
-recommendation stated first. Ask it even when the person named the engine or says it is the
-only one they have: the browser sketch is one of the options now, never promised for later.
+When the path is still open, assess which fits the hypothesis, then ask with the question
+tool, with your recommendation stated first.
 
 - **Prompt**: "Which prototype path would you like to use? (Based on your concept, I'd recommend [path] — [one sentence reason].)"
 - **Options**:
-  - `Engine — native prototype` — action, platformer, physics, or anything where feel is the hypothesis. Several iteration rounds are normal. Needs the engine installed.
+  - `Engine — Godot prototype` — action, platformer, physics, or anything where feel is the hypothesis. Several iteration rounds are normal.
   - `Paper — rules document + play log` — strategy, economy, logic, board-game-style mechanics. Cannot validate feel.
-  - `Browser sketch (not recommended here)` — a playable one-folder browser game, built in one go. This project names an engine, so the sketch is thrown away when the engine build starts; it suits testing the loop before the engine is installed, not feel.
-
-**Browser sketch chosen:** go on at One-shot 1 with this concept's question, then Phases 6-9.
 
 ---

@@ -1,6 +1,6 @@
 # Chipset: trivia-quiz
 
-There is no tested way to build large authored content yet: a one-shot uses a short, prepared set of questions
+There is no tested way to build large authored content yet: a prototype uses a short, prepared set of questions
 with checked answers.
 
 **Camera:** `static`, the question and answer choices fill the screen.
@@ -45,7 +45,7 @@ Phone controllers, remote contestants and hosted live shows need a server: not b
 - **Feeling:** the player feels capable by recalling an answer before the reveal confirms it
   ([kahoot-3]).
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - More topics, difficulty bands and fresh question sets → grow it
 - Local buzzers and team turns → change it after play

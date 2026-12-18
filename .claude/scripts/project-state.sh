@@ -158,22 +158,20 @@ if [ -z "$ENGINE" ] && [ -f "$LEGACY" ]; then
   esac
   [ -n "$ENGINE" ] && { ESRC="$LEGACY"; CSRC="$LEGACY"; }
 fi
-# The code root each engine's own toolchain builds from, from the engine table
-# (Godot src/, Unity Assets/, Unreal Source/, Web src/): the one reader,
-# engine-row.awk, which resolve_code_root uses too.
+# The code root from the engine table (src/): the one reader, engine-row.awk,
+# which resolve_code_root uses too.
 if [ -n "$ENGINE" ] && [ -f "$HERE/engine-row.awk" ] && [ -f "$HERE/../engines/engines.tsv" ]; then
   CODE_ROOT=$(awk -F'\t' -v engine="$ENGINE" -v col=code_root -f "$HERE/engine-row.awk" "$HERE/../engines/engines.tsv")
 fi
 if [ -z "$CODE_ROOT" ]; then
-  # No usable engine: believe the tree only when exactly one root is present.
-  # Names are compared exactly against the listing, never with `[ -d Assets ]`,
-  # which is also true for Godot's assets/ on a case-insensitive filesystem.
-  n=0; found=""
+  # No usable engine: believe the tree when src/ is present. The name is
+  # compared exactly against the listing, never with `[ -d src ]`, which is
+  # also true for Src/ on a case-insensitive filesystem.
+  found=""
   for d in */; do
-    d="${d%/}"
-    case "$d" in src|Assets|Source) found="$d"; n=$((n + 1)) ;; esac
+    [ "${d%/}" = src ] && found=src
   done
-  if [ "$n" = 1 ]; then CODE_ROOT="$found"; CSRC="detected"; else CSRC=""; fi
+  if [ -n "$found" ]; then CODE_ROOT="$found"; CSRC="detected"; else CSRC=""; fi
 fi
 
 # resolve_code_root's step 0, applied last here so the engine row is unchanged:
@@ -238,8 +236,8 @@ if [ -f project.yaml ]; then
 fi
 
 if [ -n "$CODE_ROOT" ]; then
-  # The source extensions detect-gaps.sh check 1 counts. A root of `.` (a flat
-  # web game) does not enter the CODE_ROOT_SKIP folders at the top.
+  # The source extensions detect-gaps.sh check 1 counts. A root of `.` (code at the
+  # project root) does not enter the CODE_ROOT_SKIP folders at the top.
   set -- -type f \( -name '*.gd' -o -name '*.cs' -o -name '*.cpp' \
          -o -name '*.c' -o -name '*.h' -o -name '*.hpp' -o -name '*.rs' -o -name '*.py' \
          -o -name '*.js' -o -name '*.ts' \)

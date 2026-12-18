@@ -46,7 +46,7 @@ themselves, flips and grabs on a press, or for a timed run with its listed goals
 - **Feeling:** the player feels kinetic flow by linking a grind, a manual and a ramp into one combo,
   because the balance move keeps the line alive and the landing forgives.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - A park editor → not tested yet: ask for it after play and the AI will try it untested
 - A career of parks and pro goals → grow it

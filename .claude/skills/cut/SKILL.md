@@ -3,7 +3,7 @@ name: cut
 description: "Proposes cuts and a polish list to finish the game from its brief and what is built; the person picks each cut. A game to sell also gets a release date and a feature freeze. Use when asked what to cut, how to finish or ship it, or for a polish list."
 argument-hint: "[no arguments]"
 user-invocable: true
-allowed-tools: Read, Glob, Grep, AskUserQuestion, Bash(bash "*/.claude/skills/cut/../../hooks/yaml-helper.sh" resolve_config *), Bash(bash .claude/scripts/cut-read.sh*), Bash(bash .claude/scripts/cut-apply.sh *), Bash(bash .claude/scripts/config-set.sh project.goal *), Bash(bash .claude/scripts/one-shot-check.sh *), Bash(bash .claude/scripts/one-shot-run.sh *), Bash(find prototypes/*), Bash(timeout 900 npm run smoke), Bash(timeout 900 godot --headless *), Bash(git rev-parse *), Bash(git add design/*), Bash(git commit -m *)
+allowed-tools: Read, Glob, Grep, AskUserQuestion, Bash(bash "*/.claude/skills/cut/../../hooks/yaml-helper.sh" resolve_config *), Bash(bash .claude/scripts/cut-read.sh*), Bash(bash .claude/scripts/cut-apply.sh *), Bash(bash .claude/scripts/config-set.sh project.goal *), Bash(bash .claude/scripts/with-timeout.sh 900 godot --headless *), Bash(git rev-parse *), Bash(git add design/*), Bash(git commit -m *)
 model: sonnet
 ---
 
@@ -34,12 +34,11 @@ Run `bash .claude/scripts/cut-read.sh` and keep its rows:
 
 | Rows | Use |
 |---|---|
-| `brief`, `title` | The briefs written, both copies while they are the same text. `brief none`: say "/cut works from the brief's Features list, and there is no `design/game-brief.md`", name `/scope-check` when `design/gdd/` has files, and stop. `brief_differs`: the game's folder copy differs; only `design/game-brief.md` is written, said in one line |
+| `brief`, `title` | The brief written. `brief none`: say "/cut works from the brief's Features list, and there is no `design/game-brief.md`", name `/scope-check` when `design/gdd/` has files, and stop |
 | `goal`, `dates` | `dates asked` or `not_asked` follows the goal. `goal - unset` (or `unknown`): guess it with `/start`'s goal table (`.claude/skills/start/SKILL.md`, Phase 4) from the brief's In your words, `hobby` when nothing fits, and show it *guessed* |
 | `feature`, `keep`, `avoid`, `out`, `cut` | The Features list by number, with its marks; the lists the proposals check |
 | `recorded`, `passed` | Dates already on the brief's Dates line, and any date already past |
-| `game`, `record`, `open` | A one-shot's last check record and its fails not marked deliberate |
-| `smoke` | A project's smoke command, from the engine table, or `none` with why |
+| `smoke` | The project's smoke command, from the engine table, or `none` with why |
 | `feel` | The feel log |
 | `polish`, `polish_row` | The polish list's rows and ticks. `polish other_game`: it is another game's; say so and write no polish rows |
 | `story`, `stories_other` | Stories traced to a Features item by number (`cut`: one already cut); a count of stories traced elsewhere, which /cut leaves alone (say so) |
@@ -47,32 +46,17 @@ Run `bash .claude/scripts/cut-read.sh` and keep its rows:
 Read the brief itself too: its Question, Hooks, First minute, Challenge, Goal & fail state and
 Build order give the reasons.
 
-- **Fresh first:** a `record ... stale` row means the game changed after its check record. A
-  changed game gets the light check, never the small check again: the small check is the
-  build's, and `one-shot-check.sh --record` records only that, so never run it here. First see
-  whether a light check is newer than every game file. For each marker on disk,
-  `evidence/changes.tsv` (a change's light check) and `evidence/cut-end.png` (an earlier /cut's),
-  run `find prototypes/<name> -type f -newer prototypes/<name>/evidence/<marker> ! -path '*/evidence/*' ! -path '*/dist/*' ! -name brief.md ! -name feel-log.md ! -name polish-list.md`.
-  - **One prints nothing:** that light check is fresh, so run nothing. Errors and a bot stop on
-    `changes.tsv`'s last line that the polish list lacks become rows.
-  - **Otherwise,** run the light check once, as `.claude/skills/prototype/references/one-shot-4-change.md` section 7 does before accept: its step 1 (keep) and step 2 (play it once), the shot
-    `prototypes/<name>/evidence/cut-end.png`. A `not_assessed` row: say "not checked: <why>"
-    in one line. Fix nothing: each error, bot stop and `changed` or `gone` keep row becomes a
-    polish row.
-
-  These rows end `· from: light check of <date>`. The stale `record` row stays; its `open` rows
-  still count.
-- **A project:** `smoke <command>`: run `timeout 900 <command>` once, as it is: no pipe, redirect
-  or second command (the permission is for that command alone). A failure is a polish row
-  (`from: smoke run of <date>`); a pass adds none. `record none` with no smoke command to run:
-  say in one line that the polish rows come from the feel log and the person.
+- **The smoke command:** `smoke <command>`: run `bash .claude/scripts/with-timeout.sh 900 <command>` once, as it is: no pipe,
+  redirect or second command (the permission is for that command alone). A failure is a polish
+  row (`from: smoke run of <date>`); a pass adds none. `smoke none`: say in one line that the
+  polish rows come from the feel log and the person.
 
 ## Phase 2: Propose
 
 **Cuts,** in this order, each with a reason from what exists:
 
 1. A `not_yet` item that Out of scope or Avoid already rules out.
-2. A `built` item whose check fails (`open`), offered as cut it or polish it.
+2. A `built` item the smoke run shows broken, offered as cut it or polish it.
 3. A `not_yet` item that no Question, Hook, First minute, Challenge, Goal & fail state or Keep
    line names.
 
@@ -82,8 +66,8 @@ it". **Never propose an item a Keep line names.** The person can still name any 
 **Marks brought up to date:** a `not_yet` item whose `story` row is Complete is shown built and
 marked `[x]` with the other writes.
 
-**Polish rows** come from what exists, never invented: each `open` row, each smoke failure, and what the person adds. Each row ends
-`· from: <source>`: `<check> check of <date>`, `smoke run of <date>` or `you said`. The person's rows and ticks stay; a row whose
+**Polish rows** come from what exists, never invented: each smoke failure, and what the person adds. Each row ends
+`· from: <source>`: `smoke run of <date>` or `you said`. The person's rows and ticks stay; a row whose
 source now passes is ticked, said in one line. Rows about a cut item go with the cut.
 
 ## Phase 3: Dates, for sell, early_access and publisher only

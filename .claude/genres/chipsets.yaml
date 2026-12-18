@@ -1,16 +1,26 @@
-# Chipsets: the genres. The card reads it once per game to match the genres and their sheets.
-# The builder never loads this file. A chipset is a genre and its sheet, chipsets/<name>.md, of
-# the genre's first-minute defaults and feels. Its name, is and matches lines are matched by
-# meaning, never shown as a menu. A sheet's source keys resolve in sources.md; no sheet line is
-# a number to trust. A later system names the step that
-# builds it, in the person's words: change it after play (one ask after play, in the one-shot);
-# grow it (more than a one-shot holds: levels, a roster, a career, progress kept between
-# sessions); add it as a feature (a system of its own, built after growing, from the brief's
-# Features); otherwise there is no tested way to build it yet, and the line says so with one phrase,
-# "→ not tested yet: ask for it after play and the AI will try it untested". What it cannot
-# build at all says "→ needs a server: not built yet" (shared leaderboards, ghost replays, daily
-# challenges, any other online play) or "→ not built yet" (paid boosts and ads). Phone touch
-# controls are built from the person's words but unchecked, so they say "→ not tested yet".
+# Chipsets: the genres. /prototype reads it once per game to match the genres and their sheets
+# for its one round of questions and the brief. A chipset is a genre and its sheet,
+# chipsets/<name>.md, of the genre's first-minute defaults and feels. Its name, is and matches
+# lines are matched by meaning, never shown as a menu. A sheet's source keys resolve in
+# sources.md; no sheet line is a number to trust.
+#
+# A sheet's Camera line names the usual camera with one word: static (one fixed view of the whole
+# play area, Camera2D or Camera3D that never moves), follow2d (a Camera2D that follows the player,
+# side or top view), topdown (straight down or near it, following), fixed (a Camera3D at a set
+# angle and distance, following without turning), chase (a Camera3D behind a moving vehicle or
+# runner, turning with it), orbit (a Camera3D on a SpringArm3D behind the character, turned by
+# the player), first (first person: the Camera3D at the eyes), strategy (angled from above, with
+# pan and zoom).
+#
+# A later system names the step that builds it, in the person's words: change it after play (one
+# change to the prototype, asked after play); grow it (more than a prototype holds: levels, a
+# roster, a career, progress kept between sessions: production, after PROCEED); add it as a
+# feature (a system of its own, a Features item built in production); otherwise there is no
+# tested way to build it yet, and the line says so with one phrase, "→ not tested yet: ask for it
+# after play and the AI will try it untested". What a prototype does not build at all says
+# "→ needs a server: not built yet" (shared leaderboards, ghost replays, daily challenges, any
+# other online play) or "→ not built yet" (paid boosts and ads). Phone touch controls are built
+# from the person's words but unchecked, so they say "→ not tested yet".
 # variety: a combat chipset's first-slice floor of enemy kinds (each attacks or moves
 # differently; bosses and elites count), scaled down from its best games' rosters to one level;
 # the brief's Features names it, never fewer than the person names.

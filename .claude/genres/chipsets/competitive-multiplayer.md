@@ -51,7 +51,7 @@ matchmaking, ranks and anti-cheat need a server: not built yet.
 - **Feeling:** the player feels sharp mastery by out-dodging a rival and taking the last point,
   because every hit was readable and both sides played by the same rules.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Matches between machines, with rollback or lag compensation
   → needs a server: not built yet

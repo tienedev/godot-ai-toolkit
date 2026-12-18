@@ -79,7 +79,7 @@ track, and the judgement calls.
 - Count narrative docs in `design/narrative/`
 - Count level designs in `design/levels/`
 
-**Source Code** (the code root — `src/` Godot and Web, `Assets/` Unity, `Source/` Unreal; resolve per `.claude/docs/code-root-resolution.md`):
+**Source Code** (the code root, `src/` by default; resolve per `.claude/docs/code-root-resolution.md`):
 - Count source files (language-agnostic)
 - Identify major systems (directories with 5+ files)
 - Check for core/, gameplay/, ai/, networking/, ui/ directories
@@ -98,7 +98,7 @@ track, and the judgement calls.
 
 **Prototypes** (`prototypes/`):
 - Count prototype directories
-- Check for READMEs (documented vs undocumented)
+- Check for a `REPORT.md` or `SPIKE-NOTE.md` (documented vs undocumented)
 - Assess if prototypes are archived or active
 
 **Architecture Docs** (`docs/architecture/`):
@@ -164,7 +164,7 @@ for gaps the tier above says to surface):
 - (`standard`/`full` only) "I see [N] systems under `<code root>/` but no ADRs in `docs/architecture/`. Were those decisions recorded somewhere else, or should we write the critical ones with `/architecture-decision`?"
 - (`standard`/`full` only) "No sprint plans in `production/`. Are you tracking work elsewhere (Jira, Trello, etc.)?"
 - "I found a game concept but no systems index. Have you decomposed the concept into individual systems yet, or should we run `/map-systems`?"
-- "Prototypes directory has 3 projects with no READMEs. Were these experiments, or do they need documentation?"
+- "Prototypes directory has 3 projects with no REPORT.md. Were these experiments, or do they need documentation?"
 
 ### 4. Generate Stage Report
 
@@ -269,9 +269,11 @@ resolved workflow tier surfaces** (step 3). At `standard`/`minimal`, do not
 suggest authoring optional docs (e.g. don't suggest `/reverse-document` for an
 absent GDD at `minimal`, where code is the expected next step):
 
+- **No engine set?** → `/setup-engine godot`: every build, a prototype included, is a Godot project
 - **No `design/game-brief.md` at `minimal`?** → `/reverse-document design <code root>`
   when the code root already holds the game (10 or more source files): it writes
-  the brief from what is built. With little or no code, `/brainstorm`.
+  the brief from what is built. With little or no code, `/prototype` (it writes the brief and
+  builds a throwaway prototype), or `/brainstorm` with no idea yet.
 - **Concept exists but no systems index?** → `/map-systems` to decompose into systems
 - **Missing design docs?** → `/reverse-document design <code root>/[system]`
 - **Missing architecture docs?** → `/architecture-decision` or `/reverse-document architecture`

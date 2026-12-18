@@ -49,7 +49,7 @@ with the ball, `fixed` for a 3D court.
 - **Feeling:** the player feels kinetic flow by stringing passes and shots into one play, because
   each press lands at once and a well-timed hit pays off.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Real teams, leagues and seasons → grow it
 - Ranked online matches → needs a server: not built yet

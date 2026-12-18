@@ -1,9 +1,9 @@
 ---
 name: smoke-check
-description: "Critical-path smoke gate before QA hand-off — runs the automated suite. A failed check means the build is not QA-ready."
+description: "Critical-path smoke gate before QA hand-off — runs gdUnit4, a headless parse and boot check, and a live run through the godot MCP. A failed check means the build is not QA-ready."
 argument-hint: "[sprint | quick | --platform pc|console|mobile|all]"
 user-invocable: true
-allowed-tools: Read, Glob, Grep, Write, AskUserQuestion, Bash(bash "*/.claude/skills/smoke-check/../../hooks/yaml-helper.sh" resolve_config *), Bash(bash .claude/scripts/project-coherence.sh*), Bash(command -v *), Bash(uname -s), Bash(godot --headless --path . --import), Bash(timeout 900 godot --headless *), Bash(timeout 1800 godot --headless *), Bash(grep -q 'com.unity.test-framework' Packages/manifest.json), Bash(echo present), Bash(echo ABSENT), Bash(bash .claude/scripts/test-run.sh web*), Bash(timeout 900 npm test), Bash(timeout 900 npm run smoke)
+allowed-tools: Read, Glob, Grep, Write, AskUserQuestion, Bash(bash "*/.claude/skills/smoke-check/../../hooks/yaml-helper.sh" resolve_config *), Bash(bash .claude/scripts/project-coherence.sh*), Bash(command -v *), Bash(uname -s), Bash(godot --headless --path . --import), Bash(bash .claude/scripts/with-timeout.sh 900 godot --headless *), Bash(bash .claude/scripts/with-timeout.sh 1800 godot --headless *), Bash(bash .claude/scripts/with-timeout.sh 120 godot --headless *), Bash(find * -name *.gd*), mcp__godot__run_project, mcp__godot__get_debug_output, mcp__godot__stop_project
 model: sonnet
 ---
 
@@ -12,7 +12,8 @@ model: sonnet
 # Smoke Check
 
 This skill is the gate between "implementation done" and "ready for QA
-hand-off". It runs the automated test suite, checks for test coverage gaps,
+hand-off". It runs the gdUnit4 suite and a headless parse and boot check,
+runs the game once through the godot MCP and reads its debug output, checks for test coverage gaps,
 batch-verifies critical paths with the person, and produces a PASS/FAIL
 report.
 

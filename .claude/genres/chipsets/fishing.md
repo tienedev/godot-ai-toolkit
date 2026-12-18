@@ -47,7 +47,7 @@ kinds caught, or for selling the catch to buy better gear.
 - **Feeling:** the player feels the weight of a big catch by fighting it in on a straining line
   after a quiet wait, because the true bite is clear and the reel rewards skill.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Many waters on a map, each with its own fish → grow it
 - A boat to sail and upgrade → add it as a feature

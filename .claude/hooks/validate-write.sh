@@ -56,7 +56,7 @@ INPUT=$(cat)
 # watch), or "prototypes" in the text written (a code file reaching into
 # prototypes/ names it). The path is tested only below the project root: the
 # payload's cwd and transcript_path, and the root part of an absolute path,
-# are the project's own folder, which can be named anything (.../Source/proj),
+# are the project's own folder, which can be named anything (.../games/proj),
 # and matching them sent every Write through the full parse. A path value that
 # may end at an escaped quote is not trusted: then the whole payload is tested,
 # as before.

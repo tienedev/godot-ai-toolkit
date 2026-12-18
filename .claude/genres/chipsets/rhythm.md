@@ -1,6 +1,6 @@
 # Chipset: rhythm
 
-The song in a one-shot is a tune the game makes from its own sounds: no recorded or licensed
+The song in a prototype is a tune the game makes from its own sounds: no recorded or licensed
 music. These lines build on the timing rules of the audio clock.
 
 **Camera:** `static`; `fixed` for a 3D note highway, `topdown` for moving on a grid to the beat.
@@ -52,7 +52,7 @@ music. These lines build on the timing rules of the audio clock.
 - **Feeling:** the player feels in the groove by hitting a run of notes without thinking, because
   each press is judged against the song they hear and the music swells with the streak.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - A song editor and charting tool → not tested yet: ask for it after play and the AI will try it untested
 - The player's own music, with notes found from its beats → not tested yet: ask for it after play and the AI will try it untested

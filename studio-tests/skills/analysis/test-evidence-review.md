@@ -211,24 +211,24 @@ Fixture defaults.
 
 ---
 
-### Case 7: Unity Logic Story — Evidence at the Stated Engine Path
+### Case 7: Logic Story — Evidence at the Stated Path
 
 **Fixture:**
-- `project.yaml`: `engine.name: unity`
+- `project.yaml`: `engine.name: godot`
 - `production/epics/inventory/story-003-stack-merge.md`: Story Type Logic; its
-  `## Test Evidence` names `Assets/Tests/EditMode/InventoryTests.cs`
-- That file exists and holds one `[Test]` per acceptance criterion (4 in all), each with 3 or more `Assert.That` calls, named in the `[Scenario]_[Expected]` form (`MergeStacks_FullStack_SpillsToNewSlot`), with the empty-stack and max-stack cases covered
+  `## Test Evidence` names `test/inventory/inventory_test.gd`
+- That file exists and holds one gdUnit4 `func test_...()` per acceptance criterion (4 in all), each with 3 or more `assert_that` calls, named in the `test_[scenario]_[expected]` form (`test_merge_stacks_full_stack_spills_to_new_slot`), with the empty-stack and max-stack cases covered
 - The inventory GDD has no Formulas section, so formula traceability does not apply
 - Nothing named `stack-merge_test.*` exists anywhere, and `tests/unit/` does not exist
 
 **Input:** `/test-evidence-review production/epics/inventory/story-003-stack-merge.md`
 
 **Expected behavior:**
-1. Section 3 finds the test at the stated path under `Assets/Tests/EditMode/`
+1. Section 3 finds the test at the stated path `test/inventory/`
 2. Section 4 reviews its assertions; story verdict **ADEQUATE**
 
 **Assertions:**
-- [ ] The test is found at the stated Unity path — the story is not reported MISSING
+- [ ] The test is found at the stated path — the story is not reported MISSING
 - [ ] The review does not require a `[story-slug]_test.*` name or a `tests/unit/` location
 
 ---

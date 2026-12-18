@@ -140,17 +140,15 @@ artifacts must exist on disk).
 > user can invoke.
 
 > **`minimal` floor.** Even at minimal, a filled **`design/game-brief.md`** is
-> required before code starts, and an engine before the first story — the brief's
-> build-order field is the plan, so there is no separate `sprint-plan` step.
-> Everything else can be skipped. The playable browser game `/prototype` builds
-> needs no engine: it writes the brief first, and growing the game sets the engine
-> to Web.
+> required before code starts, and Godot set up (`/setup-engine godot`) before
+> the first story or prototype — the brief's build-order field is the plan, so
+> there is no separate `sprint-plan` step. Everything else can be skipped.
 
 > **"Game brief" is a real artifact at `minimal`: `design/game-brief.md`.**
 > `/brainstorm` writes it from the one-page template
 > (`.claude/docs/templates/game-brief.md`) when the effective tier is `minimal`,
 > in place of the full-length `design/gdd/game-concept.md` it writes at
-> `standard`/`full`. The browser game `/prototype` builds writes it at any tier. The two are distinct files for distinct tiers: any check,
+> `standard`/`full`. `/prototype` writes it at any tier, before it builds a prototype. The two are distinct files for distinct tiers: any check,
 > gate, or glob for the `minimal` design artifact must target
 > **`design/game-brief.md`**; `game-concept.md` remains the `standard`/`full`
 > concept doc.

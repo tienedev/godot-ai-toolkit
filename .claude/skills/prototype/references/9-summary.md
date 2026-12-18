@@ -8,8 +8,7 @@
 Output a summary: the hypothesis, the result, and the final recommendation.
 Link to `[folder]/REPORT.md`.
 
-`[folder]` is the prototype's folder, `prototypes/[concept-name]-concept/`. A one-shot's verdict
-is One-shot 3's, section 3.
+`[folder]` is the prototype's folder, `prototypes/<name>/`.
 
 **If PROCEED:**
 
@@ -80,7 +79,5 @@ report NOT ASSESSED and stop here rather than guess.
 
 - Play it, then come back and say you've played it: the debrief runs then
 - The report and the concept index row read NOT ASSESSED until a playtest happens
-
----
 
 ---

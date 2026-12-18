@@ -1,7 +1,9 @@
 #!/bin/bash
 # Hook helper: update-check.sh
-# Purpose: one line at session start when a newer Claude Code Game Studios
-# release is out. Sourced by session-start.sh; run directly as
+# Purpose: holds the toolkit version (set-stage.sh reads UPDATE_CHECK_VERSION).
+# The session-start notice is off: game repos pin the toolkit as a submodule and
+# update it with `make toolkit-update`. The functions below are kept unused;
+# run directly as
 # `bash update-check.sh refresh` or `notice` (to see the line by hand).
 #
 #   update_check_notice
@@ -29,8 +31,8 @@
 # so), which would announce the release you already have. This file is replaced
 # with the rest of .claude/hooks/ on every upgrade, so its number is the
 # framework actually installed.
-UPDATE_CHECK_VERSION="1.3.0"
-UPDATE_CHECK_REPO="Donchitos/Claude-Code-Game-Studios"
+UPDATE_CHECK_VERSION="0.1.0"
+UPDATE_CHECK_REPO="tienedev/godot-ai-toolkit"
 
 # This file's absolute path, taken before anything changes directory, so the
 # background refresh can always find it. Builtins only: this runs every session.

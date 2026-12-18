@@ -49,7 +49,7 @@
 - **Feeling:** the player feels discovery by opening a way they passed long ago, because they
   remembered the lock and now carry the key.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - A big map of many areas and many moves → grow it
 - A boss guarding each new move → change it after play

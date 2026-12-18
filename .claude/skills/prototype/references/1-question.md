@@ -12,8 +12,11 @@ at the bottom of this skill.
 exists for this concept (or an earlier version of it), read it and start from its
 revised hypothesis instead of forming one from scratch — say which note you used.
 
-Then, unless `--spike` sent you to Spike Mode, ask with the question tool to confirm
-intent before proceeding — with or without a carry-forward note:
+Then, unless `--spike` sent you to Spike Mode, confirm intent. Ask nothing when the
+person's words already say it: a game or an idea to build ("make me a game", "a game
+where...") is `Prototype this concept`; a quick test of one mechanic in production is
+`Mid-production spike`. Otherwise ask with the question tool, with or without a
+carry-forward note:
 
 - **Prompt**: "How would you like to use this prototype session?"
 - **Options**:
@@ -47,7 +50,9 @@ Many shipped games (Celeste, VVVVVV) began as jam prototypes. Not required — b
 worth considering if the timing is right.
 
 Read the concept description from the argument. Before building anything, define
-the **falsifiable hypothesis** this prototype must answer:
+the **falsifiable hypothesis** this prototype must answer. It is the brief's
+**Question** line (Phase 1b writes it, from their words, or proposes it and marks it
+*(guessed)*):
 
 > *"If the player [does X], they will feel [Y] — we will know this is true if [measurable signal Z]."*
 
@@ -56,10 +61,13 @@ players chain 3+ swings without stopping within 2 minutes of picking it up."
 
 Bad: "Does this feel fun?" ← not testable, not falsifiable.
 
-**If the concept is too vague to form a hypothesis, stop here.** Ask the user to
-narrow the question before proceeding. A prototype without a clear question wastes time.
+**A vague concept is not a stop:** Phase 1b's pitches and questions narrow it in one
+round. Only a mechanic test with no mechanic named stops here: ask which mechanic.
 
-Also ask: **"What is the riskiest assumption in this concept?"** That is the first
-thing the prototype should test — not the easiest part, the riskiest.
+The **riskiest assumption** in the concept is the first thing the prototype tests,
+not the easiest part: it is step 1 of the brief's Build order. Phase 1b's questions
+never ask it separately; propose it on the brief, where the person can change it.
+
+Go on to Phase 1b.
 
 ---

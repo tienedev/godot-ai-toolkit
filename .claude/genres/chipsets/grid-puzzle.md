@@ -53,7 +53,7 @@ window; `fixed` for a 3D grid seen from a set angle.
 - **Feeling:** the player feels eureka by seeing that a rule they trusted works another way, because
   the levels taught it fairly and undo made every try free.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Hints that nudge without giving the answer → change it after play
 - A move count and a par per level → change it after play

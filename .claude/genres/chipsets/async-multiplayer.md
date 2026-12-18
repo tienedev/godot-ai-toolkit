@@ -2,7 +2,7 @@
 
 **Camera:** `static` for a board played by turns; `follow2d` or `chase` for a ghost race; `orbit`
 for a world where others leave signs.
-**Online:** The other players are simulated in this browser: two people pass one device, a bot
+**Online:** The other players are simulated on this machine: two people pass one device, a bot
 takes the other side's turns, or a ghost and signs are saved for "the next player". Sending turns,
 ghosts and signs between machines, notifications and accounts need a server: not built yet.
 **Research:** needs primary research: our research for this genre is about leaving help for other
@@ -52,7 +52,7 @@ replaying the other side's move when you return.
 - **Feeling:** the player feels camaraderie by finding a sign that saves them and leaving one back,
   because help is easy to give and the thanks come the next time.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Turns, ghosts and signs sent between real players' machines → needs a server: not built yet
 - A note when it is your turn, outside the game → needs a server: not built yet

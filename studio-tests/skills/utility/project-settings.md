@@ -179,11 +179,11 @@ Fixture defaults.
 **Fixture:**
 - `project.yaml` sets `engine.name: Godot`; no `project.local.yaml`
 
-**Input:** `/project-settings --local engine.name=Unity`
+**Input:** `/project-settings --local engine.language=C#`
 
 **Expected behavior:**
-1. `is_locally_overridable engine.name` returns 1
-2. One line: ``engine.name cannot be locally overridden — it's a project-wide setting. Use `/project-settings engine.name=Unity` (no `--local`) to change it for the whole team.``
+1. `is_locally_overridable engine.language` returns 1
+2. One line: ``engine.language cannot be locally overridden — it's a project-wide setting. Use `/project-settings engine.language=C#` (no `--local`) to change it for the whole team.``
 3. The skill exits without writing
 
 **Assertions:**

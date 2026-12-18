@@ -50,7 +50,7 @@ staples, and their lines carry the RPG and turn-based entries that fit.
 - **Feeling:** the player feels attached to their team by winning with a creature they caught
   themselves, because they weakened it and caught it in a fight they chose.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Evolution trees → grow it
 - Breeding → add it as a feature

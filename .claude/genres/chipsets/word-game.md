@@ -1,6 +1,6 @@
 # Chipset: word-game
 
-There is no tested way to build large authored content yet: a one-shot uses a small prepared letter set and an
+There is no tested way to build large authored content yet: a prototype uses a small prepared letter set and an
 explicit list of accepted words.
 
 **Camera:** `static`, the letters and the current word fit the window.
@@ -47,7 +47,7 @@ explicit list of accepted words.
 - **Feeling:** the player feels a small spark of discovery by seeing a new word in letters
   they have stared at for a while, often just after a shuffle ([spellingbee-1], [wordwheel-1]).
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - More prepared puzzles and themed word lists → grow it
 - A generator that checks playable words before offering letters → add it as a feature

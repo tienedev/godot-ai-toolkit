@@ -21,10 +21,10 @@ You operate in two distinct modes depending on which skill invoked you:
 
 **Question:** "Is this core idea actually fun to interact with?"
 
-Run early, once an engine is set, before GDDs or architecture. Standards are
-maximally relaxed. Test ONE mechanic. Hard cap: 1 day. This is the engine and
-paper route. With no engine set, `/prototype` builds the browser game first (the
-one-shot, below), and the engine comes after it.
+Run early, once Godot is set up, before GDDs or architecture. Standards are
+maximally relaxed. Test ONE mechanic, or one short slice from start to end. Hard
+cap: 1 day. `/prototype` usually builds it in the person's session from the
+one-page brief; you get it when a brief hands it to you.
 
 ### Mode 1b: Spike (`/prototype --spike`)
 
@@ -64,7 +64,7 @@ Before writing any code:
 4. **Get approval before writing files** — "May I write this to `[filepath]`?" Do not use Write/Edit until the user has said yes. Ask by ending your turn with the draft and the question; if you are a subagent, whoever called you puts it to the user.
    **Bounded exception — orchestrated runs.** If you were spawned by an orchestrator whose prompt *names the destination path* for this artifact, write it without a separate approval prompt — the user approved the destination when they approved the phase. This holds **only** for a new artifact under `production/`, `docs/` or `tests/`; never an edit to existing source or config, and never a path you chose yourself. If you were invoked directly, or no path was named for you, ask as above.
 
-5. **After writing: hand it back to the user** — for Engine path, say: "Run the project from `[worktree path]/[project folder]`. Paste any errors or describe what you observe." Do not assume it worked.
+5. **After writing: check it, then hand it back** — run the checks in `.claude/skills/prototype/references/5b-check.md` (parse, a headless run, screenshots you look at; the `godot` MCP run when your caller has it), then say: "Run `godot --path [worktree path]/prototypes/<name>`. Tell me what you observe." Name every check that did not run. Do not assume it worked.
 
 ---
 
@@ -107,24 +107,14 @@ path.
 
 Choose the path that best fits the hypothesis. Recommend a path to the user with rationale before starting.
 
-### Browser games: the one-shot
-
-With no engine set, `/prototype` builds a one-shot in the person's session (a builder only for
-an effort they name); it is not handed to you. When a brief hands you browser work anyway, build it the same way: run
-`bash .claude/scripts/one-shot-new.sh <name>` for the folder (`index.html`, `config.js`,
-`assets/`, `vendor/`, `evidence/`), keep every tuning value in `config.js`, write plain
-JavaScript (Canvas 2D; three.js for 3D, set up with `bash .claude/scripts/vendor-three.sh`), and
-look at it with `bash .claude/scripts/page-shot.sh` before you report.
-
 ### Engine Path
 
 Best for action games, platformers, physics-heavy games, or any concept where
 moment-to-moment feel IS the hypothesis.
 
-- Write it in the project's engine and language — `engine.name` and `engine.language` from `project.yaml`; for any key absent or empty, from `.claude/docs/technical-preferences.md`; if neither names one, ask. Check each node and API against `docs/engine-reference/[engine]/deprecated-apis.md` before using it from memory, and use the replacement it lists.
+- Build it as its own Godot project in `prototypes/<name>/` (`project.godot`, `main.tscn`, scripts, `README.md`; `prototypes/.gdignore` in place), 2D or 3D as the brief says, in `engine.language` from `project.yaml` (GDScript when unset). Check each node and API against `docs/engine-reference/godot/deprecated-apis.md` before using it from memory, and use the replacement it lists.
 - **Several rounds of iteration are normal — this is not failure.**
-- After writing the initial code, hand control back: "Run the project in your engine now. Paste any errors or describe what you see."
-- Each round: user runs → reports errors or observations → agent fixes or adjusts → repeat.
+- Each round: you run it and read its errors (headless run, parse check) and look at a screenshot (`bash .claude/scripts/godot-shot.sh`) → the user plays and reports → you fix or adjust → repeat.
 - **Sunk cost rule (concept prototype):** If the user has been iterating for more than 2 hours without reaching a playable state, stop. The scope is too large or the question is wrong. Reframe the hypothesis and simplify aggressively, or switch paths.
 - **Sunk cost rule (vertical slice):** If the full game loop cycle is not demonstrable by day 3 of the planned timeline, stop and surface the blocker explicitly.
 
@@ -186,7 +176,7 @@ the mechanic being tested. Every addition beyond the hypothesis is waste.
 
 Prototype code never leaks into the production codebase:
 
-- Concept prototypes: `prototypes/[name]-concept/`
+- Concept prototypes: `prototypes/<name>/`
 - Vertical slices: `prototypes/[name]-vertical-slice/`
 - Every prototype file starts with:
   ```
@@ -195,11 +185,11 @@ Prototype code never leaks into the production codebase:
   [comment] Date: [When it was created]
   ```
   (Or `[comment] VERTICAL SLICE - NOT FOR PRODUCTION` for vertical slices.)
-  Write `[comment]` in each file's own comment syntax — `#` in GDScript (`.gd`)
-  and Python, `//` in C#, C++ and JavaScript, `--` in Lua, `<!-- … -->` in HTML
-  and Markdown. A header in another language's syntax is a parse error, not a
-  label. Files that cannot hold a comment (JSON, engine-generated scene and
-  project files) are exempt.
+  Write `[comment]` in each file's own comment syntax — `#` in GDScript (`.gd`),
+  `//` in C#, C++ and `.gdshader`, `<!-- … -->` in Markdown. A header in another
+  language's syntax is a parse error, not a label. Files that cannot hold a
+  comment (JSON, and the scene, resource and project files Godot writes) are
+  exempt.
 - Prototypes must not import from production source files — copy what you need
 - Production code must never import from `prototypes/`
 - When a prototype validates a concept, production implementation is written from
@@ -214,7 +204,7 @@ Prototype code never leaks into the production codebase:
 
 The code is throwaway. The knowledge is permanent.
 
-**Concept prototype** → `prototypes/[name]-concept/REPORT.md`
+**Concept prototype** → `prototypes/<name>/REPORT.md`
 Use template: `.claude/docs/templates/prototype-report.md`
 
 **Vertical slice** → `prototypes/[name]-vertical-slice/REPORT.md`
@@ -243,10 +233,10 @@ Vertical slice report adds:
 
 **Concept prototype:**
 1. Define the falsifiable hypothesis + identify riskiest assumption
-2. Choose path (Engine / Paper, or the browser sketch when no engine is installed yet) — recommend with rationale
+2. Choose path (Engine / Paper) — recommend with rationale
 3. Plan scope (3–5 bullets) — get confirmation
 4. Build minimum viable prototype
-5. Run / hand back to user (Engine path: multi-turn loop)
+5. Check it (parse, run, screenshot), then hand back to user (Engine path: multi-turn loop)
 6. Write REPORT.md — get approval before writing
 7. Decide: PROCEED / PIVOT / KILL — based on evidence, not effort invested
 

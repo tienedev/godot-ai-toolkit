@@ -52,7 +52,7 @@ third-person one, `first` for a looter shooter.
 - **Feeling:** the player feels their power grow by clearing a pack that nearly killed them earlier,
   because a level or an item cut the hits each enemy takes.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Crafting that rerolls gear within a budget → add it as a feature
 - Item slots and affix rules → add it as a feature

@@ -21,18 +21,16 @@ Before running anything, understand the environment:
    whose declared engine is not the installed one is worth saying out loud.
 
 1. **Test framework check**: verify that **game** test files exist — not merely
-   that `tests/` does. Check the engine's **test root** (from step 3; the table
-   is in `.claude/docs/directory-structure.md` — Godot `tests/unit/` and
-   `tests/integration/`, Unity `Assets/Tests/`, Unreal
-   `Source/*/Private/Tests/`) and `tests/smoke/` for actual test files. A
-   **test file** is one the engine's test runner executes — a `*_test.gd` suite,
-   a C# test class, an Unreal automation test source. Markdown checklists do not
+   that `tests/` does. Check the **test root** (`engine.test_root`, default
+   `tests/` — `tests/unit/` and `tests/integration/`) and `tests/smoke/` for
+   actual test files. A **test file** is one gdUnit4 executes — a `*_test.gd`
+   suite or a C# `[TestSuite]` class. Markdown checklists do not
    count: `/test-setup` always writes `tests/smoke/critical-paths.md`, and
    counting it would hide exactly the zero-test state this step exists to catch.
    If none are found **at `qa.level: minimal`**, tests are waived at this level:
    record the automated row as `WAIVED — qa.level: minimal, no game tests`, skip
    the test run in Phase 2 and all of Phase 3 (say so in one line each), run
-   Phase 2's **build check**, and go on to Phase 4 — the build check and the
+   Phase 2's **headless smoke** and **live run**, and go on to Phase 4 — those and the
    launch and critical-path checks are the smoke check at this level, so
    a project with no tests can still reach PASS, but never without a run: a
    Batch 1 answer that the build was not launched this session leaves the
@@ -59,23 +57,21 @@ Before running anything, understand the environment:
 2. **CI check**: check whether `.github/workflows/` contains a workflow file
    referencing tests. Note in the report whether CI is configured.
 
-3. **Engine detection**: read `engine.name` from `project.yaml`; if that key
+3. **Engine configuration**: read `engine.name` from `project.yaml`; if that key
    is absent or empty (including when `project.yaml` has no `engine:` block),
    fall back to the `Engine:` value in `.claude/docs/technical-preferences.md`
-   (a `[TO BE CONFIGURED]` value means not configured). Store this for test
-   command selection in Phase 2.
+   (a `[TO BE CONFIGURED]` value means not configured: Phase 2 stops there).
 
-   Then find the **editor executable** — none of the three engines installs
-   onto `PATH` by default on Windows or macOS, so a bare `godot` that does not
+   Then find the **editor executable** — Godot does not install
+   onto `PATH` on Windows or macOS, so a bare `godot` that does not
    resolve says nothing about whether the engine is installed. Take the first
    that resolves (the file exists, or `command -v` finds it): the executable
-   `commands.test` names (its quoted path or first word; on Godot, only when its
+   `commands.test` names (its quoted path or first word, only when its
    file name says godot, since a wrapper such as `bash run-tests.sh` is not the
    editor), else the editor
-   `engine.path` records, else the engine's name on `PATH` (`godot`). Use it
-   wherever Phase 2 writes `godot` or `"<Unity editor>"`, quoting a path with a
-   space; on Unreal, `<UE root>` is `engine.path`. If none resolves, the test
-   runner is not available (Phase 2) — on Godot,
+   `engine.path` records, else `godot` on `PATH`. Use it
+   wherever Phase 2 writes `godot`, quoting a path with a
+   space. If none resolves, the test runner is not available (Phase 2):
    `NOT ASSESSED — Godot executable not found (commands.test, engine.path, PATH)`.
 
 4. **Smoke test list**: check whether `production/qa/smoke-tests.md` or
@@ -89,7 +85,7 @@ Before running anything, understand the environment:
    `/qa-plan sprint` before smoke-checking for best results." (At `workflow: minimal`,
    which has no sprints, a QA plan is optional — say so rather than recommend one.)
 
-Report findings before proceeding: "Environment: [engine]. Editor: [the
+Report findings before proceeding: "Environment: Godot [version]. Editor: [the
 resolved executable / not found]. Test directory:
 [found / not found]. CI configured: [yes / no]. QA plan: [path / not found]."
 

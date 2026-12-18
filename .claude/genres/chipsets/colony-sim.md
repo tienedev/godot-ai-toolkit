@@ -1,6 +1,6 @@
 # Chipset: colony-sim
 
-There is no tested way to build deep simulation yet: a one-shot colony is a few colonists, one small
+There is no tested way to build deep simulation yet: a prototype colony is a few colonists, one small
 base and a day or two, with needs and moods kept few and readable, never a deep simulation.
 
 **Camera:** `strategy`, flat from above with pan and zoom; `static` for a small base that fits
@@ -54,7 +54,7 @@ the window.
 - **Feeling:** the player feels responsible for a few lives by planning around their moods and
   needs, because each colonist is named and the reasons for their mood are shown.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Relationships, rivalries and gossip that spread → not tested yet: ask for it after play and the AI will try it untested
 - Deep needs: temperature, air, sickness, wounds by body part → not tested yet: ask for it after play and the AI will try it untested

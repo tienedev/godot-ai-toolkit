@@ -119,14 +119,9 @@ it is not for, and games that serve the same player (their success is a market l
 ## Phase 6: Scope and feasibility
 
 - **Platform.** Ask: "What platforms are you targeting?" `PC (Steam / Epic)` / `Mobile (iOS /
-  Android)` / `Console` / `Web / Browser` / `Multiple platforms`. Record it for `/setup-engine`.
-  Note what the platform implies, without recommending an engine: `/setup-engine` makes that call
-  against the pinned engine reference.
-- **Engine.** Ask in every automation mode, `autonomous` included: "Do you already have an engine
-  you work in?" `Godot` / `Unity` / `Unreal Engine 5` / `No preference — help me decide`. Never
-  pick an engine for the user. A named engine is recorded as their preference without second
-  guessing. No preference: "Run `/setup-engine` after this session; it walks through the choice
-  with your concept and platform." Make no recommendation here.
+  Android)` / `Console` / `Web (Godot's HTML5 export)` / `Multiple platforms`. Record it for
+  `/setup-engine godot`, and note what the platform implies for a Godot game (a console port goes
+  through a licensed porting partner).
 - Art pipeline and how labour-heavy it is; content scope (levels, items, hours); the MVP (the
   smallest build that tests whether the core loop is fun); the biggest technical, design and market
   risks (market risks follow Market lines above); scope tiers (full vision, and what ships if time
@@ -135,7 +130,7 @@ it is not for, and games that serve the same player (their success is a market l
 **Review mode** before TD-FEASIBILITY: `solo` or `lean` prints `TD-FEASIBILITY skipped — Solo
 mode.` (or `Lean mode`) and goes on to the scope tiers. `full`: after the technical risks, hand the
 feasibility review to the `technical-director` agent (gate TD-FEASIBILITY; brief: the core loop,
-platform, engine or "undecided", the technical risks). Show its report. HIGH RISK: offer to revisit
+platform, the engine (Godot), the technical risks). Show its report. HIGH RISK: offer to revisit
 scope. CONCERNS: note and go on. NOT ASSESSED: name the missing input and record feasibility as not
 assessed in the concept's risks, never as VIABLE.
 
@@ -173,7 +168,7 @@ Write the file, creating folders as needed. Never write `design/game-brief.md` a
 List every step, in order.
 
 **Design-first** (the concept is well defined):
-1. `/setup-engine`: configure the engine and its version-aware reference docs
+1. `/setup-engine godot`: configure Godot and its version-aware reference docs
 2. `/art-bible`: the visual identity, before any GDD. Required before the Technical Setup gate at
    `full`; at `standard` only when the game has visual-asset stories
 3. `/design-review design/gdd/game-concept.md`: check the concept is complete
@@ -187,20 +182,16 @@ List every step, in order.
 10. `/gate-check`: the stage gate before Production
 
 **Prototype-first** (the core mechanic is unproven):
-1. `/setup-engine`
+1. `/setup-engine godot`
 2. `/prototype [core mechanic]`: is it fun, in a day at most, throwaway code
 3. PROCEED: `/art-bible`, then design-first steps 5-10 with what the prototype taught
 4. PIVOT: `/brainstorm` again with the learnings
 5. After design and architecture, `/vertical-slice` before committing to sprints
 
-With no engine named in Phase 6, prototype-first is the recommended path, and its first step is
-`/prototype` instead: a playable browser game from the concept, before any engine.
-Say "Type `/prototype` to build it." and do not start it yourself: a typed `/brainstorm` runs its
-turn on this skill's model, and the build must run on the session's. With an engine named, add
-one line: "`/prototype --path html` makes a browser sketch first; not recommended, since the game
-is rebuilt in [engine]."
+Say "Type `/prototype` to build it." for step 2 and do not start it yourself: a typed
+`/brainstorm` runs its turn on this skill's model, and the build must run on the session's.
 
-Then a summary: the pitch, pillars, primary player type, engine preference, biggest risk and the
+Then a summary: the pitch, pillars, primary player type, platform, biggest risk and the
 file path. End with the line `Verdict: COMPLETE — game concept written.`
 
 If the conversation is getting long before Phase 7, say that anything not yet written to

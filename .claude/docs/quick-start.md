@@ -2,33 +2,28 @@
 
 ## What Is This?
 
-This is a complete Claude Code agent architecture for game development. It
-organizes 49 specialized AI agents into a studio hierarchy that mirrors
+This is a complete Claude Code agent architecture for making games in Godot 4. It
+organizes 39 specialized AI agents into a studio hierarchy that mirrors
 real game development teams, with defined responsibilities, delegation
-rules, and coordination protocols. It includes engine-specialist agents
-for Godot, Unity, and Unreal — each with dedicated sub-specialists for
-major engine subsystems. All design agents and templates are grounded in
+rules, and coordination protocols. It includes Godot specialist agents
+(GDScript, C#, shaders, GDExtension). All design agents and templates are grounded in
 established game design theory (MDA Framework, Self-Determination Theory,
-Flow State, Bartle Player Types). Use whichever engine set matches your project.
+Flow State, Bartle Player Types).
 
 ## The Default Path: Rigor Minimal
 
-The main path starts with a game, not an engine:
+1. `/setup-engine godot` -- pins the Godot version (default 4.7), the language and the
+   test framework (gdUnit4)
+2. `/prototype` (or just say "make me a game") -- a few quick questions, then the
+   one-page `design/game-brief.md` and a throwaway Godot prototype in
+   `prototypes/<name>/`, run and screenshotted before it is handed over
+3. Play it, ask for changes in plain words ("make the jump higher"), then give the
+   verdict: PROCEED, PIVOT or KILL
+4. On PROCEED, build the real game from the brief: `/create-stories`, then `/dev-story`
+   and `/story-done`, one story at a time; `/next-step` knows this route
 
-1. `/prototype` (or just say "make me a game") -- a few quick questions, then the
-   one-page `design/game-brief.md` and a playable browser game built from it, played
-   and screenshotted before it is handed over
-2. Play it, then ask for changes in plain words ("make the jump higher") -- each
-   change is checked, and you accept or undo it
-3. Grow it -- say "grow it" when you like the game, and `/prototype` turns it into a
-   web project at the project root
-4. One feature a sitting: say the next feature in your own words, and `/prototype` builds it, checks what it touched and asks to keep it as a commit --
-   stories (`/create-stories`, then `/dev-story` and `/story-done`) only when you
-   ask for them, or in studio mode; `/next-step` knows this route
-
-`/setup-engine` is for an engine other than web (Godot, Unity, Unreal), or for later; with
-an engine set, `/prototype` builds a throwaway prototype in it instead. `/prototype --spike`
-is the quick test of one mechanic. `/brainstorm` helps when you have no idea yet.
+`/prototype --spike` is the quick test of one mechanic. `/brainstorm` helps when you have
+no idea yet.
 
 `modes.rigor` defaults to `minimal` (`/start` infers it from what you describe and shows it
 before saving; `/project-settings` changes it any time). At `minimal` the one-page brief
@@ -86,17 +81,7 @@ Ask yourself: "What department would handle this in a real studio?"
 | Test a mechanic idea quickly | `prototyper` |
 | Review code for security issues | `security-engineer` |
 | Check accessibility compliance | `accessibility-specialist` |
-| Get Unreal Engine advice | `unreal-specialist` |
-| Get Unity advice | `unity-specialist` |
 | Get Godot advice | `godot-specialist` |
-| Design GAS abilities/effects | `ue-gas-specialist` |
-| Define BP/C++ boundaries | `ue-blueprint-specialist` |
-| Implement UE replication | `ue-replication-specialist` |
-| Build UMG/CommonUI widgets | `ue-umg-specialist` |
-| Design DOTS/ECS architecture | `unity-dots-specialist` |
-| Write Unity shaders/VFX | `unity-shader-specialist` |
-| Manage Addressable assets | `unity-addressables-specialist` |
-| Build UI Toolkit/UGUI screens | `unity-ui-specialist` |
 | Write idiomatic GDScript | `godot-gdscript-specialist` |
 | Write Godot C# code | `godot-csharp-specialist` |
 | Create Godot shaders | `godot-shader-specialist` |
@@ -112,7 +97,7 @@ Ask yourself: "What department would handle this in a real studio?"
 | `/start` | First-time onboarding — asks where you are, guides you to the right workflow |
 | `/next-step` | Context-aware "what do I do next?" — reads your current phase and artifacts |
 | `/project-stage-detect` | Analyze project state, detect stage, identify gaps |
-| `/setup-engine` | Configure engine + version, populate reference docs |
+| `/setup-engine` | Configure Godot + version, populate reference docs |
 | `/adopt` | Brownfield audit and migration plan for existing projects |
 | `/brainstorm` | Guided game concept ideation from scratch |
 | `/map-systems` | Decompose concept into systems, map dependencies, guide per-system GDDs |
@@ -160,7 +145,7 @@ Ask yourself: "What department would handle this in a real studio?"
 | `/patch-notes` | Generate player-facing patch notes |
 | `/hotfix` | Emergency fix with audit trail |
 | `/day-one-patch` | Prepare a focused day-one patch for known issues discovered after gold master |
-| `/prototype` | A few questions, a one-page brief, then a playable browser game you'd build on, or a throwaway engine prototype when an engine is set (Phase 1) |
+| `/prototype` | A few questions, a one-page brief, then a throwaway Godot prototype, run and screenshotted before you play it (Phase 1) |
 | `/vertical-slice` | Production-quality end-to-end build — validate full game loop (Phase 4) |
 | `/localize` | Localization scan, extract, validate |
 | `/team-combat` | Orchestrate full combat team pipeline |
@@ -249,19 +234,18 @@ If you already know what you need, jump directly to the relevant path:
 1. **Run `/start`** (or `/brainstorm open`) — guided creative exploration:
    what excites you, what you've played, your constraints
    - Generates 3 concepts, helps you pick one, defines core loop and pillars
-   - Produces a game concept document and recommends an engine
+   - Produces a game concept document
 2. **Validate the concept** — Run `/design-review design/gdd/game-concept.md`
    (or `design/game-brief.md`, if `/brainstorm` wrote the one-page brief)
-3. **Play it first** — Run `/prototype design/gdd/game-concept.md`: with no engine set,
-   it builds the concept as a playable browser game, to test that the core idea is fun
-   before you write GDDs. With an engine set, it builds a throwaway prototype in that
-   engine instead. `/prototype --spike [mechanic]` is the quick test of one mechanic
-4. **Set up the engine** — Run `/setup-engine` (uses the brainstorm recommendation)
+3. **Set up the engine** — Run `/setup-engine godot`
    - Configures CLAUDE.md, detects knowledge gaps, populates reference docs
    - Writes engine, naming conventions, and performance budgets to `project.yaml`
      (the source of truth), mirrored to `.claude/docs/technical-preferences.md`
    - If the engine version is newer than the LLM's training data, it fetches
      current docs from the web so agents suggest correct APIs
+4. **Play it first** — Run `/prototype design/gdd/game-concept.md`: it builds a
+   throwaway Godot prototype of the core idea, to test that it is fun before you write
+   GDDs. `/prototype --spike [mechanic]` is the quick test of one mechanic
 5. **Decompose into systems** — Run `/map-systems` to map all systems and dependencies
 6. **Design each system** — Run `/design-system [system-name]` (or `/map-systems next`)
    to write GDDs in dependency order, informed by the prototype findings
@@ -270,9 +254,9 @@ If you already know what you need, jump directly to the relevant path:
 
 ### Path B: "I know what I want to build"
 
-If you already have a game concept and engine choice:
+If you already have a game concept:
 
-1. **Set up the engine** — Run `/setup-engine [engine] [version]`
+1. **Set up the engine** — Run `/setup-engine godot [version]`
    (e.g., `/setup-engine godot 4.7`) — also creates technical preferences
 2. **Write the Game Pillars** — delegate to `creative-director`
 3. **Decompose into systems** — Run `/map-systems` to enumerate systems and dependencies
@@ -281,15 +265,6 @@ If you already have a game concept and engine choice:
 6. **Create the first milestone** in `production/milestones/`
 7. **Plan the first sprint** — Run `/sprint-plan new`
 8. Start building
-
-### Path C: "I know the game but not the engine"
-
-If you have a concept but don't know which engine fits:
-
-1. **Run `/setup-engine`** with no arguments — it will ask about your game's
-   needs (2D/3D, platforms, team size, language preferences) and recommend
-   an engine based on your answers
-2. Follow Path B from step 2 onward
 
 ### Path D: "I have an existing project"
 
@@ -300,7 +275,7 @@ If you have design docs, prototypes, or code already:
 2. **Run `/adopt`** if you have existing GDDs, ADRs, or stories — audits
    internal format compliance and builds a numbered migration plan to fill gaps
    without overwriting your existing work
-3. **Configure engine if needed** — Run `/setup-engine` if not yet configured
+3. **Configure Godot if needed** — Run `/setup-engine godot` if not yet configured
 4. **Validate phase readiness** — Run `/gate-check` to see where you stand
 5. **Plan the next sprint** — Run `/sprint-plan new`
 
@@ -311,7 +286,7 @@ CLAUDE.md                          -- Master config (read this first, ~80 lines)
 project.yaml                       -- Machine-readable project config (engine, modes, stage) — source of truth
 .claude/
   settings.json                    -- Claude Code hooks and project settings
-  agents/                          -- 49 agent definitions (YAML frontmatter)
+  agents/                          -- 39 agent definitions (YAML frontmatter)
   skills/                          -- 75 slash command definitions (YAML frontmatter)
   hooks/                           -- 15 event hooks (.sh, wired by settings.json) + yaml-helper.sh, update-check.sh
   rules/                           -- 14 path-specific rule files

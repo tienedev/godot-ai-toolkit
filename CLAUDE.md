@@ -1,18 +1,21 @@
-# Claude Code Game Studios -- Game Studio Agent Architecture
+# Godot AI Toolkit -- Game Studio Agent Architecture
 
-Indie game development managed through 49 coordinated Claude Code subagents.
+Godot 4 game development managed through 39 coordinated Claude Code subagents.
 Each agent owns a specific domain, enforcing separation of concerns and quality.
+Forked from Claude Code Game Studios v1.3.0 (MIT) and cut down to Godot only.
 
 ## Technology Stack
 
-- **Engine**: [CHOOSE: Web / Godot 4 / Unity / Unreal Engine 5]
-- **Language**: [CHOOSE: TypeScript / GDScript / C# / C++ / Blueprint]
+- **Engine**: Godot 4 (pinned by `/setup-engine`, default 4.7)
+- **Language**: GDScript first; C# and GDExtension supported
+- **Tests**: gdUnit4 (`tests/`)
+- **Run and look**: the `godot` MCP server (`.mcp.json`: run the project, read its
+  debug output) and `.claude/scripts/godot-shot.sh` (screenshots of a scene)
 - **Version Control**: Git with trunk-based development
-- **Build System**: [SPECIFY after choosing engine]
-- **Asset Pipeline**: [SPECIFY after choosing engine]
 
-> **Note**: Engine-specialist agents exist for Godot, Unity, and Unreal with
-> dedicated sub-specialists. Use the set matching your engine.
+> **Note**: Engine questions go to `godot-specialist`, which routes to
+> `godot-gdscript-specialist`, `godot-shader-specialist`, `godot-csharp-specialist`
+> and `godot-gdextension-specialist`.
 
 ## Project Structure
 

@@ -42,7 +42,7 @@
 - **Feeling:** the player feels precise mastery by clearing a jump they missed a moment ago, because
   the miss was their own and the retry is instant.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - New moves over time → grow it
 - Bosses → change it after play

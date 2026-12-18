@@ -53,7 +53,7 @@ the window.
 - **Feeling:** the player feels power turn into release by walking through a crowd that chased them
   minutes before, because each level added a piece they chose.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Many characters and stages → grow it
 - A book of evolutions and unlocks found over many runs → grow it

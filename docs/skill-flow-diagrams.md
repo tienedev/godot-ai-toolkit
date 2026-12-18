@@ -7,33 +7,31 @@ These show what runs before and after each skill, and what artifacts flow betwee
 
 ## Default Path: Rigor Minimal (Make a Game First)
 
-`modes.rigor: minimal` is the default. The main path starts with a playable game, not an
-engine. The one-page brief is the design record and its build order is the plan, so there
-is no epic planning, sprint or phase gate to run. Every skill below still runs at any tier;
-rigor changes what is required, not what is allowed. `/next-step` follows this route at
-`minimal`.
+`modes.rigor: minimal` is the default. The main path starts with a playable Godot
+prototype, not a design document. The one-page brief is the design record and its build
+order is the plan, so there is no epic planning, sprint or phase gate to run. Every skill
+below still runs at any tier; rigor changes what is required, not what is allowed.
+`/next-step` follows this route at `minimal`.
 
 ```
 MINIMAL PATH (modes.rigor: minimal — the default; no /gate-check, stage stays Concept)
-  /prototype ("make me a game") ───────────────────────────────► design/game-brief.md (one page)
-        │                                                          + prototypes/[name]/ (playable browser game)
+  /setup-engine ───────────────────────────────────────────────► project.yaml + CLAUDE.md (Godot 4.7)
+        │
         ▼
-  play it · ask for changes in plain words ───────────────────► each change checked, accepted or undone
+  /prototype ("make me a game") ───────────────────────────────► design/game-brief.md (one page)
+        │                                                          + prototypes/[name]/ (throwaway Godot project,
+        │                                                            parse-checked, run, screenshotted)
+        ▼
+  play it · debrief ───────────────────────────────────────────► PROCEED / PIVOT / KILL
         │
-        ▼ (you like it)
-  /prototype, say "grow it" ───────────────────────────────────► web project at the project root (engine: Web)
+        ▼ PROCEED (the game is rebuilt properly at the code root)
+  /create-stories → /dev-story ↔ /story-done ──────────────────► one story at a time, the brief's build order
+        │                                                        is the plan
         │
-        ▼ (one feature a sitting)
-  say the next feature to /prototype ──────────────────────────► built, its touched parts checked,
-        │                                                        kept as a commit or undone
-        │
-        └── again for the next feature; /cut when it is close to finished
+        └── again for the next story; /cut when it is close to finished
 
-  Stories only when you ask for them, or in studio mode:
-  /create-stories → /dev-story ↔ /story-done (the brief's build order is the plan)
-
-  Side roads: /setup-engine for an engine other than web, or later · /prototype --spike
-  for a quick test of one mechanic · /brainstorm when there is no idea yet
+  Side roads: /prototype --spike for a quick test of one mechanic · /brainstorm when
+  there is no idea yet
 ```
 
 The overview below is the `standard`/`full` pipeline.
@@ -47,7 +45,7 @@ PHASE 1: CONCEPT
   /start ──────────────────────────────────────────────────────► routes to A/B/C/D
   /brainstorm ──────────────────────────────────────────────────► design/gdd/game-concept.md
   /setup-engine ────────────────────────────────────────────────► project.yaml + CLAUDE.md
-  /prototype [core-mechanic] ───────────────────────────────────► prototypes/[name]-concept/REPORT.md
+  /prototype [core-mechanic] ───────────────────────────────────► prototypes/[name]/REPORT.md
         │ PROCEED                                                  (validate idea BEFORE writing GDDs)
         ▼
   /design-review [game-concept.md] ────────────────────────────► concept validated
@@ -390,8 +388,8 @@ For projects with existing work (use `/start` option D or run directly):
 | Where you are | Run this |
 |---------------|---------|
 | Brand new, no idea | `/start` → `/brainstorm` |
-| Have a concept, no engine | `/setup-engine` |
-| Have concept + engine | `/map-systems` |
+| Have a concept, Godot not set up | `/setup-engine` |
+| Have concept + Godot set up | `/map-systems` |
 | Mid-systems design | `/design-system [next system]` or `/map-systems next` |
 | All GDDs done | `/review-all-gdds` → `/gate-check` |
 | In technical setup | `/create-architecture` → `/architecture-decision` |

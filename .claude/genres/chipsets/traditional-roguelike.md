@@ -56,7 +56,7 @@ habits lean on turn logic and generated levels, and those lines carry the neares
 - **Feeling:** the player feels clutch survival by escaping a fight they should have lost, because
   nothing moved while they thought and the way out was on the board.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Hunger and food → change it after play
 - Classes to pick at the start → add it as a feature

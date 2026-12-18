@@ -1,6 +1,6 @@
 # Art direction: one written for each game
 
-The card reads this file once per game; the builder never loads it. There is no menu of looks:
+/prototype reads this file once per game, for the brief's Look. There is no menu of looks:
 you write a short art direction for this game alone, from the person's words, their pictures and
 what the genre's best current games look like, never a style picked off a list.
 
@@ -11,7 +11,7 @@ what the genre's best current games look like, never a style picked off a list.
   parallax, never a flat top-down view or a free 3D camera; "flat vector" is flat vector;
   "like Manor Lords" takes that game's camera, proportions, palette mood and light (grounded,
   earthy, soft daylight, small figures in a large world), never its art itself. A look that
-  needs art code draws badly (painted, hand-drawn, realistic, hi-bit pixel) is still built
+  placeholder art draws badly (painted, hand-drawn, realistic, hi-bit pixel) is still built
   toward the direction, never swapped for another look.
 - **No default look.** Never the flat cream background with bare shapes: nobody asks for it.
   Nothing said about the look is not a licence for the plainest one: pick a direction
@@ -41,7 +41,7 @@ One line each, in the brief's Look and references:
 
 ## Failures to avoid
 
-Smoothing left on for pixel art · a camera that moves in sub-pixels · two pixel sizes on one
+Texture filtering left on for pixel art (set Nearest) · a camera that moves in sub-pixels · two pixel sizes on one
 screen · outlines run over noisy meshes · a preset palette used uncurated, with no roles.
 
 ## What recurs among each genre's best-received games

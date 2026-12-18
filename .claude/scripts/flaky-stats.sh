@@ -14,11 +14,11 @@
 #
 # Usage: bash .claude/scripts/flaky-stats.sh [--root DIR] [--format F] [--runs] [--all] [FILE ...]
 #   FILE        one test run per file, in run order (the order of the pattern);
-#               relative to the root. With none, the files under test-results/,
-#               reports/ and Saved/Logs/ named *.xml, *.log or *.txt, sorted by
+#               relative to the root. With none, the files under test-results/
+#               and reports/ named *.xml, *.log or *.txt, sorted by
 #               path: pass the files yourself when their names do not sort in
 #               run order
-#   --format F  auto (default: found per file), junit, nunit, unreal or text
+#   --format F  auto (default: found per file), junit or text
 #   --runs      also print one RUN row per file
 #   --all       also list tests with no fail and no skip (default: only tests
 #               with at least one fail or skip are listed; the rest are counted)
@@ -29,17 +29,8 @@
 #   junit   gdUnit4's JUnit XML: each <testcase>; id is classname.name (name
 #           alone when there is no classname); a <failure> or <error> inside it
 #           is a fail, else <skipped> is a skip, else a pass
-#   nunit   Unity's NUnit XML: each <test-case>; id is its fullname (name when
-#           none); result Passed is a pass, Failed a fail, and every other
-#           value (Inconclusive, Skipped) a skip, so only Passed and Failed
-#           enter the history, as /test-flakiness says
-#   unreal  lines holding "Test Completed. Result={W}": Success is a pass, Fail
-#           a fail, any other word a skip and listed as `unrecognised`; id is
-#           Path={...}, else Name={...}; a result with neither is counted as
-#           no_id and kept out of the tests
-#   text    a line with PASSED or FAILED as a whole word (Godot), or Test passed
-#           or Test failed (Unity): the id is the line without the marker, a
-#           leading ISO timestamp, ANSI colour codes, timing words like 12ms or
+#   text    a line with PASSED or FAILED as a whole word: the id is the line
+#           without the marker, a leading ISO timestamp, ANSI colour codes, timing words like 12ms or
 #           (0.5s), and the punctuation [](): > | * - , around it. A line with
 #           more than one marker (a summary) is not a result
 # CDATA sections and comments are skipped, XML entities in ids are decoded, a
@@ -56,7 +47,6 @@
 #   no_result <n> <rule>          tests with only skips
 #   data_note <text | ->          "fewer than 5 runs" when analysed < 5
 #   no_id <n>                     results with no test name, kept out
-#   unrecognised <format> <word> <n>   result words the skill does not name
 #   RUN <n> <path> <format> <results> <pass> <fail> <skip> <no_id>   (--runs)
 #   TEST <id> <runs> <pass> <fail> <skip> <fail_pct> <pattern> <flaky> <tier> <rule>
 #       runs = pass + fail (skips are not runs); fail_pct = fail / runs,
@@ -109,8 +99,8 @@ while [ $# -gt 0 ]; do
   esac
 done
 case "$FORMAT" in
-  auto|junit|nunit|unreal|text) ;;
-  *) echo "flaky-stats: --format takes auto, junit, nunit, unreal or text, got $FORMAT" >&2; exit 2 ;;
+  auto|junit|text) ;;
+  *) echo "flaky-stats: --format takes auto, junit or text, got $FORMAT" >&2; exit 2 ;;
 esac
 
 if [ -n "$ROOT_ARG" ]; then
@@ -120,9 +110,8 @@ else
 fi
 
 if [ -z "$FILES" ]; then
-  # The folders the skill names: gdUnit4's reports/, the game-ci and saved
-  # test-results/, and Unreal's Saved/Logs/.
-  for d in test-results reports Saved/Logs; do
+  # The folders the skill names: gdUnit4's reports/ and saved test-results/.
+  for d in test-results reports; do
     if [ -d "$d" ]; then
       printf 'scan\t%s\tpresent\n' "$d"
       FILES="$FILES$(find "$d" -type f \( -name '*.xml' -o -name '*.log' -o -name '*.txt' \) 2>/dev/null)$NL"
@@ -132,7 +121,7 @@ if [ -z "$FILES" ]; then
   done
   FILES=$(printf '%s' "$FILES" | awk 'NF' | sort -u)
   if [ -z "$FILES" ]; then
-    echo "flaky-stats: no test result files under test-results/, reports/ or Saved/Logs/; name the files" >&2
+    echo "flaky-stats: no test result files under test-results/ or reports/; name the files" >&2
     exit 3
   fi
 else
@@ -161,17 +150,14 @@ printf '%s\n' "$FILES" | FORMAT="$FORMAT" SHOWRUNS="$SHOWRUNS" ALL="$ALL" awk '
       ARGV[ARGC++] = av
     }
   }
-  # The format of one file: NUnit if any <test-case, else JUnit if any
-  # <testcase, else Unreal if any "Test Completed. Result={", else text.
-  function detect(f,    l, nu, ju, un) {
-    nu = 0; ju = 0; un = 0
+  # The format of one file: JUnit if any <testcase, else text.
+  function detect(f,    l, ju) {
+    ju = 0
     while ((getline l < f) > 0) {
-      if (index(l, "<test-case") > 0) nu = 1
-      else if (index(l, "<testcase") > 0) ju = 1
-      if (index(l, "Test Completed. Result={") > 0) un = 1
+      if (index(l, "<testcase") > 0) ju = 1
     }
     close(f)
-    return nu ? "nunit" : (ju ? "junit" : (un ? "unreal" : "text"))
+    return ju ? "junit" : "text"
   }
   function trim(s) { sub(/^[ \t]+/, "", s); sub(/[ \t]+$/, "", s); return s }
   # XML entities in an id; &amp; last so &amp;lt; stays &lt;.
@@ -189,11 +175,6 @@ printf '%s\n' "$FILES" | FORMAT="$FORMAT" SHOWRUNS="$SHOWRUNS" ALL="$ALL" awk '
     rest = substr(t, RSTART + RLENGTH)
     e = index(rest, q)
     return trim(xd(e ? substr(rest, 1, e - 1) : rest))
-  }
-  function unrec(f, w,    k) {
-    k = f "\t" w
-    if (!(k in uc)) uo[++nu] = k
-    uc[k]++
   }
   function record(id, code) {
     if (id == "") { noid++; rnoid[curj]++; return }
@@ -224,20 +205,6 @@ printf '%s\n' "$FILES" | FORMAT="$FORMAT" SHOWRUNS="$SHOWRUNS" ALL="$ALL" awk '
     name = substr(t, closing ? 3 : 2)
     sub(/[ \t\/>].*$/, "", name)
     selfc = (substr(t, length(t) - 1, 1) == "/")
-    if (cf == "nunit") {
-      if (!closing && name == "test-case") {
-        id = attr(t, "fullname"); if (id == "") id = attr(t, "name")
-        r = attr(t, "result")
-        if (r == "Passed") record(id, "P")
-        else if (r == "Failed") record(id, "F")
-        else {
-          record(id, "S")
-          if (r != "Inconclusive" && r != "Skipped") unrec("nunit", (r == "") ? "(none)" : r)
-        }
-      }
-      return
-    }
-    # junit
     if (closing) {
       if (name == "testcase" && jopen) { record(jid, jcode); jopen = 0 }
       return
@@ -274,36 +241,13 @@ printf '%s\n' "$FILES" | FORMAT="$FORMAT" SHOWRUNS="$SHOWRUNS" ALL="$ALL" awk '
       xml_tag(substr(s, 1, q)); s = substr(s, q + 1)
     }
   }
-  function brace(s, key,    p, e) {
-    p = index(s, key "={")
-    if (p == 0) return ""
-    s = substr(s, p + length(key) + 2); e = index(s, "}")
-    return trim(e ? substr(s, 1, e - 1) : s)
-  }
-  function unreal_line(s,    mk, p, rest, q, w, id, code) {
-    mk = "Test Completed. Result={"
-    p = index(s, mk)
-    if (p == 0) return
-    rest = substr(s, p + length(mk)); q = index(rest, "}")
-    if (q == 0) return
-    w = substr(rest, 1, q - 1); rest = substr(rest, q + 1)
-    id = brace(rest, "Path"); if (id == "") id = brace(rest, "Name")
-    if (w == "Success") code = "P"
-    else if (w == "Fail") code = "F"
-    else { code = "S"; unrec("unreal", w) }
-    record(id, code)
-  }
-  function text_line(s,    hp, hf, tpz, tfl, code, marker, p, t, n, a, i, out) {
+  function text_line(s,    hp, hf, code, marker, p, t, n, a, i, out) {
     gsub(/\033\[[0-9;]*m/, "", s)
     hp = match(s, /(^|[^A-Za-z0-9_])PASSED([^A-Za-z0-9_]|$)/) > 0
     hf = match(s, /(^|[^A-Za-z0-9_])FAILED([^A-Za-z0-9_]|$)/) > 0
-    tpz = index(s, "Test passed") > 0
-    tfl = index(s, "Test failed") > 0
-    if (hp + hf + tpz + tfl != 1) return
+    if (hp + hf != 1) return
     if (hp) { code = "P"; marker = "PASSED" }
-    else if (hf) { code = "F"; marker = "FAILED" }
-    else if (tpz) { code = "P"; marker = "Test passed" }
-    else { code = "F"; marker = "Test failed" }
+    else { code = "F"; marker = "FAILED" }
     p = index(s, marker)
     t = substr(s, 1, p - 1) " " substr(s, p + length(marker))
     sub(/^[ \t]*[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9][T ][0-9:.]+Z?[ \t]*/, "", t)
@@ -355,8 +299,7 @@ printf '%s\n' "$FILES" | FORMAT="$FORMAT" SHOWRUNS="$SHOWRUNS" ALL="$ALL" awk '
       pend = ""; skipterm = ""; jopen = 0
     }
     line = $0; sub(/\r$/, "", line)
-    if (cf == "nunit" || cf == "junit") xml_line(line)
-    else if (cf == "unreal") unreal_line(line)
+    if (cf == "junit") xml_line(line)
     else text_line(line)
   }
   END {
@@ -383,7 +326,6 @@ printf '%s\n' "$FILES" | FORMAT="$FORMAT" SHOWRUNS="$SHOWRUNS" ALL="$ALL" awk '
     printf "no_result\t%d\tonly skipped results\n", tc["no-result"]
     printf "data_note\t%s\n", (analysed < 5) ? "fewer than 5 runs" : "-"
     printf "no_id\t%d\n", noid
-    for (i = 1; i <= nu; i++) printf "unrecognised\t%s\t%d\n", uo[i], uc[uo[i]]
     if (ENVIRON["SHOWRUNS"] == "1")
       for (j = 1; j <= nf; j++)
         printf "RUN\t%d\t%s\t%s\t%d\t%d\t%d\t%d\t%d\n", j, lst[j], fmt[j], rres[j], rp[j], rf[j], rs[j], rnoid[j]

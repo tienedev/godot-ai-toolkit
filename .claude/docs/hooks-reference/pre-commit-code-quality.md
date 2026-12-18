@@ -2,9 +2,8 @@
 
 ## Trigger
 
-Runs before any commit that modifies files under the code root — `src/`
-(Godot, Web), `Assets/` (Unity) or `Source/` (Unreal); see
-`.claude/docs/code-root-resolution.md`.
+Runs before any commit that modifies files under the code root (`src/` unless
+`engine.code_root` moves it; see `.claude/docs/code-root-resolution.md`).
 
 ## Purpose
 
@@ -30,7 +29,7 @@ if [ -z "$CODE_ROOT" ]; then
     exit 0
 fi
 
-# code_root_filter, not grep "^$CODE_ROOT/": a root of `.` (a flat web game)
+# code_root_filter, not grep "^$CODE_ROOT/": a root of `.` (the project root)
 # would read as the regex ^./ and match the wrong files.
 CODE_FILES=$(git diff --cached --name-only --diff-filter=ACM | code_root_filter "$CODE_ROOT")
 
@@ -56,7 +55,7 @@ if [ -n "$CODE_FILES" ]; then
         # Run language-specific linter (uncomment appropriate line)
         # For GDScript: gdlint "$file" || EXIT_CODE=1
         # For C#: dotnet format --check "$file" || EXIT_CODE=1
-        # For C++: clang-format --dry-run -Werror "$file" || EXIT_CODE=1
+        # For C++ (GDExtension): clang-format --dry-run -Werror "$file" || EXIT_CODE=1
     done
 
     # Run unit tests for modified systems

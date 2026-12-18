@@ -7,24 +7,21 @@
 
 **In this file:**
 
-- First: does a reference set already exist for this engine?
+- First: does a reference set already exist?
 - Sourcing rule for everything written in this section
 - If WITHIN training data (LOW RISK):
 - If BEYOND training data (MEDIUM or HIGH RISK):
 
-**Web:** the reference ships complete; compare it with the scaffold and write
-nothing (`references/web.md`, W4).
+### First: does a reference set already exist?
 
-### First: does a reference set already exist for this engine?
-
-**Check before doing anything else.** The template ships
-`docs/engine-reference/godot/`, `unity/` and `unreal/` **already populated**, so
+**Check before doing anything else.** The toolkit ships
+`docs/engine-reference/godot/` **already populated**, so
 "the directory exists and pins a version" is the state of *every* fresh project,
 not an edge case. Both branches below say "create", and following either one
 literally on a pre-populated directory either overwrites curated content or
 leaves `project.yaml` and the CLAUDE.md-imported reference disagreeing.
 
-Read `docs/engine-reference/<engine>/VERSION.md` and compare its
+Read `docs/engine-reference/godot/VERSION.md` and compare its
 **Engine Version** to the version chosen in Section 3:
 
 - **No directory, or no `VERSION.md`** → create, using the risk branch below.
@@ -33,10 +30,10 @@ Read `docs/engine-reference/<engine>/VERSION.md` and compare its
   not check. The one row still written is `Installed at pin time`, from
   Section 3 — its probe result is recorded whatever the outcome, after asking
   "May I record `Installed at pin time: [result]` in
-  `docs/engine-reference/<engine>/VERSION.md`?" (it is a tracked file).
+  `docs/engine-reference/godot/VERSION.md`?" (it is a tracked file).
 - **Directory pins an OLDER version than the one chosen** → **update, do not
   replace.** This is the common case. Show the changes below, then ask "May I
-  update the `docs/engine-reference/<engine>/` files for [version]?" before editing.
+  update the `docs/engine-reference/godot/` files for [version]?" before editing.
   1. Edit `VERSION.md` in place: new **Engine Version**, new **Project Pinned**
      and **Last Docs Verified**, the `Installed at pin time` row from Section 3,
      and a new row in the post-cutoff timeline for each version added.
@@ -68,11 +65,11 @@ produces work that looks verified and is not.
 
 ### If WITHIN training data (LOW RISK):
 
-Ask: "May I create `docs/engine-reference/<engine>/VERSION.md`?" Wait for
+Ask: "May I create `docs/engine-reference/godot/VERSION.md`?" Wait for
 confirmation, then create this minimal file:
 
 ```markdown
-# [Engine] — Version Reference
+# Godot — Version Reference
 
 | Field | Value |
 |-------|-------|
@@ -98,23 +95,23 @@ add context cost with minimal value.
 Create the full reference doc set by searching the web:
 
 1. **Search for the official migration/upgrade guide**:
-   - `"[engine] [old version] to [new version] migration guide"`
-   - `"[engine] [version] breaking changes"`
-   - `"[engine] [version] changelog"`
-   - `"[engine] [version] deprecated API"`
+   - `"Godot [old version] to [new version] migration guide"`
+   - `"Godot [version] breaking changes"`
+   - `"Godot [version] changelog"`
+   - `"Godot [version] deprecated API"`
 
 2. **Fetch and extract** from official documentation:
    - Breaking changes between each version from the training cutoff to current
    - Deprecated APIs with replacements
    - New features and best practices
 
-Ask: "May I create the engine reference docs under `docs/engine-reference/<engine>/`?"
+Ask: "May I create the engine reference docs under `docs/engine-reference/godot/`?"
 
 Wait for confirmation before writing any files.
 
 3. **Create the full reference directory**:
    ```
-   docs/engine-reference/<engine>/
+   docs/engine-reference/godot/
    ├── VERSION.md              # Version pin + knowledge gap analysis
    ├── breaking-changes.md     # Version-by-version breaking changes
    ├── deprecated-apis.md      # "Don't use X → Use Y" tables

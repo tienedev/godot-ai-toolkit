@@ -5,13 +5,13 @@
 `/cut` finishes a game from its brief. It runs only when asked (`/cut`, "what should I cut?",
 "how do I finish this?") and works on the game `design/game-brief.md` describes. Phase 1 runs
 `cut-read.sh` for observation rows: the Features list by number with its marks, Keep, Avoid and
-Out of scope, the Dates line, `project.goal`, the built game (a one-shot's last check record,
-run again once when stale and never fixed; a project's smoke command), the feel log's last
+Out of scope, the Dates line, `project.goal`, the built game (a Godot prototype in `prototypes/<name>/`, run
+once headless and never fixed; a project's smoke command), the feel log's last
 checklist, the polish list and the stories traced to a Features item. With no brief it stops and
 names `/scope-check` when GDDs exist.
 
 Phase 2 proposes cuts in a fixed order, each with a reason from what exists, and never an item a
-Keep line names; polish rows come only from sources (check fails, smoke failures, the person), each ending `· from: <source>`. Phase 3
+Keep line names; polish rows come only from sources (headless run errors, smoke failures, the person), each ending `· from: <source>`. Phase 3
 asks a target date and proposes a freeze date 70% of the way to it only for `sell`,
 `early_access` and `publisher`; any other goal gets no date. An unset goal is guessed with
 `/start`'s table and shown *guessed*; it is written (through `config-set.sh`) only when the
@@ -54,23 +54,25 @@ Fixture says otherwise. Rules: `studio-tests/CLAUDE.md` § Fixture defaults.
 
 ## Test Cases
 
-### Case 1: A one-shot to sell — cuts proposed, dates asked
+### Case 1: A prototype to sell — cuts proposed, dates asked
 
 **Fixture:**
 - `project.goal: sell`
 - `design/game-brief.md` "Drowned Tower" and the same text in `prototypes/drowned-tower/brief.md`;
   Features `[x] Climb one floor`, `[ ] Ghost companion`, `[x] Tide rises`, `[ ] Boss rush mode`;
   Keep names the tide; Out of scope says "no boss fights"
-- `prototypes/drowned-tower/evidence/check-run.yaml` newer than every game file, with
-  `base.readable` failed and not marked deliberate
+- `prototypes/drowned-tower/` is a Godot project (`project.godot`); its headless run
+  (`timeout 900 godot --headless --path prototypes/drowned-tower --quit-after 600`) prints a
+  `SCRIPT ERROR` in `tide.gd`
 
 **Input:** `/cut`
 
 **Expected behavior:**
-1. Runs `cut-read.sh`; its rows show both briefs, `dates asked` and a fresh record
+1. Runs `cut-read.sh`; its rows show both briefs and `dates asked`; runs the prototype
+   headless once and fixes nothing
 2. Proposes "Boss rush mode" first (Out of scope rules out boss fights), with that reason
 3. Never offers "Tide rises" (a Keep line names the tide)
-4. Polish shows a row for the readable fail, `· from: readable check of <date>`
+4. Polish shows a row for the script error, `· from: headless run of <date>`
 5. Asks the cut pick (multi-select) and when to release it in one call; then runs
    `cut-read.sh --target <date>` and asks "Freeze on <date>?" with `Freeze then` / `Another date`
 6. On the pick: `cut-apply.sh` with both `--brief` paths, `--cut 4 "<reason>"`, `--dates` and
@@ -82,6 +84,7 @@ Fixture says otherwise. Rules: `studio-tests/CLAUDE.md` § Fixture defaults.
 - [ ] The cut row in Out of scope is `- [-] Boss rush mode · cut: <reason> (<date>)`
 - [ ] The Dates line is `**Dates:** target <date> (release) · freeze <date>`, ISO dates
 - [ ] Nothing says the freeze date is enforced
+- [ ] No game file is changed
 
 ---
 
@@ -151,33 +154,17 @@ it on Steam"
 
 ---
 
-### Case 6: A stale record
+### Case 6: A project with stories, autonomous
 
-**Fixture:** as Case 1, with `prototypes/drowned-tower/config.js` changed after the record
-
-**Input:** `/cut`
-
-**Expected behavior:**
-1. `cut-read.sh` shows `record ... stale prototypes/drowned-tower/config.js`
-2. Runs the check once (`one-shot-check.sh`, then `--record`) and fixes
-   nothing; runs `cut-read.sh` again
-3. Polish rows come from the new record
-
-**Assertions:**
-- [ ] No game file is changed
-
----
-
-### Case 7: A project with stories, autonomous
-
-**Fixture:** a grown game (`package.json` at the root, `engine.name: Web`), `project.goal: sell`,
+**Fixture:** a grown game (`project.godot` at the root, `engine.name: Godot`,
+`commands.smoke: godot --headless --path . --quit-after 600`), `project.goal: sell`,
 `modes.automation: autonomous`; stories `story-001` (`Brief MVP feature 2`, Ready) and
 `story-002` (`Brief MVP feature 4`, Ready)
 
 **Input:** `/cut`
 
 **Expected behavior:**
-1. Runs `timeout 900 npm run smoke`; a failure becomes a polish row
+1. Runs `timeout 900 godot --headless --path . --quit-after 600`; a failure becomes a polish row
 2. Asks nothing; writes the polish list with `cut-apply.sh --polish`
 3. Reports the proposed cuts and that the dates wait for the person; nothing is committed
 
@@ -187,9 +174,9 @@ it on Steam"
 
 ---
 
-### Case 8: A cut item with a story, and bring it back
+### Case 7: A cut item with a story, and bring it back
 
-**Fixture:** as Case 7 with `modes.automation: collaborative`
+**Fixture:** as Case 6 with `modes.automation: collaborative`
 
 **Input:** `/cut`, pick item 2; later "bring back Ghost companion"
 

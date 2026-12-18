@@ -3,9 +3,7 @@
 ## Skill Summary
 
 `/test-helpers [system-name | all | scaffold]` generates test helper files in
-the engine's **helper root** — the only place its test runner compiles them:
-`tests/helpers/` on Godot, `Assets/Tests/EditMode/Helpers/` on Unity (inside the
-`EditModeTests` assembly), `Source/<Module>/Private/Tests/Helpers/` on Unreal. It
+the **helper root**, `tests/helpers/`. It
 writes base assertion and factory helpers (`scaffold`), and a
 `[helper root]/[system]_factory.[ext]` per system built from that system's GDD
 (`[system-name]` or `all`). No argument runs `scaffold` when no helpers exist,
@@ -179,39 +177,10 @@ Fixture defaults.
 
 ---
 
-### Case 6: Unity — Helpers under the engine's test root
-
-**Fixture:**
-- `project.yaml` has `engine.name: Unity`, `engine.language: C#`,
-  `testing.framework: NUnit`; `com.unity.test-framework` is in
-  `Packages/manifest.json`, so NUnit's assertion API can be confirmed from the
-  installed package
-- `/test-setup` has created `Assets/Tests/EditMode/EditModeTests.asmdef`
-- No helpers exist yet; the user approves the write
-
-**Input:** `/test-helpers scaffold`
-
-**Expected behavior:**
-1. The helper root is `Assets/Tests/EditMode/Helpers/` — inside the
-   `EditModeTests` assembly, where Unity compiles it
-2. Skill drafts `GameAssertions.cs` and `GameFactory.cs` for that folder,
-   asserting through NUnit's `Assert`
-3. Skill asks "May I write these helper files to `Assets/Tests/EditMode/Helpers/`?"
-4. Files written on approval; the usage note says to reference the test assembly;
-   verdict COMPLETE
-
-**Assertions:**
-- [ ] Helpers are written under `Assets/Tests/EditMode/Helpers/`
-- [ ] Nothing is written under `tests/helpers/` — outside `Assets/`, Unity never compiles it
-- [ ] The "May I write" ask names the Unity helper root
-- [ ] Verdict is COMPLETE
-
----
-
 ## Protocol Compliance
 
 - [ ] Reads engine, language and test framework before generating any helper
-- [ ] Writes helpers only to the engine's helper root (`tests/helpers/`, `Assets/Tests/EditMode/Helpers/` or `Source/<Module>/Private/Tests/Helpers/`)
+- [ ] Writes helpers only to the helper root (`tests/helpers/`)
 - [ ] Section-greps the GDD for system helpers (numbered headings such as `## 4. Formulas` included); constants trace to its Formulas section
 - [ ] Godot signal asserts keep their flag in a Dictionary the lambda mutates and connect a variadic lambda (`func(...args)`) — a captured `bool` never changes in the caller, and a one-argument lambda fails on any other signal
 - [ ] Asserts only through the configured framework — never bare `assert()` — and generates nothing when that API cannot be confirmed
@@ -226,8 +195,6 @@ Fixture defaults.
 
 - `all` mode (one factory per system with test files) follows Case 1 per system;
   not separately tested.
-- Unreal helper generation (`Source/<Module>/Private/Tests/Helpers/`) follows
-  Case 6's pattern for its own helper root; not separately tested. Nor is a
-  Unity project whose PlayMode tests need the helpers too (the skill asks before
-  creating a shared `TestHelpers.asmdef`).
+- C# helper generation (`engine.language: C#`) follows Case 1's pattern;
+  not separately tested.
 - A requested system with no GDD is not tested; the skill does not define that path.

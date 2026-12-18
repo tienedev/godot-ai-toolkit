@@ -211,7 +211,7 @@ Fixture defaults.
 - No `project.stage`, no `production/stage.txt`
 - `project.yaml` has no `engine.name`; `.claude/docs/technical-preferences.md`
   reads `[TO BE CONFIGURED]`
-- Both `src/` and `Assets/` exist, each holding source files (ambiguous tree)
+- No `src/`; source files live in `game/`
 - `design/gdd/game-concept.md` and `design/gdd/systems-index.md` exist, with a
   GDD for every indexed system; `docs/architecture/` holds the Foundation-layer
   ADRs — nothing the `standard` tier flags is missing
@@ -220,7 +220,7 @@ Fixture defaults.
 **Input:** `/project-stage-detect`
 
 **Expected behavior:**
-1. The code root cannot be resolved (no engine, two candidate roots), so the
+1. The code root cannot be resolved (no engine, no `src/`), so the
    source-file count does not run
 2. The Source Code section reads `NOT ASSESSED — code root unresolved` — not
    "0 source files", and the project is not called greenfield
@@ -230,7 +230,7 @@ Fixture defaults.
    silently on the lower stage
 4. No stage is configured and there are no gaps, so nothing ranks above it:
    Stage Confidence is **NOT ASSESSED**, naming the unresolved code root. The
-   two candidate roots are the reason the check could not run, not an
+   unresolved root is the reason the check could not run, not an
    ambiguous signal (CONCERNS)
 
 **Assertions:**

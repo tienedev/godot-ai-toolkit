@@ -1,6 +1,6 @@
 # Chipset: hidden-object
 
-There is no tested way to build large authored content yet: a one-shot uses a small hand-made scene and a short
+There is no tested way to build large authored content yet: a prototype uses a small hand-made scene and a short
 target list.
 
 **Camera:** `static`, the scene and target strip fit the window.
@@ -44,7 +44,7 @@ target list.
 - **Feeling:** the player feels a small delight of discovery when a hint makes a hidden detail
   stand out of the clutter ([hiddenfolks-2]).
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - More scenes and larger illustrations → grow it
 - A story connecting the finds → grow it

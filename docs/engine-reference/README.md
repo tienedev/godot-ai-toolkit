@@ -1,33 +1,26 @@
 # Engine Reference Documentation
 
-This directory contains curated, version-pinned documentation snapshots for the
-game engine(s) used in this project. These files exist because **LLM knowledge
-has a cutoff date** and game engines update frequently.
+This directory contains curated, version-pinned documentation snapshots for
+Godot, the engine this toolkit targets. These files exist because **LLM knowledge
+has a cutoff date** and Godot updates frequently.
 
 ## Why This Exists
 
 Claude's training data has a knowledge cutoff (May 2025 is the floor; a newer
-model may know more). Game engines
-like Godot, Unity, and Unreal, and the web toolchain (Vite, TypeScript and the
-game libraries), ship updates that introduce breaking API changes,
-new features, and deprecated patterns. Without these reference files, agents will
+model may know more). Godot ships updates that introduce breaking API
+changes, new features, and deprecated patterns. Without these reference files, agents will
 suggest outdated code.
 
 ## Structure
 
-Each engine gets its own directory: `godot/`, `unity/`, `unreal/` and `web/`,
-named as `engine.name` in lower case. The web folder pins a toolchain rather
-than one engine, and has a page per library instead of `modules/`:
+The engine has its own directory, `godot/` (`engine.name` in lower case):
 
 ```
-<engine>/
+godot/
 ├── VERSION.md              # Pinned version, verification date, knowledge gap window
 ├── breaking-changes.md     # API changes between versions, organized by risk level
 ├── deprecated-apis.md      # "Don't use X → Use Y" lookup tables
 ├── current-best-practices.md  # New practices not in model training data
-├── PLUGINS.md              # Unity and Unreal only: index of the plugin pages
-├── plugins/                # Unity and Unreal only: one page per plugin
-│   └── ...
 └── modules/                # Per-subsystem quick references, one subsystem per file
     ├── rendering.md
     ├── physics.md

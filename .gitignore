@@ -70,47 +70,6 @@ export_presets.cfg
 # Uncomment if using Godot:
 # *.import
 
-# === Engine: Unity ===
-[Ll]ibrary/
-[Tt]emp/
-[Oo]bj/
-[Bb]uild/
-[Bb]uilds/
-[Ll]ogs/
-[Uu]ser[Ss]ettings/
-*.csproj
-*.unityproj
-*.sln
-*.suo
-*.tmp
-*.user
-*.userprefs
-*.pidb
-*.booproj
-*.svd
-*.pdb
-*.mdb
-*.opendb
-*.VC.db
-crashlytics-buildid.txt
-sysinfo.txt
-# Uncomment if using Unity:
-# [Aa]ssets/[Aa]sset[Ss]tore[Tt]ools/
-
-# === Engine: Unreal ===
-Binaries/
-DerivedDataCache/
-Intermediate/
-Saved/
-*.VC.opendb
-*.opensdf
-*.sdf
-*.cachefile
-*.VC.db
-# Uncomment if using Unreal:
-# *.uasset
-# *.umap
-
 # === Compiled Shaders ===
 *.spv
 *.cso
@@ -124,7 +83,6 @@ Saved/
 __pycache__/
 *.pyc
 node_modules/
-.npm/
 
 # === Archives ===
 *.zip
@@ -169,7 +127,7 @@ $RECYCLE.BIN/
 *.lnk
 
 # === Test Output ===
-# gdUnit4 writes reports/ and Unity's -testResults writes test-results/, both at
+# gdUnit4 writes reports/, and saved runs go to test-results/, both at
 # the project root. Anchored so a reports/ folder elsewhere stays tracked.
 /reports/
 /test-results/

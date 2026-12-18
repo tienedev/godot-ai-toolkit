@@ -11,7 +11,7 @@ be committed to version control. The shipped `.gitignore` already ignores it.
     "allow": [
       "Bash(git add *)",
       "Bash(git commit *)",
-      "Bash(npm run *)"
+      "Bash(godot *)"
     ],
     "deny": [
       "Bash(git push *)"

@@ -12,11 +12,10 @@ the `ENGINE-REFERENCE-IMPORT` marker. This step only confirms the result.
 Read `CLAUDE.md` and confirm the line under the marker reads:
 
 ```markdown
-@docs/engine-reference/<engine>/VERSION.md
+@docs/engine-reference/godot/VERSION.md
 ```
 
-with `<engine>` the engine just configured. If there is no such line, or it still
-points at a different engine, Section 4 did not complete — go back and finish it rather than patching
+If there is no such line, or it points elsewhere, Section 4 did not complete — go back and finish it rather than patching
 the line here.
 
 > **Why this is a check and not a second write.** Repeating the edit here with
@@ -31,7 +30,7 @@ the line here.
 
 Section 5.5.1's rendering/physics table warns against the two mistakes most
 often made here, and it is still easy to make **both** of them, writing
-`Forward+` and `Jolt` for a 2D browser game. Section 3's `Installed at pin time`
+`Forward+` and `Jolt` for a 2D game exported to the web. Section 3's `Installed at pin time`
 row is just as easy to drop silently, because a missing row leaves no trace.
 Catch both by verifying the files after writing them:
 
@@ -39,7 +38,7 @@ Catch both by verifying the files after writing them:
 bash .claude/scripts/project-coherence.sh
 ```
 
-It compares `project.yaml` against `docs/engine-reference/<engine>/VERSION.md`,
+It compares `project.yaml` against `docs/engine-reference/godot/VERSION.md`,
 against `project.godot`, and against the engine binary actually on PATH, and it
 checks that the files `commands.build` and `commands.test` name exist.
 
@@ -47,7 +46,7 @@ checks that the files `commands.build` and `commands.test` name exist.
 Each one means two files this skill just wrote disagree, or describe something
 that is not there.
 
-One is expected on a new Godot project: `commands.test` names the gdUnit4
+One is expected on a new project: `commands.test` names the gdUnit4
 runner under `addons/gdUnit4/`, which `/test-setup` installs later. Report that
 line as expected, name `/test-setup` as the step that clears it, and never edit
 `commands.test` to make it go away. Every other `[DIFFERS]` line is resolved here.

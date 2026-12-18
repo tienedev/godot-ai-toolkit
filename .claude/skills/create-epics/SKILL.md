@@ -105,7 +105,7 @@ per group of features that ship together. Every epic names its slug, since
      in-scope system;
    - the control manifest's `Manifest Version` line (read if present at `standard`,
      required at `full`);
-   - `docs/engine-reference/<engine>/VERSION.md` for the engine's risk levels.
+   - `docs/engine-reference/godot/VERSION.md` for the engine's risk levels.
 
 Report before defining anything, with the real state:
 

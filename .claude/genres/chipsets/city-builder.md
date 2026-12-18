@@ -1,6 +1,6 @@
 # Chipset: city-builder
 
-There is no tested way to build deep simulation yet: a one-shot city is one small district with a
+There is no tested way to build deep simulation yet: a prototype city is one small district with a
 few zone kinds, one service and traffic shown simply, never a whole simulated city.
 
 **Camera:** `strategy`, an angled pan and zoom; `topdown` for a flat map; `static` for a small
@@ -53,7 +53,7 @@ island that fits the window.
 - **Feeling:** the player feels order from chaos by fixing a jammed road and watching the traffic
   clear, because the problem shows on the map and the fix shows at once.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Citizens with a home, a job and a route you can follow → not tested yet: ask for it after play and the AI will try it untested
 - Full traffic, with lanes and a route chosen car by car → not tested yet: ask for it after play and the AI will try it untested

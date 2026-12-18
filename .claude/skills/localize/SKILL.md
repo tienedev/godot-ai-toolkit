@@ -292,12 +292,10 @@ Grep the code root for VO audio references. Verify each referenced path exists i
 ## Phase 2H: RTL Check Mode
 
 Right-to-left languages (Arabic, Hebrew, Persian, Urdu) require layout mirroring beyond
-just translating text. This mode validates the implementation.
-
-Determine the engine: read `engine.name` from `project.yaml`; if that key is absent or empty (including when `project.yaml` has no `engine:` block), fall back to `.claude/docs/technical-preferences.md`. Then check:
+just translating text. This mode validates the implementation. Check:
 
 **Layout mirroring**
-- Is RTL layout enabled in the engine? (Godot: `Control.layout_direction`, Unity: `RTL Support` package, Unreal: text direction flags)
+- Is RTL layout enabled? (`Control.layout_direction`, `TextServer` with complex text layout)
 - Are all UI containers set to auto-mirror, or are positions hardcoded?
 - Do progress bars, health bars, and directional indicators mirror correctly?
 

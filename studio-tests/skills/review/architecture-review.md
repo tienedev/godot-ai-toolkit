@@ -180,7 +180,7 @@ Fixture defaults.
 2. The specialist's findings appear under `### Engine Specialist Findings` and count toward the verdict
 
 **Assertions (5a):**
-- [ ] The lens section is resolved from `engine.name` (Godot → the Godot section; Web → the lead programmer's section)
+- [ ] The lens section is the Godot section, resolved from `engine.name`
 - [ ] It runs after the engine audit and confirms or challenges the audit findings; no `Agent` call
 - [ ] Output includes an `### Engine Specialist Findings` section
 - [ ] No director gate (TD-ARCHITECTURE, LP-FEASIBILITY or any other gate ID) is spawned or mentioned

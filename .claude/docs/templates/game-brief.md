@@ -3,13 +3,13 @@
 <!--
 THE ONE-PAGE BRIEF. At the `minimal` workflow tier this is the ENTIRE design doc —
 it replaces the full concept doc, systems decomposition, and per-system GDDs. It is
-also the one-shot's prompt: /prototype builds from it, whatever the rigor.
+also the prototype's prompt: /prototype builds from it, whatever the rigor.
 Keep it to one screen ("In your words" does not count). If a field needs a second
 paragraph, you're writing a GDD, not a brief. Six fields are REQUIRED: Pitch, Core
-loop, Goal & fail state, Features, Out of scope, Build order. The one-shot also
+loop, Goal & fail state, Features, Out of scope, Build order. /prototype also
 fills Look and references, First minute and Challenge: the brief is what it builds
 from, and those three are what a good brief has that a vague one lacks. The other
-lines are cheap: fill them when known, and the one-shot guesses, and marks, any it needs.
+lines are cheap: fill them when known, and /prototype guesses, and marks, any it needs.
 Engine is set separately
 (project.yaml / /setup-engine) and the goal is `project.goal` — don't restate either.
 
@@ -63,7 +63,7 @@ thinking and cuts ceremony), and lean/agile GDD practice.
 -
 
 ## Features
-<!-- The ruthlessly short list without which this ISN'T the game yet. `[x]` built, `[ ]` not yet: the one-shot marks what it built, and /create-stories writes a story for each `[ ]` item. Longer than ~7 and it's not an MVP. A system on Your systems shows here at its mark: a `thin stand-in` one ending `(thin stand-in)`, a `later` one not at all. -->
+<!-- The ruthlessly short list without which this ISN'T the game yet. `[x]` built, `[ ]` not yet: /prototype marks what it built, and /create-stories writes a story for each `[ ]` item. Longer than ~7 and it's not an MVP. A system on Your systems shows here at its mark: a `thin stand-in` one ending `(thin stand-in)`, a `later` one not at all. -->
 - [ ]
 
 ## Your systems
@@ -71,7 +71,7 @@ thinking and cuts ceremony), and lean/agile GDD practice.
 -
 
 ## Keep
-<!-- What the person loves in the game as built, in their words; never changed without asking. Empty until they have played it. Each line ends with the config.js values behind it, when there are any: `- the dash feels snappy *(you said)* · pins: dash_speed 14, dash_time 0.12`; the self-check flags a pinned value that moved. -->
+<!-- What the person loves in the game as built, in their words; never changed without asking. Empty until they have played it. Each line ends with the tuning values behind it (`assets/data/`), when there are any: `- the dash feels snappy *(you said)* · pins: dash_speed 14, dash_time 0.12`; the self-check flags a pinned value that moved. -->
 -
 
 ## Avoid
@@ -83,11 +83,11 @@ thinking and cuts ceremony), and lean/agile GDD practice.
 -
 
 ## Build order
-<!-- The sequence to build the Features. Risky / core-fun thing FIRST — prove it's fun before you polish. Step 1, with the goal and the way to lose, is the one-shot's slice. -->
+<!-- The sequence to build the Features. Risky / core-fun thing FIRST — prove it's fun before you polish. Step 1, with the goal and the way to lose, is the prototype's slice. -->
 1.
 
 ---
-<!-- One line each: cheap but optional. The one-shot guesses any it needs. -->
+<!-- One line each: cheap but optional. /prototype guesses any it needs. -->
 **Kill condition:** [When to drop the prototype, not how the player loses. e.g. "if steering still feels floaty after two tuning rounds."]
 
 **Who it's for / what they feel:** [One line: the player and the feeling. e.g. "solo puzzle fans who want a cozy 20-minute sitting."]

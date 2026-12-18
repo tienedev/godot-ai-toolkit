@@ -30,8 +30,10 @@ else
 fi
 [ -n "$CCGS_ROOT" ] && cd "$CCGS_ROOT" 2>/dev/null || true
 
-# Notification hook — fires when Claude Code sends a notification
-# Shows a Windows toast via PowerShell
+# Notification hook — fires when Claude Code sends a notification.
+# Shows a desktop notification where the system has a way to: macOS
+# (osascript), Linux (notify-send), Windows (a PowerShell balloon tip).
+# Anywhere else it only prints the line below.
 
 # Read notification JSON from stdin
 INPUT=$(cat)
@@ -52,28 +54,38 @@ if [ -z "$MESSAGE" ]; then
   MESSAGE="Claude Code needs your attention"
 fi
 
-# TRUNCATE FIRST, then escape. Escaping doubles each `'` into `''`, so cutting
-# at a fixed byte count afterwards can land between the two halves of a pair and
-# hand PowerShell an unbalanced quote. The command then fails to parse, and
-# because it is backgrounded with stderr discarded the only symptom is a
-# notification that never appears.
-MESSAGE_SAFE=$(printf '%s' "$MESSAGE" | head -c 200 | sed "s/'/''/g")
+# TRUNCATE FIRST, then escape: escaping after a fixed-length cut can land
+# between the two halves of an escape and hand the notifier an unbalanced
+# quote. The command then fails to parse, and because it is backgrounded with
+# its output discarded the only symptom is a notification that never appears.
+MESSAGE_CUT=$(printf '%s' "$MESSAGE" | head -c 200)
 
 # Print first, then spawn: the line is the hook's output and must not wait on,
 # or interleave with, the background child.
-echo "Notification: $MESSAGE_SAFE"
+echo "Notification: $MESSAGE_CUT"
 
-# Show Windows balloon tip notification (works on all Windows 10/11 without extra modules).
-# Both stdout and stderr are detached, so the backgrounded child holds no pipe
-# that Claude Code waits on.
-powershell.exe -NonInteractive -WindowStyle Hidden -Command "
-  Add-Type -AssemblyName System.Windows.Forms
-  \$notify = New-Object System.Windows.Forms.NotifyIcon
-  \$notify.Icon = [System.Drawing.SystemIcons]::Information
-  \$notify.BalloonTipTitle = 'Claude Code'
-  \$notify.BalloonTipText = '$MESSAGE_SAFE'
-  \$notify.Visible = \$true
-  \$notify.ShowBalloonTip(5000)
-  Start-Sleep -Seconds 6
-  \$notify.Dispose()
-" >/dev/null 2>&1 &
+# Each notifier is backgrounded with stdout and stderr detached, so the child
+# holds no pipe that Claude Code waits on. No notifier: silent.
+if [ "$(uname -s 2>/dev/null)" = Darwin ] && command -v osascript >/dev/null 2>&1; then
+  # AppleScript string: escape \ then ".
+  MESSAGE_AS=$(printf '%s' "$MESSAGE_CUT" | sed 's/\\/\\\\/g; s/"/\\"/g')
+  osascript -e "display notification \"$MESSAGE_AS\" with title \"Claude Code\"" >/dev/null 2>&1 &
+elif command -v notify-send >/dev/null 2>&1 && { [ -n "${DISPLAY:-}" ] || [ -n "${WAYLAND_DISPLAY:-}" ] || [ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ]; }; then
+  # Arguments, not a script: no escaping needed.
+  notify-send "Claude Code" "$MESSAGE_CUT" >/dev/null 2>&1 &
+elif command -v powershell.exe >/dev/null 2>&1; then
+  # PowerShell single-quoted string: double each '.
+  MESSAGE_PS=$(printf '%s' "$MESSAGE_CUT" | sed "s/'/''/g")
+  powershell.exe -NonInteractive -WindowStyle Hidden -Command "
+    Add-Type -AssemblyName System.Windows.Forms
+    \$notify = New-Object System.Windows.Forms.NotifyIcon
+    \$notify.Icon = [System.Drawing.SystemIcons]::Information
+    \$notify.BalloonTipTitle = 'Claude Code'
+    \$notify.BalloonTipText = '$MESSAGE_PS'
+    \$notify.Visible = \$true
+    \$notify.ShowBalloonTip(5000)
+    Start-Sleep -Seconds 6
+    \$notify.Dispose()
+  " >/dev/null 2>&1 &
+fi
+exit 0

@@ -2,7 +2,7 @@
 
 **Camera:** `follow2d`, a side view for building and playing; `topdown` for a top-down maker;
 `orbit` for a small 3D build.
-**Online:** Levels are saved in this browser, played by their maker or passed to a friend at
+**Online:** Levels are saved on this machine, played by their maker or passed to a friend at
 the same screen. Sharing levels between machines, browsing other people's levels, likes and
 building together online need a server: not built yet.
 
@@ -47,7 +47,7 @@ building together online need a server: not built yet.
 - **Feeling:** the player feels creative ownership by playing a level they made a minute ago,
   because the parts worked at once and the switch to play is instant.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Sharing levels online, with browsing, likes and play counts
   → needs a server: not built yet

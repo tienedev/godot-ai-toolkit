@@ -125,9 +125,7 @@ Take each acceptance criterion in turn:
   Yes — passes / No — fails / I'll check it when I play / Not tested yet.
   `I'll check it when I play` is `DEFERRED — requires playtest session`: it does not
   block. `Not tested yet` is UNTESTED, and keeps the verdict at best NOT ASSESSED until
-  someone checks it. On a grown game, a criterion the same-seed run's screenshot plainly
-  shows is seen on screen (below) and is not asked: `production/qa/evidence/grow-<name>/`
-  `story.png`, or the image `/dev-story`'s OBSERVED line names, once you opened it.
+  someone checks it.
 - **Seen on screen:** a criterion about something visible is covered by a retained
   image under `production/qa/evidence/[story-slug]/` (`[story-slug]`: the story
   file's name without `.md`) that you opened and saw it in.
@@ -188,14 +186,6 @@ advisory, "confirm the build was launched and looked at". A user's "Yes — pass
 to an on-screen criterion with no retained image is an assertion, not an
 observation: a gap at the gate level.
 
-**A grown game's same-seed run, every story type.** When
-`production/qa/evidence/grow-<name>/replay.args` exists, take the `Same-seed run:` line
-from the same checkpoint or Completion Notes. `SAME` or `CHANGED, accepted`: note it. `CHANGED, not accepted`: BLOCKING in every mode,
-"this story changed how the game plays and the change was not accepted: fix it, then
-`/dev-story [path]` plays the run again". No line: NOT ASSESSED, "the same-seed run was not
-played after this story: `/dev-story [path]` plays it". `NOT ASSESSED — <reason>`: advisory,
-with the reason.
-
 ## Phase 5: Deviations and scope
 
 Run, by tier (`minimal` skips 1 and 3):
@@ -230,7 +220,7 @@ the GDD or the brief), and take the `**Own calls:**` line from the `/dev-story`
 checkpoint when its Current task names this story. List each choice a player
 could notice, or a later story would have to agree with, that none of those says,
 one plain line each with where it is: "Coins fall at 70 a second
-(`data/config.json`); the brief names no speed." Code layout and names are not
+(`assets/data/coins.tres`); the brief names no speed." Code layout and names are not
 calls. Then ask about each, in every automation mode, and wait for the answers
 before Phase 6: the report shows each answer, and a call with no answer is not
 kept. The question: "Keep this, or change it?"
@@ -280,7 +270,6 @@ exists yet.
 ### Test Evidence
 **Required**: [what the type needs at this qa.level, or "waived at qa.level minimal"]
 **Found**: [YES — path | NO — BLOCKING | NO — ADVISORY]
-**Same-seed run**: [a grown game only: the line /dev-story gave, or NOT ASSESSED — not played after this story]
 
 ### Deviations
 [NONE, or each: BLOCKING / ADVISORY / OUT OF SCOPE — description — reference]
@@ -331,7 +320,6 @@ close.
    **Deviations**: [None, or the advisory ones]
    **Test Evidence**: [path, or "waived at qa.level minimal", or "none required"]
    **Reviewed by**: [value]
-   **Same-seed run**: [a grown game only: the line as /dev-story gave it]
 
    ## Calls beyond the design
    - [each call the person kept, with where it is] · kept [date]

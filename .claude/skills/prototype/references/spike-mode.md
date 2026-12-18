@@ -4,7 +4,7 @@
 > resolved and the rules under its later headings still apply here.
 
 **Triggered by:** `--spike` flag, "Mid-production spike" entry choice in Phase 1, or a quick
-test of one mechanic picked at the one-shot's questions (`one-shot-1-card.md` section 3).
+test of one mechanic picked at the Phase 1b questions (`1b-brief.md` section 3).
 
 **Purpose:** Test a specific technical or design question mid-production, without
 the overhead of a full concept prototype workflow. No GDD prerequisites. No phase
@@ -19,16 +19,16 @@ gate implications. Hard cap: ~4 hours.
 
 **Spike Mode workflow (replaces Phases 1–9):**
 
-1. **Define the spike question** (plain text, not a widget). From the one-shot's questions,
+1. **Define the spike question** (plain text, not a widget). From the Phase 1b questions,
    their words are the spike question: ask it again only when they named no mechanic. Otherwise: "What specific question does this spike answer? Give me one sentence: 'Can we [do X] using [approach Y]?'"
 
-2. **Choose path** — with an engine named, the path question from Phase 3. With no engine set, the spike is a browser build in the one-shot's folder shape, under the spike's own folder name.
+2. **Choose path** — the path question from Phase 3 (a feel or technical question is the Godot path).
 
 3. **Scope** — maximum 2-3 bullet points. One mechanic, one technical question, nothing else.
 
-4. **Build** — first ask "May I create `prototypes/[concept-name]-spike-[date]/` and build the spike there?" Same relaxed standards and header as the concept prototype. Hard cap: 4 hours. If not demonstrable in 4 hours, the question is too large. Split it.
+4. **Build** — first ask "May I create `prototypes/[concept-name]-spike-[date]/` and build the spike there?" It is its own Godot project, with the same relaxed standards, header and `README.md` as the concept prototype (`references/5-implement.md`), and the same check before it is shown (`references/5b-check.md`: parse, runs, shot; the brief checklist is skipped, as a spike has no brief). Hard cap: 4 hours. If not demonstrable in 4 hours, the question is too large. Split it.
 
-5. **Observe and decide** — no formal playtest debrief. Ask: "Did the spike answer the question? YES or NO, and why in one sentence."
+5. **Observe and decide** — show the shot and the check rows, ending "Not yet played by a person." when the question needs a player. No formal playtest debrief. Ask: "Did the spike answer the question? YES or NO, and why in one sentence."
 
 6. **Write a spike note** (not a full report) to `prototypes/[concept-name]-spike-[date]/SPIKE-NOTE.md` — first ask once for this step and the next, naming both files: "May I write `prototypes/[concept-name]-spike-[date]/SPIKE-NOTE.md` and clear the spike from `production/session-state/active.md`?" The note holds:
    - Question tested
@@ -44,7 +44,9 @@ large open worlds, hundreds of simultaneous physics bodies, heavy particle syste
 complex shaders — run a performance spike before writing gameplay code to confirm
 the target hardware can sustain the required framerate. This is distinct from other
 spikes in two ways:
-- The question is "can the engine render [scene X] at 60fps on [minimum spec hardware]?"
+- The question is "can Godot render [scene X] at 60fps on [minimum spec hardware]?" (read
+  the frame time from a windowed run: `Performance.get_monitor(Performance.TIME_PROCESS)` and
+  the FPS printed to the output, read with `get_debug_output`)
   not "does this mechanic feel good?"
 - The output is a benchmark number, not a feel verdict
 - No gameplay logic is needed — just the maximum intended scene load (terrain, draw

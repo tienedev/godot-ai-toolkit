@@ -6,7 +6,7 @@ behind the player.
 named as bots; two players can raid as a pair on one screen. Raids with real players, servers,
 matchmaking, safe item records and anti-cheat need a server: not built yet.
 **Research:** needs primary research: our research has about nine extraction entries, on what death
-loses, greed, the stash and safe trades between people. It has no entry for the raid as one browser
+loses, greed, the stash and safe trades between people. It has no entry for the raid as one machine
 holds it: the exits, the raid clock and the map.
 
 ## Card defaults
@@ -53,7 +53,7 @@ holds it: the exits, the raid clock and the map.
   close behind, because the bag's worth was in view all along and they chose to stay one room
   longer.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Raids with real players, servers and matchmaking → needs a server: not built yet
 - Safe item records and trades between people

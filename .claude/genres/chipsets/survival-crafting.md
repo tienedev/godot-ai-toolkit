@@ -1,6 +1,6 @@
 # Chipset: survival-crafting
 
-There is no tested way to build deep simulation yet: a one-shot is one small island or clearing,
+There is no tested way to build deep simulation yet: a prototype is one small island or clearing,
 one night and a few materials and recipes, never a whole simulated world.
 
 **Camera:** `topdown`, angled from above; `first` through the eyes, a game like Minecraft or
@@ -53,7 +53,7 @@ downward.
 - **Feeling:** the player feels creative ownership by turning the first night's shelter into a home,
   because each build solved a real need and is made of what they gathered.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Weather that soaks, chills and spoils gear → add it as a feature
 - Animals with food and dens that roam on their own → not tested yet: ask for it after play and the AI will try it untested

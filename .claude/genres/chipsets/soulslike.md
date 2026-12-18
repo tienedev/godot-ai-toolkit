@@ -52,7 +52,7 @@ soulslike.
 - **Feeling:** the player feels hard-won mastery by beating a boss that killed them again and again,
   because each death taught one more attack and the way back was short.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - A second phase that changes the boss's moves → change it after play
 - A connected world of shortcuts back to the bonfires → grow it

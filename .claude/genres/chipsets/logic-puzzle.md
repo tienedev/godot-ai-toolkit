@@ -45,7 +45,7 @@
 - **Feeling:** the player feels sharp and independent by proving a cell that no single clue names,
   because two clues together settle it and nothing pointed the way.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Hints that point to the next deduction without giving it → change it after play
 - Big boards in parts, and picture logic in colour → grow it

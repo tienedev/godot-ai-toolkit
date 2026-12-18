@@ -51,7 +51,7 @@ last hit.
 - **Feeling:** the player feels ongoing planning by farming a lane and choosing the moment to push,
   because gold and levels grow each wave and the towers show how far the push got.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Two full teams of people on separate machines → needs a server: not built yet
 - Matchmaking and ranks → needs a server: not built yet

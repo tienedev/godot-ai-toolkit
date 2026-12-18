@@ -121,19 +121,6 @@ if [ -f ".claude/hooks/yaml-helper.sh" ]; then
     fi
 fi
 
-# --- Update alert ---
-# One line when a newer release is out. It reads a cache that a background job
-# refreshes at most once a day, so this hook makes no network call and never
-# waits for one. `updates.check: false` turns it off (effects-map.md).
-if [ -f .claude/hooks/update-check.sh ]; then
-    . .claude/hooks/update-check.sh
-    UPDATE_LINE=$(update_check_notice 2>/dev/null)
-    if [ -n "$UPDATE_LINE" ]; then
-        echo ""
-        echo "$UPDATE_LINE"
-    fi
-fi
-
 # --- Stage source agreement ---
 # `project.stage` in project.yaml is authoritative; production/stage.txt is a
 # legacy mirror kept for unmigrated hooks. Twelve consumers read the mirror --
@@ -190,10 +177,10 @@ fi
 
 # Code health quick check.
 #
-# Reads the ENGINE-SPECIFIC code root, not a literal `src/`. Hardcoding `src/`
-# made this line Godot-only: on a Unity or Unreal project the directory test
-# failed, the banner printed no code-health line at all, and a clean project and
-# an unreadable one looked identical. See resolve_code_root in yaml-helper.sh.
+# Reads the resolved code root, not a literal `src/`: engine.code_root can move
+# it, and a hardcoded `src/` then printed no code-health line at all, so a
+# clean project and an unreadable one looked identical. See resolve_code_root
+# in yaml-helper.sh.
 #
 # Sourcing here is defensive: the two source sites above are both conditional,
 # so by this point the function may or may not exist.
@@ -209,20 +196,20 @@ if [ "$(printf '%s' "$_SS_CR" | cut -f2)" = invalid ]; then
     echo ""
     echo "Code root: NOT ASSESSED ($(printf '%s' "$_SS_CR" | cut -f3)). Fix engine.code_root in project.yaml, or remove it to use the engine's folder."
 fi
-# Source files only, binaries skipped. Unity's code root is Assets/, which also
-# holds every texture, model and audio file: an unfiltered grep read all of
-# them, twice, inside this hook's 10s budget -- ahead of the session-state
-# block below, so a timeout here lost the recovery too -- and counted each
-# "Binary file ... matches" line as a TODO.
+# Source files only, binaries skipped. A code root that also holds textures,
+# models and audio made an unfiltered grep read all of them, twice, inside
+# this hook's 10s budget -- ahead of the session-state block below, so a
+# timeout here lost the recovery too -- and counted each "Binary file ...
+# matches" line as a TODO.
 if [ -n "$CODE_ROOT" ] && [ -d "$CODE_ROOT" ]; then
     _SS_SRC=(--include='*.gd' --include='*.cs' --include='*.cpp' --include='*.h' --include='*.hpp'
              --include='*.c' --include='*.py' --include='*.rs' --include='*.lua'
              --include='*.js' --include='*.ts')
     # tr: BSD wc (macOS) right-aligns its count, and these are printed as-is.
     if [ "$CODE_ROOT" = "." ]; then
-        # The project root itself (a flat web game): the files outside the
+        # The project root itself (code at the project root): the files outside the
         # framework's folders, listed by code_root_find, not a grep -r of
-        # everything. JavaScript counts here, as it is the whole game.
+        # everything.
         _SS_FILES=$(code_root_find . -type f \( -name '*.js' -o -name '*.ts' -o -name '*.gd' -o -name '*.cs' \
                     -o -name '*.cpp' -o -name '*.h' -o -name '*.hpp' -o -name '*.c' -o -name '*.py' -o -name '*.rs' -o -name '*.lua' \))
         TODO_COUNT=0; FIXME_COUNT=0
@@ -254,7 +241,7 @@ if [ -f project.yaml ] && [ -f CLAUDE.md ]; then
           | sed -n 's|^@docs/engine-reference/\([a-z]*\)/VERSION\.md.*|\1|p')
     # engine.name, not the first `name:` line: `project.name: Marrow` above the
     # engine block read as engine "marrow" and warned on a correct project. The
-    # first word only, so "Unreal Engine 5" is the unreal reference folder.
+    # first word only, so "Godot 4" is the godot reference folder.
     CFG=$(awk '/^engine:/ { e = 1; next } e && /^[^[:space:]#]/ { exit }
                e && /^[[:space:]]+name:/ { sub(/^[[:space:]]+name:[[:space:]]*/, ""); gsub(/["'"'"']/, "");
                                            split($0, w, /[[:space:]#]/); print w[1]; exit }' \

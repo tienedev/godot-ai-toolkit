@@ -1,6 +1,6 @@
 # Chipset: physics-puzzle
 
-There is no tested way to build real vehicle physics yet: a one-shot uses simple bodies of its own, and
+There is no tested way to build real vehicle physics yet: a prototype uses simple bodies of its own, and
 since no solver can search physics, each level is proved by a recorded clear.
 
 **Camera:** `static`; `follow2d` to follow a long shot, `orbit` for golf in 3D.
@@ -50,7 +50,7 @@ since no solver can search physics, each level is proved by a recorded clear.
 - **Feeling:** the player feels clever satisfaction by watching a tower fall exactly as planned,
   because the shot was aimed by eye and the physics did what they predicted.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Real rope, vehicle and soft-body physics → not tested yet: ask for it after play and the AI will try it untested
 - A level editor with a required clear before sharing → not tested yet: ask for it after play and the AI will try it untested

@@ -21,8 +21,8 @@ in Tunic, `orbit` for a free third-person view.
 ## Feel
 
 - **sword-swing**: The sword starts at once, sweeps a wide arc in front of you, and a hit knocks the
-  enemy back a step, on top of the starter's hit kit. Why: a swing that reaches and pushes gives the
-  player room to think. Break it when: there is no sword, a puzzle adventure with no fights.
+  enemy back a step. Why: a swing that reaches and pushes gives the player
+  room to think. Break it when: there is no sword, a puzzle adventure with no fights.
 - **roll-or-block**: A quick roll or a raised shield answers an attack, and a press a little early
   or late still counts. Why: the player wins by reading the attack and answering it, not by trading
   hits. Break it when: the hero is meant to be fragile, a chase where running is the only answer.
@@ -53,7 +53,7 @@ in Tunic, `orbit` for a free third-person view.
 - **Feeling:** the player feels clever and brave by opening the door they saw at the start, because
   the key was won in a fight and a puzzle they solved.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - A world map with markers and fast travel → grow it
 - New tools over time that open old places → grow it

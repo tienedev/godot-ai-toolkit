@@ -43,7 +43,7 @@ the crawl view.
 - **Feeling:** the player feels dread and discovery by stepping into a dark square where they heard
   something, because the map shows what is known and the dark hides the rest.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Classes and a party built from them → add it as a feature
 - Orders the party follows on its own → add it as a feature

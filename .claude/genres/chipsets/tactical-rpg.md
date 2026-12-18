@@ -50,7 +50,7 @@ and zoom.
 - **Feeling:** the player feels clever by one move that saves several units, pushing an enemy into
   another's attack, because every threat was on the board.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Soldiers with names, histories and a memorial → add it as a feature
 - Stress and breakdowns under pressure → not tested yet: ask for it after play and the AI will try it untested

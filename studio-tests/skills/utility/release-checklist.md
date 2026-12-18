@@ -149,8 +149,8 @@ Fixture defaults.
 
 **Fixture:**
 - `platform.cert_tier: steam`
-- No `engine.name`, no legacy engine value, and none of `src/`, `Assets/`,
-  `Source/` exists (code root unresolved)
+- No `engine.name`, no legacy engine value, and no `src/` (code root
+  unresolved)
 - No test output directories or CI logs
 - `production/qa/bugs/` holds one bug, `BUG-0002.md` (S2, `**Status**: Closed`)
 
@@ -201,8 +201,8 @@ Fixture defaults.
 
 **Fixture:**
 - `platform.cert_tier: steam`; `project.stage: Polish`
-- No `engine.name`, no legacy engine value, and none of `src/`, `Assets/`,
-  `Source/` exists (code root unresolved)
+- No `engine.name`, no legacy engine value, and no `src/` (code root
+  unresolved)
 - CI test output exists
 - `production/qa/bugs/BUG-0007.md` is an S1 (Critical) bug with `**Status**: Open`
 

@@ -45,7 +45,7 @@ behind the runner for a 3D lane runner.
 - **Feeling:** the player feels responsive precision by threading a gap at top speed, because the
   jump forgives a late press and the obstacle was readable in time.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Coins spent on characters and upgrades → add it as a feature
 - Missions and daily goals → add it as a feature

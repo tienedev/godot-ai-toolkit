@@ -1,9 +1,9 @@
 ---
 name: reverse-document
 description: "Writes missing design or architecture docs, or a game's brief, from code. Use when code or prototypes have no docs."
-argument-hint: "<type> <path> (e.g., 'design src/gameplay/combat', 'architecture Assets/Scripts/Core' or 'brief prototypes/my-game')"
+argument-hint: "<type> <path> (e.g., 'design src/gameplay/combat', 'architecture src/core' or 'brief prototypes/my-game')"
 user-invocable: true
-allowed-tools: Read, Glob, Grep, Write, Edit, Bash(bash "*/.claude/skills/reverse-document/../../hooks/yaml-helper.sh" resolve_config *), Bash(bash .claude/scripts/game-read.sh *)
+allowed-tools: Read, Glob, Grep, Write, Edit, Bash(bash "*/.claude/skills/reverse-document/../../hooks/yaml-helper.sh" resolve_config *), Bash(bash .claude/scripts/godot-shot.sh *)
 model: sonnet
 # Read-only diagnostic skill — no specialist agent delegation needed
 ---
@@ -29,16 +29,15 @@ appropriate design or architecture documentation. Use this when:
 - `design` → Generate a game design document (GDD section)
 - `architecture` → Generate an Architecture Decision Record (ADR)
 - `concept` → Generate a concept document from prototype
-- `brief` → The one-page brief of a browser game someone already made (an `.html` file or a
-  folder with `index.html`), its Features marked built. **Read `references/from-a-game.md` now
+- `brief` → The one-page brief of a Godot game someone already made (a folder with
+  `project.godot`), its Features marked built. **Read `references/from-a-game.md` now
   and follow it**: it takes the place of Phases 2 to 7 for a game. For any other type, do not
   load it.
 
-**Path**: Directory or file to analyze, under the code root — `src/` Godot,
-`Assets/` Unity, `Source/<Module>/` Unreal (`.claude/docs/code-root-resolution.md`)
-- `src/gameplay/combat/` → All combat-related code (Godot)
-- `Assets/Scripts/Core/EventSystem.cs` → Specific file (Unity)
-- `Source/MyGame/Private/AI/` → A module folder (Unreal)
+**Path**: Directory or file to analyze, under the code root — `src/` by default
+(`.claude/docs/code-root-resolution.md`)
+- `src/gameplay/combat/` → All combat-related code
+- `src/core/event_bus.gd` → Specific file
 - `prototypes/stealth-mech/` → Prototype directory
 
 !`bash "${CLAUDE_SKILL_DIR}/../../hooks/yaml-helper.sh" resolve_config --keys workflow,system_overrides,automation`
@@ -67,7 +66,7 @@ generated — see Phase 5. Semantics of each tier are in
 **Examples**:
 ```bash
 /reverse-document design src/gameplay/magic-system
-/reverse-document architecture Source/MyGame/Private/EntityComponent
+/reverse-document architecture src/core/entity_component
 /reverse-document concept prototypes/vehicle-combat
 ```
 

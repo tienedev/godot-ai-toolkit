@@ -72,7 +72,7 @@ are fixed."
 run. Do not hand off to QA on this result:
 
 [Name each check that could not execute, and why: suite unconfirmed NOT RUN,
-`PlayMode: NOT RUN`, zero tests executed, runner not installed, engine
+boot check and live run NOT RUN, zero tests executed, runner not installed, engine
 executable not found, no build, build not launched this session, platform
 unavailable]
 

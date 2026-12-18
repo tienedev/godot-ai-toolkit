@@ -1,16 +1,16 @@
 # Chipset: mmo
 
-A one-shot cannot be an MMO: it has no server and no other players. It shows a tiny slice of a
+A prototype cannot be an MMO: it has no server and no other players. It shows a tiny slice of a
 shared world instead: a town and the fields around it, bot players walking, fighting and
-chatting, and your character saved in this browser. The card says so.
+chatting, and your character saved on this machine. The brief says so.
 
 **Camera:** `orbit`, behind your character; `strategy`, angled from above with click to move, for
 an old-school world.
-**Online:** Bot players stand in for the crowd, all in this browser, and the character is saved
+**Online:** Bot players stand in for the crowd, all on this machine, and the character is saved
 locally. Servers, a real shared world, accounts, chat and trading between people
 need a server: not built yet.
 **Research:** needs primary research: our research on MMOs is about servers, economies and live
-play, which no one-shot runs. It has no entry for what one browser can hold of an MMO: a town full
+play, which no prototype runs. It has no entry for what one machine can hold of an MMO: a town full
 of other players, or an ability bar with cooldowns.
 
 ## Card defaults
@@ -21,7 +21,7 @@ of other players, or an ability bar with cooldowns.
 - **quest-board**: A few short quests from a board or a quest giver, each with a marker on the map
   and a tracker on screen: defeat, gather, deliver. Why: there is always a next thing nearby, and a
   quest done is a place to stop. Break it when: a sandbox world where players set their own goals.
-- **saved-character**: Your character, level and bag are saved in this browser after every quest and
+- **saved-character**: Your character, level and bag are saved on this machine after every quest and
   on leaving, and the next visit starts where you left. Why: the world keeps your progress, even
   with no server. Break it when: it is a demo of one evening, and nothing should carry over.
 
@@ -57,7 +57,7 @@ of other players, or an ability bar with cooldowns.
 - **Feeling:** the player feels ongoing planning by finishing a quest just as the next level and the
   next quest come into reach, because short and long goals overlap.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - A real shared world: servers, accounts and chat → needs a server: not built yet
 - Trading and a market between people, with safe item transfers

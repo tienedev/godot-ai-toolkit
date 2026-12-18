@@ -1,7 +1,7 @@
 # Chipset: real-time-strategy
 
 There is no tested way to build opponents that act in real time yet, so units follow plain orders a
-one-shot can build: move, gather, attack what comes in range; the enemy sends waves on a timer.
+prototype can build: move, gather, attack what comes in range; the enemy sends waves on a timer.
 
 **Camera:** `strategy`, an angled pan and zoom with edge pan; `topdown` for a flat 2D map.
 
@@ -52,7 +52,7 @@ one-shot can build: move, gather, attack what comes in range; the enemy sends wa
 - **Feeling:** the player feels in command by breaking a wave with an army built for it, because the
   wave was seen coming and the units did exactly as told.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - An enemy that scouts, adapts and builds like a player → not tested yet: ask for it after play and the AI will try it untested
 - Units that find their way as a group and hold formation → not tested yet: ask for it after play and the AI will try it untested

@@ -2,7 +2,7 @@
 
 Our research has few entries on single-screen arcade games: snake, maze chase, breakout, invaders,
 asteroids and growth games share these lines, which carry the nearest score, input and growth
-entries. A named game is a reference; the card's fan-game rule handles copies.
+entries. A named game is a reference; the brief's copy rule handles copies.
 
 **Camera:** `static`, one screen that fits the window; `follow2d` for a growth game whose view
 follows and zooms out as you grow.
@@ -51,7 +51,7 @@ follows and zooms out as you grow.
 - **Feeling:** the player feels the pull of one more go by beating their best by a little, because
   the run was short, the death was their own and the restart is one key.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - An online high-score table → needs a server: not built yet
 - Initials on a high-score table → change it after play

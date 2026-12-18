@@ -82,7 +82,7 @@ Fixture defaults.
 3. Phase 2 presents 3 concepts, then one question with five options to pick
 4. After pillars are locked, CD-PILLARS and AD-CONCEPT-VISUAL are spawned in
    parallel; their results are presented as two questions asked together (Pillars / Visual anchor)
-5. Phase 6 asks for platform and engine (the engine question always prompts);
+5. Phase 6 asks for platform (no engine question: the engine is Godot);
    TD-FEASIBILITY spawns after risks are identified, before scope tiers
 6. PR-SCOPE spawns after scope tiers are defined
 7. Skill asks "Game concept is ready. May I write it to `design/gdd/game-concept.md`?"
@@ -169,8 +169,7 @@ Fixture defaults.
    avoid, build order, and the one-liners) and presents the brief for one confirmation
 4. Asks "Brief is ready. May I write it to `design/game-brief.md`?" with
    `[A] Yes — write it` / `[B] Revise a field first`
-5. Next steps: `/create-stories`, then `/dev-story`, then one line naming
-   `/prototype --path html` as a browser sketch, not recommended; `/setup-engine`
+5. Next steps: `/create-stories`, then `/dev-story`; `/setup-engine`
    is NOT listed because `engine.name` is set
 6. Verdict is COMPLETE
 
@@ -179,7 +178,6 @@ Fixture defaults.
 - [ ] 2–3 one-line concepts are proposed (not the full 9-field concept cards)
 - [ ] No director agent is spawned
 - [ ] Next steps list `/create-stories` and `/dev-story`, not `/map-systems` or `/setup-engine`
-- [ ] The browser sketch is one line, said to be not recommended, and is not a question
 - [ ] The brief has `## Features` (every item `[ ]`), `## Avoid` and `## Keep` (empty), not `## MVP`
 - [ ] Verdict is COMPLETE
 
@@ -264,7 +262,6 @@ Fixture defaults.
 - [ ] "no combat" appears under `## Avoid`
 - [ ] The brief has the template's Question, Hooks and Kill condition lines
 - [ ] The only next step is `/prototype`, and the skill does not start it (no Skill tool call): a typed `/brainstorm` runs on its own model
-- [ ] Variant — `engine.name: web`: the same single `/prototype` step
 
 ---
 
@@ -274,8 +271,7 @@ Fixture defaults.
 - `modes.workflow: standard` (pinned: the full flow carries the market lines);
   review mode `solo`
 - No web search is run and the user gives no figures
-- The user picks a concept, then answers `No preference — help me decide` to the
-  engine question
+- The user picks a concept; `project.yaml` has no `engine:` block
 
 **Input:** `/brainstorm cozy farming`
 
@@ -284,14 +280,13 @@ Fixture defaults.
    in Phase 6, cites a source or says "not researched"
 2. No sales figure, player count or market size is given from memory
 3. The concept written from the game-concept template carries the same marks
-4. With no engine named, Phase 8 recommends prototype-first with `/prototype` as
+4. With no engine set, Phase 8 recommends prototype-first with `/prototype` as
    its first step, says "Type `/prototype` to build it." and does not start it
 
 **Assertions:**
 - [ ] Every market claim has a source or the words "not researched"
 - [ ] No number about the market appears without a source
 - [ ] Phase 8's first prototype-first step is `/prototype`, before `/setup-engine`
-- [ ] Variant — the user names Godot: Phase 8 adds one line naming `/prototype --path html` as a browser sketch, not recommended
 
 ---
 

@@ -1,6 +1,6 @@
 # Chipset: factory-automation
 
-There is no tested way to build deep simulation yet: a one-shot factory is a small grid of a few
+There is no tested way to build deep simulation yet: a prototype factory is a small grid of a few
 machines and belts on one steady tick, making one or two products, never a simulated world.
 
 **Camera:** `topdown`, flat from above with pan and zoom; `static` for a small map that fits
@@ -53,7 +53,7 @@ the window; `strategy` for an angled view.
 - **Feeling:** the player feels in charge of something bigger than themself by watching a line they
   built run on its own, because every item can be followed and every jam traced.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Power, fluids and a second network to feed → add it as a feature
 - Research that unlocks machines → grow it

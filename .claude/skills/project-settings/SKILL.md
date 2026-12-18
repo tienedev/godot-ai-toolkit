@@ -241,7 +241,7 @@ config block:
 ```
 Schema validation: ERRORS
   [project.yaml] modes.review_mode: 'chaotic' is not a valid value (expected: full|lean|solo)
-  [project.local.yaml] engine.name: 'Pygame' is not a valid value (expected: Godot|Unity|Unreal|Web)
+  [project.local.yaml] engine.name: 'Pygame' is not a valid value (expected: Godot)
 ```
 
 ## Phase 3: View-one Mode
@@ -340,11 +340,10 @@ When the effective value is empty (key not set anywhere), print just:
    - Options: `[A] Yes, write` / `[B] No, cancel`
 
    When `<key>` is `engine.name`, the same write points CLAUDE.md's
-   `ENGINE-REFERENCE-IMPORT` line at `@docs/engine-reference/<engine>/VERSION.md`
-   (the value's first word, lowercased), inserting it right after the marker
-   comment's closing `-->` when there is none yet, so no session loads another engine's
-   reference: name `CLAUDE.md` in the prompt too. The rest of an engine (its
-   version, folders and Technology Stack) is `/setup-engine`'s: say so in one line.
+   `ENGINE-REFERENCE-IMPORT` line at `@docs/engine-reference/godot/VERSION.md`,
+   inserting it right after the marker comment's closing `-->` when there is
+   none yet: name `CLAUDE.md` in the prompt too. The rest of the engine setup (its
+   version, language and Technology Stack) is `/setup-engine`'s: say so in one line.
 
 5. **Write**: edit `project.yaml` in place. The edit strategy depends on what
    already exists in `project.yaml`:

@@ -27,12 +27,11 @@ input changing."*
 Otherwise locate the latest prior report — Glob
 `docs/architecture/architecture-review-*.md` and take the newest — and check
 **the review inputs**: every file the phases below read that can change a
-finding or the verdict. `[engine]` is the lowercased `engine.name` from
-`project.yaml`, the value Phase 5 uses; with no engine configured, leave the two
-engine-reference paths out.
+finding or the verdict. With no engine configured (`engine.name` unset in
+`project.yaml`), leave the two engine-reference paths out.
 
 ```
-Bash: bash .claude/scripts/review-receipts.sh check "[latest-report]" docs/architecture/adr-*.md design/gdd/*.md docs/architecture/tr-registry.yaml docs/architecture/architecture.md docs/engine-reference/[engine]/*.md docs/engine-reference/[engine]/modules/*.md project.yaml .claude/docs/technical-preferences.md docs/consistency-failures.md .claude/skills/architecture-review/SKILL.md .claude/skills/architecture-review/references/*.md
+Bash: bash .claude/scripts/review-receipts.sh check "[latest-report]" docs/architecture/adr-*.md design/gdd/*.md docs/architecture/tr-registry.yaml docs/architecture/architecture.md docs/engine-reference/godot/*.md docs/engine-reference/godot/modules/*.md project.yaml .claude/docs/technical-preferences.md docs/consistency-failures.md .claude/skills/architecture-review/SKILL.md .claude/skills/architecture-review/references/*.md
 ```
 
 Phase 8 stamps the same list into this run's report; keep the two identical,
@@ -163,9 +162,9 @@ reasoning (Phase 4) — that is a per-ADR decision, not a blanket load.
 - `docs/architecture/architecture.md` if it exists
 
 ### Engine Reference
-- `docs/engine-reference/[engine]/VERSION.md`
-- `docs/engine-reference/[engine]/breaking-changes.md`
-- `docs/engine-reference/[engine]/deprecated-apis.md`
+- `docs/engine-reference/godot/VERSION.md`
+- `docs/engine-reference/godot/breaking-changes.md`
+- `docs/engine-reference/godot/deprecated-apis.md`
 - **Only the module docs the in-scope ADRs actually name** — take the union of
   each ADR's `References Consulted` and `Post-Cutoff APIs Used` fields (already
   captured by the `## Engine Compatibility` scan above) and read those files.

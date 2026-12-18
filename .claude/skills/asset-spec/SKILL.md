@@ -215,7 +215,7 @@ Group assets into categories:
 - **Environment** — props, tiles, backgrounds, skyboxes
 - **UI** — HUD elements, menu art, fonts (if custom)
 - **Audio** — SFX, music tracks, ambient loops *(note: audio specs are descriptions only — no generation prompts)*
-- **3D Assets** — meshes, materials (if applicable per engine)
+- **3D Assets** — meshes, materials (if applicable)
 
 Present the full identified list to the user. Use `AskUserQuestion`:
 - Prompt: "I identified [N] assets across [N] categories for **[target]**. Review before speccing:"

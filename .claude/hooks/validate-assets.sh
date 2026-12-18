@@ -31,8 +31,7 @@ fi
 [ -n "$CCGS_ROOT" ] && cd "$CCGS_ROOT" 2>/dev/null || true
 
 # Claude Code PostToolUse hook: Validates asset files after Write/Edit
-# Checks JSON validity of data files and, in Godot's assets/, naming conventions.
-# Asset roots per engine: Godot assets/, Unity Assets/, Unreal Content/.
+# Checks JSON validity of data files and naming conventions in assets/.
 #
 # Exit behavior:
 #   exit 0 = success or advisory warnings only
@@ -53,10 +52,10 @@ fi
 
 INPUT=$(cat)
 
-# Only files under assets/, Assets/ or Content/ are checked. Leave before any
-# parsing when the tool input names none of them: this hook runs on every Write
-# and Edit, and jq, sed and pwd -W are most of its cost.
-case "$INPUT" in *'"tool_input"'*[Aa]ssets[/\\]*|*'"tool_input"'*Content[/\\]*) ;; *) exit 0 ;; esac
+# Only files under assets/ are checked. Leave before any parsing when the tool
+# input names no such path: this hook runs on every Write and Edit, and jq, sed
+# and pwd -W are most of its cost.
+case "$INPUT" in *'"tool_input"'*assets[/\\]*) ;; *) exit 0 ;; esac
 
 # Parse file path -- use jq if available, fall back to grep
 if command -v jq >/dev/null 2>&1; then
@@ -76,7 +75,7 @@ FILE_PATH=$(printf '%s' "$FILE_PATH" | sed 's|\\\\|/|g; s|\\|/|g')
 # Make the path project-relative. Claude Code sends a file tool's path
 # ABSOLUTE, with native separators (C:\... on Windows), so an unanchored
 # `(^|/)assets/` matched every file in a project with any parent folder named
-# assets, and node_modules/*/assets/ too. Strip the project root in either
+# assets. Strip the project root in either
 # spelling Git Bash gives it (/c/Users/... from pwd, C:/Users/... from pwd -W,
 # drive letter in either case); a path still absolute is outside the project.
 _VA_ROOT=$(pwd); _VA_ROOT_W=$(pwd -W 2>/dev/null || printf '%s' "$_VA_ROOT")
@@ -89,9 +88,9 @@ case "$FILE_PATH" in
 esac
 shopt -u nocasematch
 
-# Only check files under an asset root.
+# Only check files under the asset root.
 case "$REL_PATH" in
-    assets/*|Assets/*|Content/*) ;;
+    assets/*) ;;
     *) exit 0 ;;
 esac
 
@@ -100,21 +99,16 @@ WARNINGS=""   # Style/convention issues -- exit 0 with advisory message
 ERRORS=""     # Build-breaking issues -- exit 2 so Claude hears about it
 
 # ADVISORY: naming convention -- lowercase with underscores, the Godot
-# convention, so only in Godot's assets/. Unity and Unreal name assets in
-# PascalCase with type prefixes; warning on every one of them trains the user
-# to ignore this hook. Naming issues warn, never block.
+# convention. Naming issues warn, never block.
 # Uses grep -E (POSIX) not grep -P (Perl) for Windows Git Bash compatibility
-case "$REL_PATH" in
-    assets/*)
-        if echo "$FILENAME" | grep -qE '[A-Z[:space:]-]'; then
-            WARNINGS="$WARNINGS\n  NAMING: $REL_PATH must be lowercase with underscores (got: $FILENAME)"
-        fi ;;
-esac
+if echo "$FILENAME" | grep -qE '[A-Z[:space:]-]'; then
+    WARNINGS="$WARNINGS\n  NAMING: $REL_PATH must be lowercase with underscores (got: $FILENAME)"
+fi
 
-# BLOCKING: Check JSON validity for data files, in any engine's data folder --
+# BLOCKING: Check JSON validity for data files in a data folder under assets/ --
 # the same set validate-commit.sh blocks on.
 # Invalid JSON will break runtime loading -- this is a build-breaking error
-if echo "$REL_PATH" | grep -qE '^(assets|Assets|Content)/(.*/)?[Dd]ata/.*\.[Jj][Ss][Oo][Nn]$'; then
+if echo "$REL_PATH" | grep -qE '^assets/(.*/)?[Dd]ata/.*\.[Jj][Ss][Oo][Nn]$'; then
     FILE_PATH="$REL_PATH"
     if [ -f "$FILE_PATH" ]; then
         # Find a working Python command

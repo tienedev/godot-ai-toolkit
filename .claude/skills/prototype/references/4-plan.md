@@ -15,14 +15,19 @@ Define in 3–5 bullet points the minimum viable prototype:
 **Scope constraint:** A concept prototype tests ONE mechanic — not the whole game.
 If scope covers more than one mechanic, cut it down. When in doubt, cut more.
 
-Present this plan to the user before building. Get confirmation before proceeding.
-Name the checkpoint file in that confirmation: "May I record this plan in
+**After Build it (Phase 1b):** the brief is the plan. Show these bullets in a few lines,
+drawn from its Question, Build order step 1 and Out of scope, and ask nothing: Build it
+covered the plan and the checkpoint.
+
+**Otherwise** (a paper prototype, or a brief that was already confirmed elsewhere): present
+this plan to the user before building. Get confirmation before proceeding. Name the
+checkpoint file in that confirmation: "May I record this plan in
 `production/session-state/active.md`?"
 
-Once confirmed, write a session checkpoint to `production/session-state/active.md`
+Once confirmed (or after Build it), write a session checkpoint to `production/session-state/active.md`
 (create `production/session-state/` if it does not exist). Include: concept name,
-hypothesis, path chosen, scope bullet points, and current phase ("Phase 5 —
-Implement"). This lets the next session resume without starting over if the session
+the folder (`prototypes/<name>/`), hypothesis, path chosen, scope bullet points, and
+current phase ("Phase 5 — Implement"). This lets the next session resume without starting over if the session
 ends mid-build — especially important for multi-day Engine path work.
 
 ---

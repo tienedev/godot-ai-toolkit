@@ -52,7 +52,7 @@
 - **Feeling:** the player feels growing power by watching a number that once crawled now race,
   because each buy multiplies the last and every reset climbs faster.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Resets stacked on resets → add it as a feature
 - Achievements and their bonuses → change it after play

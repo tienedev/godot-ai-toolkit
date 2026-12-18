@@ -49,7 +49,7 @@ brawler at a set angle.
 - **Feeling:** the player feels cathartic power by throwing one thug into a crowd and knocking them
   all down, because the throw is easy and the crowd falls in a chain.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Enemy groups whose roles work together, a shield, a thrower, a leader
   → not tested yet: ask for it after play and the AI will try it untested

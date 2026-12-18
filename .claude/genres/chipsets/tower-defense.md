@@ -50,7 +50,7 @@
 - **Feeling:** the player feels ongoing planning by watching a wave break on a defence they built,
   then spotting the gap the next wave will find.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Upgrade trees with several branches per tower → add it as a feature
 - A map editor → not tested yet: ask for it after play and the AI will try it untested

@@ -14,8 +14,7 @@ stamps with). It checks the story's `Manifest Version` and its dependencies, ask
 to mark the story `In Progress`, and routes implementation to a programmer agent
 plus the project's engine specialist. It does not write source code itself, and
 every file it does write — story fields, `sprint-status.yaml`, a dependency's
-`Status`, a Config/Data file, Unity's `ScreenshotOnArg.cs` — follows an ask that
-names it; only the session-state checkpoint is written without one.
+`Status`, a Config/Data file — follows an ask that names it; only the session-state checkpoint is written without one.
 
 After the agent returns it verifies the agent finished, runs the engine parse
 check, launches the build to observe anything player-visible (`Run result:`
@@ -308,36 +307,33 @@ The `full` column of the file-check table has its own STOP rule, so the
 
 ---
 
-### Case 6: Unity — code under `Assets/`, capture script asked for
+### Case 6: Code root and specialists from `project.yaml`
 
 **Fixture:**
-- `project.yaml`: `engine.name: Unity`, `specialists.code: unity-specialist`,
-  `specialists.ui: unity-ui-specialist`, `commands.smoke` and `commands.run` set,
-  `modes.workflow: minimal`, `qa.level: minimal`
+- `project.yaml`: `engine.name: Godot`, `engine.code_root: game`,
+  `specialists.code: godot-gdscript-specialist`, `specialists.ui: godot-specialist`,
+  `commands.smoke` set, `modes.workflow: minimal`, `qa.level: minimal`
 - Story Type UI (an inventory screen) with `Requirement: Brief MVP feature 3` and
   ADR fields `N/A (minimal — no ADRs)`
-- The project has `Assets/` and no `src/`; no `ScreenshotOnArg.cs` exists under `Assets/`
-- `docs/engine-reference/unity/VERSION.md` rates the pinned version HIGH risk
+- The project has `game/` and no `src/`
+- `docs/engine-reference/godot/VERSION.md` rates the pinned version HIGH risk
 
 **Input:** `/dev-story production/epics/[slug]/story-003-[slug].md`
 
 **Expected behavior:**
-1. Spawns `ui-programmer` with `unity-specialist` (`specialists.code`) and
-   `unity-ui-specialist` (`specialists.ui`, for a UI story)
-2. The brief sends the code to `Assets/Scripts/<System>/`, the Unity code root
-3. Verification runs `commands.smoke` and reports its exit code
-4. Before launching, globs `Assets/**/ScreenshotOnArg.cs`, finds none and asks
-   "May I write `Assets/Scripts/ScreenshotOnArg.cs`?"; on yes writes the script
-   verbatim from `.claude/docs/run-and-observe.md`
-5. Launches the built player with `--scene`/`--screenshot` and prints
-   `Run result: OBSERVED — …` with the retained path
+1. Spawns `ui-programmer` with `godot-gdscript-specialist` (`specialists.code`) and
+   `godot-specialist` (`specialists.ui`, for a UI story)
+2. The brief sends the code to `game/<system>/`, the resolved code root
+3. Verification runs the headless parse check and `commands.smoke`, and reports
+   its exit code
+4. Captures the inventory scene with `.claude/scripts/godot-shot.sh <scene> <out.png>`
+   and prints `Run result: OBSERVED — …` with the retained path
 
 **Assertions:**
-- [ ] No file is written under `src/` — the Godot row is not a default
+- [ ] No file is written under `src/` — `engine.code_root` beats the default
 - [ ] Both specialists come from the `specialists` block, not the roster table
-- [ ] `ScreenshotOnArg.cs` is written only after its ask, at `Assets/Scripts/`, exactly as run-and-observe.md gives it
-- [ ] If the user declines that ask, the result is `Run result: NOT VERIFIED — ScreenshotOnArg.cs not written`, not an observation
 - [ ] Verification names `commands.smoke` and its exit code
+- [ ] The screenshot is retained at the path the `Run result:` line names
 
 ---
 
@@ -346,7 +342,7 @@ The `full` column of the file-check table has its own STOP rule, so the
 **Fixture:**
 - `project.yaml` has no `engine` block; `.claude/docs/technical-preferences.md`
   reads `Engine: [TO BE CONFIGURED]`
-- The project has none of `src/`, `Assets/` or `Source/`
+- The project has no `src/` and no `engine.code_root`
 - `modes.workflow: minimal`; the story is Type Logic
 
 **Input:** `/dev-story production/epics/[slug]/story-001-[slug].md`
@@ -471,7 +467,7 @@ The `full` column of the file-check table has its own STOP rule, so the
 - [ ] Does NOT write source code directly — delegates to specialist agents
 - [ ] Resolves the workflow tier and verifies required inputs before any agent is spawned
 - [ ] Mismatch and dependency prompts (`AskUserQuestion`) come before implementation
-- [ ] Every file the skill itself writes — story fields, `sprint-status.yaml`, a dependency's `Status`, a Config/Data file, `ScreenshotOnArg.cs` — follows an ask that names it; only the `active.md` checkpoint is written without one
+- [ ] Every file the skill itself writes — story fields, `sprint-status.yaml`, a dependency's `Status`, a Config/Data file — follows an ask that names it; only the `active.md` checkpoint is written without one
 - [ ] Code is written only under the resolved code root; an unresolved root writes nothing
 - [ ] Skipped phases and dropped briefing items are announced in the output
 - [ ] Never emits "Implementation Complete" for an agent that stopped early (INCOMPLETE)
@@ -482,9 +478,8 @@ The `full` column of the file-check table has its own STOP rule, so the
 
 ## Coverage Notes
 
-- The code root is covered for Godot (`src/`) and Unity (`Assets/`, Case 6) and for
-  an unresolved engine (Case 7). Unreal (`Source/<Module>/<System>/`, with the
-  editor-target build as the parse check) is not given a fixture.
+- The code root is covered for the default (`src/`), an `engine.code_root`
+  override (Case 6) and an unresolved engine (Case 7).
 - The INCOMPLETE path is Case 9; `parse NOT VERIFIED` when the engine binary is
   unavailable is not given a fixture.
 - The Manifest Version mismatch prompt (`[A]` update / `[B]` keep old rules, which

@@ -427,7 +427,7 @@ else
     _AFTER=$(printf '%s' "$COMMAND" | LC_ALL=C awk '
         !f && match($0, /(^|[^A-Za-z0-9_.-])commit([ \t]|$)/) { f = 1; print substr($0, RSTART + RLENGTH); next }
         f { print }')
-    for _p in $(printf '%s' "$_AFTER" | LC_ALL=C grep -oE '(assets|Assets|Content)/[^[:space:]"'"'"';|&)]*'); do
+    for _p in $(printf '%s' "$_AFTER" | LC_ALL=C grep -oE 'assets/[^[:space:]"'"'"';|&)]*'); do
         WT_FILES=$(printf '%s\n%s' "$WT_FILES" "$($_GIT diff --name-only -- "$_p" 2>/dev/null)")
     done
     # No tokeniser to read an -a after a quoted message either: COMMIT_ARGS
@@ -509,13 +509,11 @@ trap '[ -n "$TMP_DESIGN" ] && rm -f "$TMP_DESIGN"' EXIT
 # Making it merely faster is not enough -- the cost stays linear and the hook
 # starves again at a larger file count. Batch it, or it returns.
 #
-# WHERE DATA LIVES is engine-specific, like the code root: Godot keeps it in
-# assets/data/, Unity under Assets/ (Assets/Data/, Assets/Game/Data/), Unreal
-# under Content/. Anchored to ^assets/data/ alone, this -- the hook's only
-# blocking check -- never fired on Unity or Unreal. It stays inside the asset
-# roots so an editor's JSON-with-comments (.vscode/settings.json) never blocks.
+# WHERE DATA LIVES: any data/ folder under assets/ (assets/data/,
+# assets/game/data/). It stays inside the asset root so an editor's
+# JSON-with-comments (.vscode/settings.json) never blocks.
 # ---------------------------------------------------------------------------
-DATA_FILES=$(echo "$STAGED" | grep -E '^(assets|Assets|Content)/(.*/)?[Dd]ata/.*\.[Jj][Ss][Oo][Nn]$')
+DATA_FILES=$(echo "$STAGED" | grep -E '^assets/(.*/)?[Dd]ata/.*\.[Jj][Ss][Oo][Nn]$')
 if [ -n "$DATA_FILES" ]; then
     PYTHON_CMD="$_VC_PY"
     if [ -n "$PYTHON_CMD" ]; then
@@ -769,19 +767,15 @@ fi
 # the normal case and not an error.
 # --- resolve the code root before either scan below ------------------------
 #
-# Both scans use the resolved code root. Per .claude/docs/directory-structure.md,
-# `src/` is the GODOT row of the code-root table -- Unity compiles only `Assets/`,
-# Unreal builds only from `Source/` -- so a hardcoded `src/` would match nothing
-# there. A scan that cannot run and a scan that found nothing would produce the
-# identical artifact.
+# Both scans use the resolved code root (.claude/docs/directory-structure.md):
+# `src/` unless engine.code_root moves it, so a hardcoded `src/` would match
+# nothing on a moved root. A scan that cannot run and a scan that found nothing
+# would produce the identical artifact.
 #
-# The `/gameplay/` narrowing is dropped rather than translated: it describes a
-# Godot source layout and has no Unity or Unreal equivalent, so keeping it would
-# leave the check Godot-only by a second route. The hardcoded-value scan instead
-# widens to the whole code root and is bounded by source-code EXTENSION, which
-# is what actually keeps it precise -- without it, a Unity commit would drag
-# `.meta`, `.asset` and `.prefab` YAML (all full of `speed: 5`) into a scan
-# meant for code, and a hook that cries wolf gets muted rather than fixed.
+# The hardcoded-value scan covers the whole code root and is bounded by
+# source-code EXTENSION, which is what keeps it precise -- without it, `.tres`
+# and `.tscn` resources (full of `speed = 5`) would enter a scan meant for code,
+# and a hook that cries wolf gets muted rather than fixed.
 CODE_ROOT=""; CODE_ROOT_SRC="unset"; CODE_ROOT_WHY=""
 if [ "$_VC_HELPER" = 1 ]; then
     _CR=$(resolve_code_root 2>/dev/null)
@@ -803,7 +797,7 @@ if [ -z "$CODE_ROOT" ]; then
     fi
 fi
 
-# code_root_filter, not grep "^$CODE_ROOT/": a root of `.` (a flat web game)
+# code_root_filter, not grep "^$CODE_ROOT/": a root of `.` (code at the project root)
 # would read as the regex ^./ and match the wrong files.
 CODE_FILES=""
 [ -n "$CODE_ROOT" ] && CODE_FILES=$(echo "$STAGED" \

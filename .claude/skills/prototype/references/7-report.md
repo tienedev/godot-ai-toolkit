@@ -5,9 +5,9 @@
 
 ## Phase 7: Generate Prototype Report
 
-`[folder]` is the prototype's folder, `prototypes/[concept-name]-concept/`, or `prototypes/<name>/`
-for the engine route's browser sketch. A one-shot writes no report unless it is that sketch: its
-handover card is the record.
+`[folder]` is the prototype's folder, `prototypes/<name>/`. Its Result comes from the debrief,
+its Approach from the handover card and `evidence/check.md`. Set the README's status to
+concluded.
 
 Use the prototype report template `SKILL.md` names for the report structure.
 Fill in every section based on what was observed during this session. Replace all

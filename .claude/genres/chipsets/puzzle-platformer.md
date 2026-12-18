@@ -48,7 +48,7 @@ set angle.
 - **Feeling:** the player feels eureka by seeing the answer all at once after a few wrong tries,
   because the rule was taught fairly and undo made trying free.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Hints that nudge without giving the answer → change it after play
 - Hidden extras behind harder optional puzzles → change it after play

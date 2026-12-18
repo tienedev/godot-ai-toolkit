@@ -1097,8 +1097,6 @@ The list is a YAML list of these strings. Skills check whether the current decis
 | Engine | Default test framework | Alternatives |
 |--------|------------------------|--------------|
 | Godot | `gdunit4` | `godot-test`, `WAT` |
-| Unity | `unity-test-framework` | `nunit`, custom |
-| Unreal | `unreal-automation` | Google Test, custom |
 
 ---
 
@@ -1109,7 +1107,7 @@ The list is a YAML list of these strings. Skills check whether the current decis
 | **qa-plan** | Test plan tailored to framework's idioms (assertion style, fixture pattern, parameterized tests) |
 | **dev-story** | Test framework name passed to programmer subagent in implementation brief |
 | **regression-suite** | Test file naming and discovery patterns match framework conventions |
-| **test-setup** | Scaffolds the right test layout for the engine (gdUnit4 under `addons/gdUnit4/` + `tests/` for Godot; `Assets/Tests/` asmdefs for Unity; `Source/<Module>/Private/Tests/` for Unreal) |
+| **test-setup** | Scaffolds the right test layout for the engine (gdUnit4 under `addons/gdUnit4/` + `tests/`) |
 | **smoke-check** | Invokes framework-appropriate test runner |
 
 ---
@@ -1232,11 +1230,7 @@ closing, or produces a warning and lets work continue — per test type
 > non-null value at standard or minimal level emits a warning at session-start:
 > *"coverage_minimum is set but qa.level is not full — value will not be enforced."*
 
-> **Implementation is engine-specific.** Coverage measurement is different per engine:
-> - Godot: gdunit4 coverage report (markdown export)
-> - Unity: Unity Test Framework coverage (xml export)
-> - Unreal: gcov-style coverage from clang flags
-> Claude Code Game Studios does not unify these — gate-check reads the engine-appropriate report.
+> **Coverage source:** the gdUnit4 coverage report (markdown export), which gate-check reads.
 
 ---
 
@@ -1299,7 +1293,7 @@ closing, or produces a warning and lets work continue — per test type
 
 > **Different axis from `workflow`.** `workflow` controls *what docs are required.*
 > `team.size` controls *which agents exist to make them.* A solo dev on
-> `workflow: full` still doesn't need all 49 agents — they need the same coverage
+> `workflow: full` still doesn't need all 39 agents — they need the same coverage
 > from a smaller active set.
 
 ---
@@ -1310,7 +1304,7 @@ closing, or produces a warning and lets work continue — per test type
 |-------|-----------|-------|
 | `individual` | Core 8: `producer`, `game-designer`, `gameplay-programmer`, engine-specialist (engine-driven), `technical-artist`, `sound-designer`, `qa-tester`, `writer`. **Default.** | Directors and lead-* run only on explicit invocation (e.g. via `/architecture-decision`). Specialists outside the core 8 routed through their nearest core agent. Each `team-*` skill names its own set per value, which can sit outside the core 8 (`team-release` runs `release-manager`); each skill's own `team.size` list is authoritative, and the Affected skills table below mirrors it. |
 | `small` | Core 15: directors (CD, TD, PR) + leads (LP, AD, QL, ND) + game-designer + systems-designer + engine-specialist + technical-artist + sound-designer + qa-tester + ux-designer + writer | `team-*` skills add their `small` set (below); most reach their full pipeline only at `studio`. |
-| `studio` | All 49 agents available. Engine sub-specialists (e.g. `unity-dots-specialist` separate from `unity-specialist`) routed when relevant. The adversarial review pass in `team-combat`, `team-ui` and `team-polish`. | Commercial titles, learning the full org chart, large teams with parallel work. |
+| `studio` | All 39 agents available. Engine sub-specialists (e.g. `godot-shader-specialist` separate from `godot-specialist`) routed when relevant. The adversarial review pass in `team-combat`, `team-ui` and `team-polish`. | Commercial titles, learning the full org chart, large teams with parallel work. |
 
 ---
 
@@ -1446,7 +1440,7 @@ must tell them apart)
 | Value | Required compliance | Best for |
 |-------|---------------------|----------|
 | `none` | No certification | Internal releases, alphas, jam games (an explicit choice — unset is not `none`) |
-| `itch` | itch.io upload requirements (build size, page setup, age tags) | Indie web/desktop releases |
+| `itch` | itch.io upload requirements (build size, page setup, age tags) | Indie desktop and HTML5 releases |
 | `steam` | Steamworks integration, store page, achievements, depot build, system requirements, common content rules | Commercial PC releases |
 | `console` | Platform certification (PlayStation/Xbox/Switch) — heavy compliance: TRC/XR/Lotcheck, save data rules, controller mapping rules, age rating boards | Console releases |
 
@@ -1671,7 +1665,7 @@ a portfolio piece, or a game to sell
 **Set by:** `/start`, which guesses it from the person's answers, shows it on the assumptions card
 where they can change it, and writes it only on `Save them`; `/project-settings`; `/cut`, only
 when the person changes the goal on its screen  
-**Read by:** `prototype` (the one-shot card's Your goal line, and the handover's note when a
+**Read by:** `prototype` (its card's Your goal line, and the handover's note when a
 reference game's name or art would ship with a selling goal); `cut` (`sell`, `early_access` and
 `publisher` are asked a target date and offered a freeze date; the other goals get no date)
 
@@ -1725,10 +1719,9 @@ reference game's name or art would ship with a selling goal); `cut` (`sell`, `ea
 ## engine.code_root
 
 **Controls:** The folder that holds the game's code, when it is not the engine's
-usual one (Godot `src/`, Unity `Assets/`, Unreal `Source/`, Web `src/`; the engine table,
-`.claude/engines/engines.tsv`)
+usual `src/` (the engine table, `.claude/engines/engines.tsv`)
 **Values:** a folder path relative to the project root, with `/`, such as
-`scripts` or `Source/MyGame`; `.` for the project root itself (a flat web game)
+`scripts` or `game/src`; `.` for the project root itself
 **Default:** unset — the engine's folder (`.claude/docs/code-root-resolution.md`)
 **Set by:** hand, or `/project-settings engine.code_root=<folder>`. `project.yaml` only:
 like every `engine.*` key it is shared by the team, never read from
@@ -1749,8 +1742,7 @@ nothing and look clean.
 ## engine.test_root
 
 **Controls:** The folder that holds the tests, when it is not the engine's usual
-one (Godot and Web `tests/`, Unity `Assets/Tests/`, Unreal
-`Source/<Module>/Private/Tests/`; the engine table, `.claude/engines/engines.tsv`)
+`tests/` (the engine table, `.claude/engines/engines.tsv`)
 **Values:** a folder path relative to the project root, with `/`, such as `spec`;
 the code root itself for a project whose tests sit beside its code
 **Default:** unset — the engine's row decides
@@ -1768,9 +1760,9 @@ is **invalid** with the reason, and never falls back to the engine's folder.
 
 **Controls:** Which engine-specific specialist agents are routed to for code
 implementation, review, and architecture validation  
-**Values:** `Godot` | `Unity` | `Unreal` | `Web` (with the capital: the check is case-sensitive, so `web` reads as unset)  
+**Values:** `Godot` (with the capital: the check is case-sensitive)  
 **Default:** `[UNSET]` — must be configured via `/setup-engine`  
-**Set by:** `/setup-engine`; `/prototype`'s grow step (One-shot 5) writes `Web` and `engine.version` when it is unset, and never changes a set one  
+**Set by:** `/setup-engine`  
 **Read by:** `dev-story`, `code-review`, `architecture-decision`, `create-architecture`, `team-combat`, `team-ui`, `team-audio`
 
 > **Currently stored in `technical-preferences.md`**, not `project.yaml`. After
@@ -1789,9 +1781,6 @@ implementation, review, and architecture validation
 | Engine | Language/code specialist | Shader specialist | UI specialist | Additional specialists |
 |--------|--------------------------|-------------------|---------------|----------------------|
 | **Godot** | `godot-gdscript-specialist` (GDScript) or `godot-csharp-specialist` (C#) — driven by `engine.language` | `godot-shader-specialist` | `godot-specialist` | `godot-gdextension-specialist` |
-| **Unity** | `unity-specialist` | `unity-shader-specialist` | `unity-ui-specialist` | `unity-addressables-specialist`, `unity-dots-specialist` |
-| **Unreal** | `unreal-specialist` | `unreal-specialist` | `ue-umg-specialist` | `ue-gas-specialist`, `ue-blueprint-specialist`, `ue-replication-specialist` |
-| **Web** | `lead-programmer` (no web specialist agent; engine checks go against `docs/engine-reference/web/`) | `lead-programmer` | `lead-programmer` | None |
 | **[UNSET]** | No specialist spawned — warning emitted | No specialist spawned | No specialist spawned | None |
 
 ---
@@ -1879,7 +1868,7 @@ keys are inside the locked file, not a local override).
 | `build` | Full project build for CI or release. `/smoke-check` runs it only as the WAIVED-path build check when `commands.smoke` is unset; `project-coherence.sh` (which `/smoke-check` runs first) checks the export preset it names, and `/launch-checklist` only asks whether the build produces a valid artifact. |
 | `test` | Run the full test suite. Run by `/smoke-check` and, narrowed to the affected suite, by `/hotfix`, `/bug-report` (verify mode) and `/day-one-patch`; `project-coherence.sh` checks the runner it names. `/regression-suite` does **not** run it. |
 | `run` | Launch the **game** windowed at a fixed resolution — not the editor. Used by `/dev-story` Phase 6 step 4 to observe the feature and retain a screenshot; see `.claude/docs/run-and-observe.md` for the per-engine capture flags that are appended to it. |
-| `smoke` | Minimal "does it boot?" check. Run by `/dev-story` as the Unity parse check (Phase 6 step 2), and by `/smoke-check` as the build check when `qa.level: minimal` waives tests. |
+| `smoke` | Minimal "does it boot?" check. Run by `/smoke-check` as the build check when `qa.level: minimal` waives tests. |
 
 ---
 
@@ -1887,22 +1876,14 @@ keys are inside the locked file, not a local override).
 
 When `/setup-engine` runs, it populates `commands` based on engine choice — except
 the **build** row, which it must **ask** for. The build artifact is named by a
-project-defined string (a Godot export preset, a Unity build target), and no
+project-defined string (a Godot export preset), and no
 engine reference in this repo can source it. See `/setup-engine` §"The Godot
 `build` row must not hardcode `'Linux/X11'`".
 
 | Engine | build | test | run | smoke |
 |--------|-------|------|-----|-------|
 | Godot | `godot --headless --export-debug '<PRESET>'` | `godot --headless -s -d --remote-debug tcp://127.0.0.1:0 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests --ignoreHeadlessMode` | `godot --path . --windowed --resolution 1280x720` | `godot --headless --quit-after 5` |
-| Unity | `"<Unity editor>" -batchmode -quit -projectPath . -buildTarget <TARGET> -build<PLATFORM>Player Builds/<Target>/<Game>.exe` | `"<Unity editor>" -batchmode -runTests -projectPath . -testPlatform EditMode -testResults test-results/editmode.xml` | `Builds/<Target>/<Game>.exe -screen-width 1280 -screen-height 720 -screen-fullscreen 0` | `"<Unity editor>" -batchmode -quit -projectPath . -logFile -` |
-| Unreal | `"<UE root>/Engine/Binaries/DotNET/AutomationTool/AutomationTool.exe" BuildCookRun -project="$(pwd -W 2>/dev/null || pwd)/<project>.uproject" -platform=Win64 -build -cook` (confirm per project) | `"<UE root>/Engine/Binaries/Win64/UnrealEditor-Cmd.exe" "$(pwd -W 2>/dev/null || pwd)/<project>.uproject" -ExecCmds="Automation RunTests <project>.; Quit" -unattended -nullrhi -stdout -FullStdOutLogOutput` | `"<UE root>/Engine/Binaries/Win64/UnrealEditor.exe" "$(pwd -W 2>/dev/null || pwd)/<project>.uproject" -game -windowed -ResX=1280 -ResY=720` | `"<UE root>/Engine/Binaries/Win64/UnrealEditor-Cmd.exe" "$(pwd -W 2>/dev/null || pwd)/<project>.uproject" -game -nullrhi -unattended -stdout -ExecCmds="Quit"` |
-
-The Unreal row is Windows'. `/setup-engine` writes the Linux block (`Engine/Build/BatchFiles/RunUAT.sh`,
-`Engine/Binaries/Linux/UnrealEditor`) on Linux, and on macOS only `build`, leaving `test`, `run` and
-`smoke` unset, with a comment in `project.yaml` asking you to set them via `/project-settings` — see
-`docs/engine-reference/unreal/current-best-practices.md`, "Command Line".
-
-> **`<PRESET>` and `<TARGET>` are placeholders, not values to copy.** A Godot
+> **`<PRESET>` is a placeholder, not a value to copy.** A Godot
 > export preset is whatever string the operator typed into `export_presets.cfg`;
 > the shipped defaults are per-platform (`Windows Desktop`, `macOS`, `Web`,
 > `Linux/X11`). Copying a preset name you do not have gives you a build command
@@ -1920,10 +1901,10 @@ Users override per-project as needed via `/project-settings commands.<field>=<va
 
 | Skill | How `commands` is used |
 |-------|------------------------|
-| **smoke-check** | Runs `commands.test`, or the engine's default when it is unset; on Unreal it builds the editor target first. Critical path for QA hand-off. |
+| **smoke-check** | Runs `commands.test`, or the engine's default when it is unset. Critical path for QA hand-off. |
 | **launch-checklist** | Emits a checklist **item** asking whether the build produces a valid artifact. It does **not** run `commands.build`; the verification is a human step. |
 | **validate-push.sh** | Does **not** read `commands.*`. It warns on pushes to protected branches (`main`/`master`/`release/*`) and runs no build or smoke command — the block path in it is commented out, so it never fails a push. |
-| **dev-story** | Phase 6 step 2 is the parse check: `.claude/scripts/godot-parse-check.gd` on Godot, `commands.smoke` on Unity, the editor-target build on Unreal. Phase 6 step 4 runs `commands.run` — the windowed game launch — to observe the feature and retain a screenshot (`.claude/docs/run-and-observe.md`). |
+| **dev-story** | Phase 6 step 2 is the parse check: `.claude/scripts/godot-parse-check.gd`. Phase 6 step 4 runs `commands.run` — the windowed game launch — to observe the feature and retain a screenshot (`.claude/docs/run-and-observe.md`). |
 | **regression-suite** | Maps coverage by **globbing test filenames**. It does **not** invoke `commands.test`, so coverage here means "a test file exists", never "a test passed". |
 
 ---
@@ -1948,11 +1929,10 @@ conventions into a brief, manifest or spec. **NOT by `/code-review` and NOT by
 > and `validate-commit.sh` does not warn on violations — neither contains any
 > naming logic. If you need enforcement, it has to be added.
 >
-> **Asset filenames.** `validate-assets.sh` warns when a file under Godot's
+> **Asset filenames.** `validate-assets.sh` warns when a file under
 > `assets/` has an uppercase letter, a space or a hyphen in its name (it expects
 > lowercase with underscores), and it takes no config input. `/asset-spec`
-> specifies asset names from `naming.*`. Unity's `Assets/` and Unreal's `Content/`
-> are not naming-checked: those engines name assets in PascalCase. On Godot-C#,
+> specifies asset names from `naming.*`. On C#,
 > where `/setup-engine` sets `naming.files: PascalCase`, the hook warns on assets
 > named exactly as `/asset-spec` specified them. `naming.files` describes
 > **source** files by its own examples (`PlayerController.cs`), and no key governs
@@ -1966,19 +1946,16 @@ conventions into a brief, manifest or spec. **NOT by `/code-review` and NOT by
 
 ### Fields
 
-| Field | Values | Godot default | Unity default | Unreal default | Web default |
-|-------|--------|---------------|---------------|----------------|-------------|
-| `classes` | `PascalCase` \| `snake_case` \| `camelCase` | PascalCase | PascalCase | PascalCase | PascalCase |
-| `variables` | `snake_case` \| `camelCase` | snake_case | camelCase | camelCase | camelCase |
-| `constants` | `SCREAMING_SNAKE` \| `PascalCase` | SCREAMING_SNAKE | SCREAMING_SNAKE | SCREAMING_SNAKE | SCREAMING_SNAKE |
-| `signals` (Godot) / `events` (Unity, Unreal) | `past_tense` \| `on_event_name` | past_tense | on_event_name | OnEventName | on_event_name |
-| `files` | `snake_case` \| `PascalCase` \| `kebab-case` | snake_case | PascalCase | PascalCase | kebab-case |
-| `scenes` / `prefabs` | `snake_case` \| `PascalCase` | snake_case | PascalCase | PascalCase | snake_case |
+| Field | Values | Default |
+|-------|--------|---------|
+| `classes` | `PascalCase` \| `snake_case` \| `camelCase` | PascalCase |
+| `variables` | `snake_case` \| `camelCase` | snake_case |
+| `constants` | `SCREAMING_SNAKE` \| `PascalCase` | SCREAMING_SNAKE |
+| `signals` | `past_tense` \| `on_event_name` | past_tense |
+| `files` | `snake_case` \| `PascalCase` \| `kebab-case` | snake_case |
+| `scenes` | `snake_case` \| `PascalCase` | snake_case |
 
-> **`signals` vs `events`:** Godot uses signals natively; Unity uses C# events
-> or UnityEvents; Unreal uses delegates and dynamic multicast. The field stays
-> named `signals` in project.yaml for consistency across engines — interpret as
-> "event-like callbacks" regardless of engine.
+> **`signals`** covers Godot signals and, in C#, `[Signal]` delegates and C# events.
 
 ---
 
@@ -2509,16 +2486,16 @@ team:
 platform:
   multiplayer: false         # real-time multiplayer
   online: false              # any online features (leaderboards, cloud, telemetry)
-  targets: [PC]              # [PC, Mobile, Web, Console]
+  targets: [PC]              # [PC, Mobile, Web, Console] (Web = Godot HTML5 export)
   primary_input: "Keyboard/Mouse"
   gamepad_support: "Full"    # Full | Partial | None
   touch_support: "None"      # Full | Partial | None
   cert_tier: none            # none | itch | steam | console
 
 engine:
-  name: "Godot"              # Godot | Unity | Unreal | Web — set by /setup-engine
+  name: "Godot"              # always Godot — set by /setup-engine
   version: "4.7"
-  language: "GDScript"       # GDScript | C# | C++ | Blueprint
+  language: "GDScript"       # GDScript | C# | GDExtension
   rendering: "Forward+"
   physics: "Jolt"
 

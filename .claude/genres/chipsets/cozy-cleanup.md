@@ -50,7 +50,7 @@ sponge for each kind of dirt.
 - **Feeling:** the player feels order from chaos by watching each stroke clear the mess, because
   every action visibly reduces disorder and the finish is forgiving.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - A life story told by what is in the boxes → grow it
 - Many rooms or jobs in a row → grow it

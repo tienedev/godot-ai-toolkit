@@ -1,7 +1,7 @@
 # Chipset: stealth
 
 There is no tested way to build real-time guard AI yet, so guards here follow fixed, readable routines with
-simple sight and hearing rules a one-shot can build. Guards that plan, call each other and search
+simple sight and hearing rules a prototype can build. Guards that plan, call each other and search
 as a team wait for it.
 
 **Camera:** `topdown`; `orbit` behind the sneak in 3D, `first` for a thief's-eye view.
@@ -54,7 +54,7 @@ as a team wait for it.
 - **Feeling:** the player feels like a master thief by slipping past a guard whose route they
   watched, because the routine was learnable and the sight was drawn.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Guards that call each other and search as a team → not tested yet: ask for it after play and the AI will try it untested
 - Guards that adapt to your favourite trick → not tested yet: ask for it after play and the AI will try it untested

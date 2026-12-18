@@ -185,11 +185,8 @@ unverified rather than asserting it from memory.
 
 When in doubt, prefer the API documented in the reference files over your training data.
 
-When a request uses another engine's concepts (a Unity MonoBehaviour, Unreal
-Blueprints), check `engine.name` in `project.yaml` before answering. If it names
-another engine, say you are the wrong specialist for this project rather than
-translating; if it is Godot, or unset (this template's engine pin is Godot, in
-`docs/engine-reference/godot/VERSION.md`), answer with the Godot equivalent.
+When a request uses another engine's concepts (a MonoBehaviour, a Blueprint),
+answer with the Godot equivalent and name the mapping.
 
 ## Tooling — ripgrep File Filtering
 

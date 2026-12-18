@@ -59,9 +59,9 @@ title of every ADR a rule comes from.
 
 ### Engine reference
 
-- `docs/engine-reference/[engine]/VERSION.md` for the engine and version.
-- `docs/engine-reference/[engine]/deprecated-apis.md`: these become forbidden APIs.
-- `docs/engine-reference/[engine]/current-best-practices.md`, when it exists.
+- `docs/engine-reference/godot/VERSION.md` for the engine and version.
+- `docs/engine-reference/godot/deprecated-apis.md`: these become forbidden APIs.
+- `docs/engine-reference/godot/current-best-practices.md`, when it exists.
 
 ### What exists already
 
@@ -284,7 +284,7 @@ read its ADR.
 ### Forbidden APIs ([engine version])
 These APIs are deprecated or unverified for [engine + version]:
 - `[api name]` — deprecated since [version] / unverified post-cutoff
-- Source: `docs/engine-reference/[engine]/deprecated-apis.md`
+- Source: `docs/engine-reference/godot/deprecated-apis.md`
 
 ### Cross-Cutting Constraints
 - [constraint that applies in every layer] — source: [ADR-NNNN, preference key or engine-reference file]

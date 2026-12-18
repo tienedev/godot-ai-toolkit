@@ -18,7 +18,7 @@ If invoked as `/setup-engine upgrade [old-version] [new-version]`:
 
 ### Step 1 — Read Current Version State
 
-Read `docs/engine-reference/<engine>/VERSION.md` to confirm the current pinned
+Read `docs/engine-reference/godot/VERSION.md` to confirm the current pinned
 version, risk level, and any migration note URLs already recorded. If
 `old-version` was not provided as an argument, use the pinned version from this
 file.
@@ -28,8 +28,8 @@ file.
 Search the web for the official migration guide between
 `old-version` and `new-version`:
 
-- Search: `"[engine] [old-version] to [new-version] migration guide"`
-- Search: `"[engine] [new-version] breaking changes changelog"`
+- Search: `"Godot [old-version] to [new-version] migration guide"`
+- Search: `"Godot [new-version] breaking changes changelog"`
 - Fetch the migration guide URL from VERSION.md if one is already recorded,
   or use the URL found via search.
 
@@ -48,7 +48,7 @@ target version:
 Present the audit results as a table:
 
 ```
-Pre-Upgrade Audit: [engine] [old-version] → [new-version]
+Pre-Upgrade Audit: Godot [old-version] → [new-version]
 ==========================================================
 
 Files requiring changes:
@@ -85,7 +85,7 @@ Wait for explicit confirmation before continuing.
 
 After confirmation:
 
-1. Update `docs/engine-reference/<engine>/VERSION.md`:
+1. Update `docs/engine-reference/godot/VERSION.md`:
    - `Engine Version` → `[new-version]`
    - `Project Pinned` → today's date
    - `Last Docs Verified` → today's date
@@ -107,7 +107,7 @@ After confirmation:
 After updating VERSION.md, output:
 
 ```
-VERSION.md updated: [engine] [old-version] → [new-version]
+VERSION.md updated: Godot [old-version] → [new-version]
 
 Next steps:
 1. Migrate deprecated API usages in the [N] files listed above

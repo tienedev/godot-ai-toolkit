@@ -16,6 +16,9 @@ says so).
 | **Python 3** | Reads `project.yaml` for every skill and hook | [python.org](https://www.python.org/). Without it every setting silently falls back to its default, and a commit that stages data JSON is blocked because it cannot be validated |
 | **Bash** | Runs every hook | Built into macOS and Linux. On Windows, install [Git for Windows](https://git-scm.com/downloads/win) before the first session. Without Git Bash, Claude Code runs the hooks in PowerShell. Each Claude Code Game Studios hook command then exits 0 without running, and session start prints a warning: no call is refused, but the read, write and commit checks are off until Git Bash is installed. A plain `bash "..."` hook command would instead get every Read, Write, Edit and shell call refused (seen with Claude Code 2.1.312). Having Git off `PATH` is fine: Claude Code finds it at `C:\Program Files\Git`, or set `CLAUDE_CODE_GIT_BASH_PATH` to its `bash.exe` |
 
+| **Godot 4.7** | The engine: parse checks, tests, runs and screenshots | [godotengine.org](https://godotengine.org/download). `godot` on `PATH`, or its path in `engine.path` (`/setup-engine`). The .NET build when the project uses C# |
+| **Node.js** | Runs the `godot` MCP server (`npx @coding-solo/godot-mcp`, `.mcp.json`) | [nodejs.org](https://nodejs.org/). Without it the MCP tools are missing; the headless CLI checks still run |
+
 ## Recommended
 
 | Tool | Used By | Purpose | Install |
@@ -114,8 +117,7 @@ own config sets `acceptEdits` or `auto`.
 It sets the mode a session starts in. It is a backstop, not a guarantee, and
 these routes go around it:
 
-- **Starting in a subfolder** such as `design/` or the code root (`src/`,
-  `Assets/` or `Source/`, depending on the engine). Claude Code loads
+- **Starting in a subfolder** such as `design/` or the code root (`src/`). Claude Code loads
   `.claude/settings.json` only from the folder it starts in, so that session has
   none of this project's hooks, deny rules or permission mode. Start at the root.
 - **Resuming a session.** A resumed session keeps the mode it ended in.

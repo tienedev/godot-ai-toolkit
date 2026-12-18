@@ -544,7 +544,7 @@ team.size::individual|small|studio
 performance.enforce::warn|block|off
 platform.cert_tier::none|itch|steam|console
 accessibility.target::none|standard|aaa
-engine.name::Godot|Unity|Unreal|Web
+engine.name::Godot
 project.stage::Concept|Systems Design|Technical Setup|Pre-Production|Production|Polish|Release
 project.goal::jam|learn|hobby|portfolio|sell|early_access|publisher|mobile|other
 testing.strict.logic::true|false
@@ -1416,15 +1416,15 @@ resolve_setting() {
   printf '%s\t%s' "$val" "$src"
 }
 
-# The folders a code root of `.` (the project root itself: a flat web game) never
+# The folders a code root of `.` (the project root itself) never
 # scans -- the framework's own, throwaway work, and build output. The same line
 # is in project-state.sh and code-markers.sh; keep the three the same.
 CODE_ROOT_SKIP=".claude .git production design docs tests studio-tests prototypes tools node_modules dist"
 # The folders engine.code_root may not name: the framework's own or throwaway.
 CODE_ROOT_DENY=".claude .git production design docs tests studio-tests prototypes"
 
-# The engine table, .claude/engines/engines.tsv: each engine's code, test and
-# asset roots and its default commands (web-folder-design.md section 3). Found
+# The engine table, .claude/engines/engines.tsv: the code, test and asset roots
+# and the default commands. Found
 # beside this file, not under the project root, so a helper sourced from another
 # checkout reads its own table. No spawn here: this file is sourced by every hook.
 _yh_self="${BASH_SOURCE[0]:-}"
@@ -1553,28 +1553,18 @@ _yh_engine_name() {
 # scripts/ that quietly read src/ would scan nothing and look clean, which is
 # the bug the override exists to fix.
 #
-# WHY THIS EXISTS. `.claude/docs/directory-structure.md` is explicit that the
-# code root is not a style preference but a hard toolchain constraint: Unity
-# compiles only `Assets/` and `Packages/`, and UnrealBuildTool discovers modules
-# under `Source/`. `src/` is that table's GODOT row, not a universal path.
-#
-# Every hook that filtered staged or on-disk files with a literal `^src/`
-# therefore matched NOTHING on a Unity or Unreal project — and matching nothing
-# is indistinguishable from scanning cleanly. That is the exact row
-# `.claude/rules/skill-authoring.md` records for `/security-audit`
-# ("Godot-only greps returned zero hits on Unity/Unreal, and zero hits read as
-# clean"), reproduced in four more places.
+# WHY THIS EXISTS. `.claude/docs/directory-structure.md`: the code root is
+# `src/` by convention and `engine.code_root` moves it. Every hook that filtered
+# staged or on-disk files with a literal `^src/` matched NOTHING on a moved
+# root — and matching nothing is indistinguishable from scanning cleanly.
 #
 # UNSET DOES NOT DEFAULT TO `src`. Obligation 2 of skill-authoring.md: an absent
-# value may not default to the permissive one. Defaulting here would re-create
-# the Godot bias this function exists to remove, and would do it invisibly. An
-# unresolvable root returns empty, and the CALLER must announce that its check
-# did not run — see the `_no_code_root` reporting in validate-commit.sh.
+# value may not default to the permissive one. An unresolvable root returns
+# empty, and the CALLER must announce that its check did not run — see the
+# `_no_code_root` reporting in validate-commit.sh.
 #
 # Step 3 (detect) is derivation, not enumeration (obligation 5): it believes the
-# tree over the absence of config, but only when the tree is UNAMBIGUOUS. Two
-# roots present means a genuinely undecidable project, and guessing there would
-# scan half of it and report a pass.
+# tree over the absence of config when a `src/` folder is there.
 resolve_code_root() {
   _yaml_helper_set_root
   local ename="" src="" root="" found="" d n=0 ov="" chk="" line tab
@@ -1601,28 +1591,26 @@ resolve_code_root() {
   fi
 
   # 1-2. The configured engine, then the legacy mirror; its folder from the
-  #      engine table (Godot src, Unity Assets, Unreal Source, Web src).
+  #      engine table (src).
   _yh_engine_name; ename="$_YH_ENAME"; src="$_YH_ESRC"
   root=$(_yh_engine_cell "$ename" code_root)
 
-  # 3. No usable engine value — believe the tree, but only if it is unambiguous.
-  #    Names are compared exactly, against the directory listing: `[ -d Assets ]`
-  #    is also true for Godot's own `assets/` on a case-insensitive filesystem
-  #    (Windows, default macOS), which made src/ + assets/ "ambiguous" and a lone
-  #    assets/ a Unity project.
+  # 3. No usable engine value — believe the tree when src/ is there. The name
+  #    is compared exactly, against the directory listing: `[ -d src ]` is also
+  #    true for Src/ on a case-insensitive filesystem (Windows, default macOS).
   if [ -z "$root" ]; then
     for d in "$_YH_ROOT"/*/; do
       d="${d%/}"; d="${d##*/}"
-      case "$d" in src|Assets|Source) found="$d"; n=$((n + 1)) ;; esac
+      [ "$d" = src ] && found=src
     done
-    if [ "$n" = 1 ]; then root="$found"; src="detected"; else root=""; src=""; fi
+    if [ -n "$found" ]; then root="$found"; src="detected"; else root=""; src=""; fi
   fi
 
   [ -z "$src" ] && src="unset"
   printf '%s\t%s' "$root" "$src"
 }
 
-# Resolve the engine's TEST root (web-folder-design.md section 3).
+# Resolve the engine's TEST root.
 #   prints: "<dir>\t<source>", or "\tinvalid\t<reason>" for a bad engine.test_root
 #   source: engine.test_root | engine.name | <legacy path> | unset | invalid
 # engine.test_root in project.yaml beats the engine's row, with engine.code_root's
@@ -2066,7 +2054,7 @@ EOF
   # engine_values: engine.name, .version and .language from project.yaml, each
   # falling back to technical-preferences.md, the record a v1.0 project that
   # never migrated still has. Its Engine line holds name and version together
-  # ("Godot 4.6", "Unreal Engine 5.4"): the last word is the version when it
+  # ("Godot 4.6"): the last word is the version when it
   # starts with a digit. Locked keys, so project.local.yaml is not read.
   local ev_name ev_ver ev_lang ev_line ev_ns ev_vs ev_ls
   if _rc_named engine_values || _rc_named specialists; then
@@ -2101,11 +2089,6 @@ EOF
   if _rc_named specialists; then
     case "$(printf '%s' "$ev_name" | tr '[:upper:]' '[:lower:]')" in
       godot)   sp_primary="godot-specialist" ;;
-      unity)   sp_primary="unity-specialist" ;;
-      unreal*) sp_primary="unreal-specialist" ;;
-      # No web specialist: engine work on Web goes to lead-programmer,
-      # against docs/engine-reference/web/.
-      web)     sp_primary="lead-programmer" ;;
       *)       sp_primary="" ;;
     esac
     sp_psrc="engine.name"

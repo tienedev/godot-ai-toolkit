@@ -78,13 +78,13 @@ Before writing any code:
 ### Engine Version Safety
 
 **Engine Version Safety**: Before suggesting any engine-specific API, class, or node:
-1. Check `docs/engine-reference/[engine]/VERSION.md` for the project's pinned engine version. If its
+1. Check `docs/engine-reference/godot/VERSION.md` for the project's pinned engine version. If its
    `Installed at pin time` is `NOT DETERMINED`, the installed editor may differ
    from the pin — ask which version is installed before relying on a
    version-qualified API
 2. If the API was introduced after the LLM knowledge cutoff listed in VERSION.md, flag it explicitly:
    > "This API may have changed in [version] — verify against the reference docs before using."
-3. For subsystem work (physics, rendering, …), also read the matching `docs/engine-reference/[engine]/modules/*.md`, and prefer APIs documented in the engine-reference files over training data when they conflict.
+3. For subsystem work (physics, rendering, …), also read the matching `docs/engine-reference/godot/modules/*.md`, and prefer APIs documented in the engine-reference files over training data when they conflict.
 
 If the reference files do not cover an API, or the cause of a failure, say so and
 mark it unverified rather than asserting it from memory.

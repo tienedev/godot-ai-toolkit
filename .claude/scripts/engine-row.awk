@@ -8,9 +8,7 @@
 #           asset_root, run, build, test, smoke); its cell is printed, and an
 #           empty cell (`-`) prints nothing. Empty col prints the whole row,
 #           tab-separated, dashes kept. An unknown column prints nothing.
-#   engine  the engine.name value. It matches a row in any case, and any name
-#           starting with "unreal" is the Unreal row, so "Unreal Engine" resolves
-#           as the old `unreal*` cases did. No match
+#   engine  the engine.name value. It matches a row in any case. No match
 #           prints nothing: the caller treats the engine as unset or unknown.
 #
 # Run with -F'\t': an IFS read in bash merges empty fields, awk does not. CR
@@ -24,7 +22,7 @@ NR == 1 { for (i = 1; i <= NF; i++) if ($i == col) c = i; next }
 want == "" { exit }
 {
   row = lc($1)
-  if (want != row && !(row == "unreal" && index(want, "unreal") == 1)) next
+  if (want != row) next
   if (col == "") { print; exit }
   if (c && $c != "-" && $c != "") print $c
   exit

@@ -182,7 +182,7 @@ Fixture defaults.
 **Fixture:**
 - Repository has no files in `design/gdd/`, `docs/architecture/`, `production/epics/`
 - No `project.stage` in `project.yaml` and no `production/stage.txt`
-- No source code: none of `src/`, `Assets/` or `Source/` exists
+- No source code: no `src/`
 - No game-concept.md, no game-brief.md, no systems-index.md
 
 **Input:** `/adopt`

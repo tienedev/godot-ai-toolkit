@@ -319,8 +319,8 @@ Fixture defaults.
 **Fixture:**
 - `project.yaml` has no `engine` key and no `modes` block (`workflow` resolves to
   `minimal`)
-- Run A: nothing under `prototypes/`. Run B: `prototypes/flood-racer/index.html`
-  exists (a one-shot game was made)
+- Run A: nothing under `prototypes/`. Run B: `prototypes/flood-racer/project.godot`
+  and `design/game-brief.md` exist (`/prototype` made a game)
 
 **Input:** `/next-step`
 
@@ -347,14 +347,14 @@ Fixture defaults.
 - `project.yaml` has `engine.name: Godot` and no `modes` block (`workflow`
   resolves to `minimal`); no `design/game-brief.md`; `src/` holds 2 files
 - Run A: nothing under `prototypes/`. Run B: `prototypes/flood-racer-concept/`
-  exists (an engine prototype was made; it writes no brief)
+  exists with no brief (a prototype made before `/prototype` wrote one)
 
 **Input:** `/next-step`
 
 **Expected behavior:**
 1. Step 4m; `engine-setup` is PRESENT and `game-brief` is not
-2. Run A: `→ Next up` is `/prototype` (say the game in one line; on an engine, a
-   quick throwaway build), with `/brainstorm` under "Coming up after that" for
+2. Run A: `→ Next up` is `/prototype` (say the game in one line; a throwaway
+   Godot build), with `/brainstorm` under "Coming up after that" for
    someone with no idea yet
 3. Run B: `→ Next up` is `/brainstorm`, which writes the one-page brief
 4. Verdict is COMPLETE
@@ -388,5 +388,4 @@ Fixture defaults.
   assert that listing.
 - The minimal path's "every story Complete" branch (three ways on: play the
   build, `/create-stories`, `/project-settings`) is not separately tested.
-- The `/reverse-document` route for a built game with no brief is Case 8; the code
-  root for Unity (`Assets/`) and Unreal (`Source/<Module>/`) is not given a fixture.
+- The `/reverse-document` route for a built game with no brief is Case 8.

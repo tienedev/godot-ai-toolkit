@@ -1,6 +1,6 @@
 # Mashups: combine by system ownership
 
-Read this only when the idea joins two or more chipsets (the one-shot card's A mashup). A
+Read this only when the idea joins two or more chipsets (`/prototype`'s brief, A mashup). A
 mashup takes every joined genre's lines, then settles each system on its own: one genre need not
 run the whole game. Each sheet's In a mashup paragraph says what that genre leads.
 

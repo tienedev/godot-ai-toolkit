@@ -54,7 +54,7 @@ players joining on one screen, or for a board between rounds.
 - **Feeling:** the player feels shared laughter by knocking a friend off the edge a moment before
   falling off too, because bodies react the same way every time and the next round is seconds away.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Friends on other machines, lobbies and matchmaking → needs a server: not built yet
 - Voice chat through the game, voices that change when a player is in trouble

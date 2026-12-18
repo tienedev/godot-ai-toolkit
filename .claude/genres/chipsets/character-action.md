@@ -47,7 +47,7 @@ each room, `follow2d` for a side-on 2D one.
 - **Feeling:** the player feels fearless aggression by dodging through a blow and straight into a
   combo, because a close dodge pays and the style rank climbs.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Weapons switched in the middle of a combo → add it as a feature
 - Upgrades that add new moves → add it as a feature

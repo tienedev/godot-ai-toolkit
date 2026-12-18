@@ -52,7 +52,7 @@ the craft flies through freely.
 - **Feeling:** the player feels clutch survival by threading a gap in a wall of bullets, because the
   core is tiny and the bomb is there if it fails.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Several stages, each with its own boss → grow it
 - Score systems: grazing, chains and rank → add it as a feature

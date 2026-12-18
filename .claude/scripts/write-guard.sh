@@ -169,8 +169,8 @@ ROOTS=""
 if [ -n "$ENGINE" ] && [ -f "$HERE/engine-row.awk" ] && [ -f "$HERE/../engines/engines.tsv" ]; then
   ROOTS=$(awk -F'\t' -v engine="$ENGINE" -v col=code_root -f "$HERE/engine-row.awk" "$HERE/../engines/engines.tsv")
 fi
-# Unset or unknown: the three roots, so no rule is skipped for want of one.
-[ -n "$ROOTS" ] || ROOTS="src Assets Source"
+# Unset or unknown: Godot's root.
+[ -n "$ROOTS" ] || ROOTS="src"
 
 APPLIED=""
 applied() { APPLIED="${APPLIED:+$APPLIED,}$1"; }
@@ -191,23 +191,19 @@ rule_overwrite() {
   [ "$TOOL" = Write ] || return 0
   [ -f "$1" ] || return 0
   _w=$(overwrite_why "$1")
-  # Where /test-setup writes: the test roots of the four engines, CI, the QA
-  # evidence folder and the web Playwright config. Other paths never ask test-scaffold.sh.
-  case "$1" in tests/*|.github/*|production/qa/*|Assets/Tests/*|Source/*|playwright.config.ts) ;; *) _w="${_w:--}" ;; esac
+  # Where /test-setup writes: the test root, CI and the QA evidence folder.
+  # Other paths never ask test-scaffold.sh.
+  case "$1" in tests/*|.github/*|production/qa/*) ;; *) _w="${_w:--}" ;; esac
   [ "$_w" = "-" ] && return 0
   if [ -z "$_w" ]; then
-    # The files /test-setup creates, as test-scaffold.sh lists them per engine.
+    # The files /test-setup creates, as test-scaffold.sh lists them.
     if [ ! -f "$HERE/test-scaffold.sh" ]; then
       printf 'SKIPPED\toverwrite\ttest-scaffold.sh is missing, so the files /test-setup creates were not checked\n'
       return 0
     fi
-    _engines="$ENGINE"
-    case "$_engines" in godot|unity|unreal|web) ;; *) _engines="godot unity unreal web" ;; esac
-    for _e in $_engines; do
-      if bash "$HERE/test-scaffold.sh" --root . "$_e" --list 2>/dev/null | grep -qxF "$1"; then
-        _w="/test-setup only creates the files that are missing"; break
-      fi
-    done
+    if bash "$HERE/test-scaffold.sh" --root . --list 2>/dev/null | grep -qxF "$1"; then
+      _w="/test-setup only creates the files that are missing"
+    fi
   fi
   [ -z "$_w" ] || printf 'OVERWRITE\t%s\t%s\n' "$(tsv "$1")" "$_w"
 }

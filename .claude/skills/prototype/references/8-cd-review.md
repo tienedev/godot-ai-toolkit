@@ -5,8 +5,7 @@
 
 ## Phase 8: Creative Director Review
 
-`[folder]` is the prototype's folder: `prototypes/<name>/` for a one-shot,
-`prototypes/[concept-name]-concept/` for an engine or paper prototype.
+`[folder]` is the prototype's folder, `prototypes/<name>/`.
 
 **Review mode check:**
 - `solo` → skip. Note: "CD-PLAYTEST skipped — Solo mode."

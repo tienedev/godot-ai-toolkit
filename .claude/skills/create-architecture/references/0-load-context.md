@@ -20,19 +20,19 @@ Before anything else, load the full project context in this order:
 Read the four project-wide engine documents in full — they are small, and every
 part of each is used:
 
-1. `docs/engine-reference/[engine]/VERSION.md`
+1. `docs/engine-reference/godot/VERSION.md`
    → Extract: engine name, version, LLM cutoff, post-cutoff risk levels
-2. `docs/engine-reference/[engine]/breaking-changes.md`
+2. `docs/engine-reference/godot/breaking-changes.md`
    → Extract: all HIGH and MEDIUM risk changes
-3. `docs/engine-reference/[engine]/deprecated-apis.md`
+3. `docs/engine-reference/godot/deprecated-apis.md`
    → Extract: APIs to avoid
-4. `docs/engine-reference/[engine]/current-best-practices.md`
+4. `docs/engine-reference/godot/current-best-practices.md`
    → Extract: post-cutoff best practices that differ from training data
 
 Then read **only the module docs whose domain this game actually uses** —
 not the whole `modules/` directory:
 
-5. `docs/engine-reference/[engine]/modules/` — glob it to establish what exists,
+5. `docs/engine-reference/godot/modules/` — glob it to establish what exists,
    then match against the domains present in `design/gdd/systems-index.md`
    (the same domain vocabulary the ADR template uses: Physics, Rendering, UI,
    Audio, Navigation, Animation, Networking, Core, Input). Read the matching
@@ -47,7 +47,7 @@ not the whole `modules/` directory:
 
 If no engine is configured, stop and prompt:
 > "No engine is configured. Run `/setup-engine` first. Architecture cannot be
-> written without knowing which engine and version you are targeting."
+> written without knowing which Godot version you are targeting."
 
 ### 0b. Design Context + Technical Requirements Extraction
 

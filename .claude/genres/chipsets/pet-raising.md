@@ -42,7 +42,7 @@ stages shaped by its care, or for a pet's mood shown in its face and body.
 - **Feeling:** the player feels affection by caring for the pet and seeing it answer, because every
   action gets a reaction and the pet grows from their care.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Breeding and passing looks on → add it as a feature
 - Many pets with their own wants that meet and squabble → not tested yet: ask for it after play and the AI will try it untested

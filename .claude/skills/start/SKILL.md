@@ -1,6 +1,6 @@
 ---
 name: start
-description: "Guides a first-time user through onboarding and picks the right workflow. Use when the user is new, just cloned or installed the studio, has no idea or engine yet, asks where to begin, or wants to bring in an existing game. A request for a game itself ('make me a game where...') is /prototype's."
+description: "Guides a first-time user through onboarding and picks the right workflow. Use when the user is new, just cloned or installed the studio, has no idea or engine yet, asks where to begin, or brings existing work. A request for a game itself ('make me a game where...') is /prototype's."
 argument-hint: "[no arguments]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, AskUserQuestion, Skill, Bash(bash .claude/scripts/project-state.sh*), Bash(bash .claude/scripts/set-stage.sh *), Bash(bash .claude/scripts/config-set.sh *)
@@ -12,9 +12,10 @@ model: sonnet
 The entry point for a new user. It assumes no game idea, no engine and no experience: it reads
 the project, asks where the user is starting from, shows what it assumes about the project, and
 names the one next step. It never runs that step itself, except for a game the person described
-in their own words, which goes straight to `/prototype` (One-shot 1).
+in their own words, which goes straight to `/prototype` once Godot is set up.
 
-The main path leads: make a game (`/prototype`), change it after play, grow it into a project.
+The main path leads: set up Godot (`/setup-engine godot`), make a throwaway prototype of the game
+(`/prototype`), then build the real one from what play taught.
 The design documents, the agents and the `team-*` pipelines are studio mode, the path at rigor
 `standard` and `full` (Phase 6).
 
@@ -31,7 +32,7 @@ question is the last thing in the reply: no path, note or advice after it. A ski
 question is not an answer: ask again in plain text.
 
 The questions in Phases 2, 4 and 5 shape the project, so they are asked in every automation mode.
-The engine is not one of them: `/setup-engine` chooses it. Phase 6's last question follows a
+The engine is not one of them: `/setup-engine godot` sets it up. Phase 6's last question follows a
 `modes.automation` already in `project.yaml`, per `.claude/docs/automation-modes.md`; with none
 set, ask it.
 
@@ -39,14 +40,14 @@ set, ask it.
 
 **A game already asked for.** When the message that started this skill asks for a game itself
 ("make me a game", or a description of one: "a game where you herd sheep with a dog") and the
-person did not type `/start`, ask nothing and read nothing. Say in one line that you are taking
-them straight to the build, then start `/prototype` with the Skill tool and no arguments: it
-reads their message as their words and asks only what is missing. This is the one step this
-skill runs itself, and only because it was started for them: a typed `/start` runs its turn on
-this skill's own model, and the build must run on the session's (Phase 7).
-
-**A game brought.** When that message brings a game the person already has (a path to an
-`.html` file or a folder, or "bring in my game"), do the same with `/prototype --from <path>`.
+person did not type `/start`, ask nothing more. With `engine.name` set in `project.yaml`, say in
+one line that you are taking them straight to the build, then start `/prototype` with the Skill
+tool and no arguments: it reads their message as their words and asks only what is missing. With
+no engine set, say in one line that the game is built in Godot, which is not set up yet, and go to
+Phase 7 with `/setup-engine godot`; `/prototype` comes after it and reads their words from this
+conversation. Starting `/prototype` is the one step this skill runs itself, and only because it
+was started for them: a typed `/start` runs its turn on this skill's own model, and the build
+must run on the session's (Phase 7).
 
 Run `bash .claude/scripts/project-state.sh` and keep its rows. Do not show them yet; they check
 the user's answer in Phase 2.
@@ -57,7 +58,6 @@ the user's answer in Phase 2.
 | `concept` | `design/gdd/game-concept.md` or `design/game-brief.md` exists |
 | `gdd_files`, `adr` | Design documents and architecture decisions on disk (they set the stage in Phase 4) |
 | `prototype`, `sprint`, `milestone`, `story` | Other existing work |
-| `origin_url` | Contains `donchitos/claude-code-game-studios`, matched case-insensitively: the clone still points at the template repo, so a push or pull request would go there. A fork under another owner is the user's own |
 | `stage` | The stage already recorded, if any |
 
 Ignore `phase_inferred`: it guesses from file counts, and a project with code but no design
@@ -76,15 +76,12 @@ template-remote note if it applies, and stop.
 ## Phase 2: Ask where the user is
 
 Ask with the question tool: "Welcome! Where are you starting from with your game?" Options:
-- `A) Make me a game (playable in your browser)`: a browser game built from a few quick answers, any
-  of which can be "you pick".
+- `A) Make me a game`: a throwaway Godot prototype built from a few quick answers, any of which
+  can be "you pick".
 - `B) An idea, or none yet`: nothing yet, or a theme, feeling or genre ("something with space",
   "a cozy farming game").
 - `C) Clear concept`: the core idea and genre are known, nothing is written down yet.
 - `D) Existing work`: design documents, prototypes, code or plans already exist.
-
-With `engine.name` set to an engine other than `web`, A reads `A) Make me a game`: a throwaway
-prototype of one mechanic in that engine, with a browser sketch as one option.
 
 Wait for the answer. If it contradicts Phase 1, say what you found once and ask again: D on an
 empty project ("this looks like a fresh template; would A or B fit better?"), or B with code on
@@ -97,49 +94,32 @@ describe their situation and route from that.
 
 Name the immediate next step only. The full path waits for Phase 6, after the rigor is known.
 
-- **A, make me a game:** ask nothing more. `/prototype` asks the quick questions and shows a card
-  of what it will build before it builds anything. Skip Phases 4 to 6: that card is this route's
+- **A, make me a game:** ask nothing more. `/prototype` asks the quick questions and shows the
+  brief it will build before it builds anything. Skip Phases 4 to 6: that brief is this route's
   assumptions card, and this route writes no setting (a rigor left unset reads as `minimal`). Go
-  to Phase 7 with `/prototype`.
+  to Phase 7 with `/prototype`, or with `/setup-engine godot` when no engine is set (`/prototype`
+  comes after it).
 - **B, an idea or none yet:** ask in plain text: "What's the idea, in a few words? A theme,
   feeling or genre is enough, or say none." None: `/brainstorm open`, which explores freely. A
-  hint: `/brainstorm [their words]`, taken as it is. A hint, with no engine set: ask "How would
-  you like to go on?" with `Build it now (Recommended)` (`/prototype [their words]`: pitches
-  from the idea, then a playable browser game) / `Shape the idea first`
-  (`/brainstorm [their words]`). `Build it now` goes on as route A. Describe it as "turns an idea, or none, into
+  hint: `/brainstorm [their words]`, taken as it is. Or ask "How would you like to go on?" with
+  `Build it now (Recommended)` (`/prototype [their words]`: pitches from the idea, then a
+  throwaway Godot prototype) / `Shape the idea first` (`/brainstorm [their words]`). `Build it
+  now` goes on as route A. Describe it as "turns an idea, or none, into
   a written design the next step builds from"; how long that design is depends on the rigor, so
   leave that for Phase 6.
 - **C, clear concept:** ask for the concept in one sentence (genre and core mechanic), as plain
-  text. Then ask: "How would you like to proceed?" With no engine set and none named in the
-  sentence, the options are `Build it now (Recommended)` (`/prototype` makes it a playable
-  browser game) / `Formalize it first` (`/brainstorm [concept]` writes it down) /
-  `Jump straight in` (`/setup-engine` now, write the design after). With an engine set or named:
-  `Formalize it first` / `Jump straight in` / `Browser sketch first` (`/prototype --path html`, a
-  throwaway in the browser; not recommended, since the game is rebuilt in the engine). The next
-  step is their pick. `Build it now` goes on as route A, and so does `Browser sketch first`, with
-  `/prototype --path html` as the skill to type.
-- **D, existing work, a game first:** look for a game they made elsewhere: an `.html` file up to
-  two folders deep, outside `prototypes/`, `.claude/`, `docs/`, `design/`, `production/`,
-  `references/`, `node_modules/`, `dist/` and `build/`, whose page has a `<script>` and a
-  `<canvas>`, `requestAnimationFrame` or an engine loader; or a folder holding such an
-  `index.html` (Glob, then Grep). One to three found: offer each by name, plus "Something else".
-  A pick ends on "Type `/prototype --from <path>` to begin: it brings a copy in exactly as it
-  is." Skip Phases 4 to 6, as on route A. A folder with a `package.json` at its top is not one of
-  these: it is a web project with its own build (`/setup-engine web`). A page with no script is
-  not offered.
+  text. Then ask: "How would you like to proceed?" Options: `Build it now (Recommended)`
+  (`/prototype` makes it a throwaway Godot prototype) / `Formalize it first` (`/brainstorm
+  [concept]` writes it down) / `Jump straight in` (`/setup-engine godot` now, write the design
+  after). The next step is their pick. `Build it now` goes on as route A.
 - **D, existing work:** say what Phase 1 found ("N source files under `[code_root]`, N design
-  documents, engine [X / not set]"). When `gdd_files` is 1 or more and Glob finds no
-  `prototypes/*/index.html`, the design is written but there is nothing to play yet:
-  - No engine set, or `web`: the next step is a playable first, `/prototype` built from their
-    concept doc (`/prototype design/gdd/game-concept.md`; with no concept doc, the GDD that
-    describes the whole game). Say in one line: "Your design documents stay the source of truth;
-    the brief `/prototype` writes is only a summary for the build."
-  - An engine other than `web`: the next step stays `/project-stage-detect`. Say in one line that
-    `/prototype --path html` is the fast option: a browser sketch of the core game,
-    thrown away when the engine build starts.
-
-  Otherwise: `/setup-engine` when no engine is set and there is no more than a concept; else
-  `/project-stage-detect`.
+  documents, engine [Godot / not set]"). No engine set: the next step is `/setup-engine godot`.
+  Otherwise, when `gdd_files` is 1 or more and Glob finds no `prototypes/*/project.godot`, the
+  design is written but there is nothing to play yet: say in one line that `/prototype
+  design/gdd/game-concept.md` (with no concept doc, the GDD that describes the whole game) is the
+  fast option, a throwaway Godot prototype of the core game; "Your design documents stay the
+  source of truth; the brief `/prototype` writes is only a summary for the build." The next step
+  stays `/project-stage-detect`.
 
 Then, except on route A, say: "I'll lay out the full path in a moment."
 
@@ -249,22 +229,21 @@ mode: the design documents, agents and `team-*` pipelines. It fits a team, a lon
 someone who wants the paperwork."
 
 The path starts with the step Phase 3 named. When that was `/brainstorm` (path B and C's
-`Formalize it first`), list `/brainstorm` first and `/setup-engine` after it: each runs without
-the other. With no engine set, `/prototype` goes between them.
+`Formalize it first`), list `/brainstorm` first and `/setup-engine godot` after it: each runs
+without the other.
 
 **`minimal`: 4 steps to running code**
-1. `/setup-engine`: choose and configure the engine (web, unless you name another)
+1. `/setup-engine godot`: configure Godot (version, language, tests)
 2. `/brainstorm`: write the one-page `design/game-brief.md`
 3. `/create-stories`: turn the brief's Features list into stories (no epics or sprint plan needed)
 4. `/dev-story`: the first line of game code
 
-With no engine set, `/prototype` builds the brief as a playable browser game: list it
-straight after `/brainstorm`, as the recommended next step, and `/setup-engine` after it.
+`/prototype` builds the brief as a throwaway Godot prototype: list it after `/brainstorm`, as the
+recommended next step before `/create-stories`.
 
 **`standard`** (studio mode)
-- Concept: `/setup-engine` → `/brainstorm` → `/prototype` → `/art-bible` → `/map-systems` →
-  `/gate-check`. With no engine set, `/setup-engine` moves after `/prototype`: the playable
-  first, the engine last
+- Concept: `/setup-engine godot` → `/brainstorm` → `/prototype` → `/art-bible` → `/map-systems` →
+  `/gate-check`
 - Systems Design: `/design-system` (once per system) → `/review-all-gdds` → `/gate-check`
 - Architecture: `/create-architecture` → `/architecture-decision` (once per decision) →
   `/architecture-review` → `/create-control-manifest` → `/ux-design` (accessibility and
@@ -280,12 +259,11 @@ in Pre-Production and `/design-review` after each GDD.
 
 **Path D with existing work** (stage `Systems Design` or later, or code on disk) gets this instead.
 Print only the steps that apply, and for the brief only the one source that applies. When Phase 3
-named `/prototype` from their design documents, list it first, before the numbered steps; with an
-engine other than `web`, add `/prototype --path html` after step 1 as the fast option. At
+named `/prototype` from their design documents as the fast option, list it after step 1. At
 `minimal`:
 1. `/project-stage-detect`: what stage the project is at and what is missing
 2. `/adopt`: whether the existing files are in the format the skills read
-3. `/setup-engine`: only when no engine is set; leave it out when `engine` names one
+3. `/setup-engine godot`: only when no engine is set; leave it out when `engine` names Godot
 4. The brief, only if `concept` is absent: `/reverse-document design [code_root]` when the code
    root holds 10 or more source files (it writes the brief from the game), and then do not mention
    `/brainstorm` at all; `/brainstorm` only when it holds fewer
@@ -296,12 +274,6 @@ At `standard` and `full`, steps 1 to 3, then `/design-system retrofit [path]`,
 Present `minimal` as the documented floor, not a lesser mode, and name its trade once: no GDDs, so
 design problems show up in code.
 
-If `origin_url` pointed at the template repo, add: "Your clone's `origin` still points at the
-Claude Code Game Studios template repo, so a push or pull request would go there. When you're ready, run
-`git remote rename origin template`, then `git remote add origin <your repo URL>`. `UPGRADING.md`
-pulls updates from `template`; skip its own `git remote add template` step, since that remote now
-exists." Suggest it; do not run it.
-
 Ask: "Would you like to start with [first step]?" Options: `Yes, start with [first step]` /
 `Something else first`. Either answer leads to Phase 7, never to running the step.
 
@@ -310,8 +282,8 @@ Ask: "Would you like to start with [first step]?" Options: `Yes, start with [fir
 Respond with exactly one line: "Type `[skill]` to begin." Do not start that skill yourself,
 even after a yes: the user types it, so it runs on the session's model and not this skill's. If
 they picked something else, name the skill for that instead, the same way. On route A the line
-is "Type `/prototype` to begin." and `/prototype` reads the person's answers from this
-conversation; after `Browser sketch first` it is "Type `/prototype --path html` to begin."
+is "Type `/prototype` to begin." (or "Type `/setup-engine godot` to begin, then `/prototype`."
+with no engine set) and `/prototype` reads the person's answers from this conversation.
 
 Verdict: **COMPLETE**, the user is oriented and handed off. A game already asked for (Phase 1)
 gives no verdict: `/prototype` takes over. If the user stopped before Phase 7, say which settings

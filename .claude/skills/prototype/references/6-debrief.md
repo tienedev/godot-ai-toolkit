@@ -1,36 +1,87 @@
-# /prototype — Phase 6: Playtest Debrief
+# /prototype — Phase 6: Handover and Playtest Debrief
 
 > Part of `/prototype`. `SKILL.md` names when to read this file; the settings it
 > resolved and the rules under its later headings still apply here.
 
-## Phase 6: Playtest Debrief
+**In this file:** 1 The handover card · 2 Commit and tag · 3 Play it, then the debrief · 4
+Changes and reactions
 
-The prototype is built. Now hand it to the user and capture what they actually
-experienced. Do not skip to report generation — the report is only as good as the
-observations you collect here.
+## 1. The handover card
 
-**For Engine path:** The multi-turn iteration loop already captured errors and
-behavior. Now ask for the overall assessment:
-> "Now that it's running — play through it a few times as if you're the player,
-> not the developer. Come back when you have a feel for it."
+**Engine path.** Hand over in one reply: the play screenshot, then the card as this text block,
+line for line, with each line's name as written, then the commit question (section 2) as the
+last thing. Anything more goes below the card, never in its place.
 
-**For Paper path:** Say exactly this:
-> "Read through `prototypes/[name]-concept/rules.md` and walk through the
-> `play-log.md` as if you're playing it for the first time. If you have someone
-> nearby, try running the rules with them. Come back when you've seen at least one
-> full play cycle."
+```text
+How to play: <controls>
+Open: godot --path prototypes/<name>   (or open prototypes/<name>/project.godot in the editor and press F5)
+Question: <the brief's Question line>
+Check: parse <pass|fail> · runs <pass|fail|headless only> · shot <pass|not assessed (why)>
+Brief checklist: <passed> of <items> pass
+  fail <id> <the item's first words>: missing | broken
+  not assessed <id> <the item's first words>: <why>
+Fixed: <each fix the check made: what changed>
+Not as you said: <a brief word missed>: <why>
+Still broken: <what>
+Guessed: <what the build decided that the brief did not say>
+References: <file> for <what it set>; <sound or link> (note only: not heard | not watched)
+Not yet played by a person.
+```
 
-**If nobody can play it this session**, do not ask for a verdict and do not infer
-one from how the build looks: the recommendation is **NOT ASSESSED — built, not
-played**. Write the report with that verdict (Phase 7, asking first) and name the
-next step — play it, then re-run this debrief.
+The Brief checklist shows every item that is not a pass, one a line; with all passed, the one
+line alone. Leave out Fixed, Not as you said, Still broken, Guessed and References when they are
+empty. A row that could not run is named *not assessed* with why, never passed. "Not yet played
+by a person" stays on every card until the person has played it: nothing you ran judges whether
+it is fun.
 
-Once the user returns, ask these questions **one at a
-time** — wait for each answer before asking the next:
+When the brief names a reference game and the goal is `sell`, `early_access` or `publisher`, add
+one line under the card: the reference's name, art and logos cannot ship. Say it once.
+
+**Paper path.** No card: name the two files and go on to section 3.
+
+## 2. Commit and tag
+
+The first build is the point every later change can go back to. Run `git rev-parse
+--is-inside-work-tree` to see whether the project has git. Ask with the question tool: "Commit
+this prototype and tag it `prototype/<name>`, so any later change can be undone back to it?"
+Options: Commit and tag / Not now. With no git, the first option is "Start git here, commit and
+tag".
+
+On an explicit yes only:
+
+1. With no git: `git init`.
+2. `git add -- prototypes/<name> prototypes/.gdignore design/game-brief.md` (the brief when this
+   run wrote or marked it).
+3. `git commit -m "feat: prototype <name>" -m "Brief: design/game-brief.md" -- <the paths
+   added>`: only those paths go in, whatever else is staged.
+4. `git tag prototype/<name>`.
+
+Then say in one line what happened ("Tagged prototype/<name>", "Not committed", or the step that
+failed and what it printed), and go on to section 3 in the same reply.
+
+## 3. Play it, then the debrief
+
+Say:
+> "The prototype is ready. Run `godot --path prototypes/<name>` (or open it in the Godot editor
+> and press F5) and play it a few times, as a player, not the developer. Come back here when you
+> have a feel for it."
+
+For the paper path:
+> "Read through `prototypes/<name>/rules.md` and walk through the `play-log.md` as if you're
+> playing it for the first time. If you have someone nearby, try running the rules with them.
+> Come back when you've seen at least one full play cycle."
+
+**If nobody can play it this session**, do not ask for a verdict and do not infer one from how
+the build looks: the recommendation is **NOT ASSESSED — built, not played**. Write the report
+with that verdict (Phase 7, asking first) and name the next step: play it, then say "I've played
+it" to `/prototype`, which runs this debrief.
+
+Once the user returns, ask these questions **one at a time** — wait for each answer before
+asking the next:
 
 1. **Hypothesis check:**
-   > "The hypothesis was: [restate the hypothesis from Phase 1]. Did it hold up —
-   > CONFIRMED, PARTIALLY CONFIRMED, or REFUTED? Tell me what you saw."
+   > "The hypothesis was: [the brief's Question line]. Did it hold up — CONFIRMED, PARTIALLY
+   > CONFIRMED, or REFUTED? Tell me what you saw."
 
 2. **Best moment:**
    > "What was the moment — if any — where it felt like it was working? Be specific."
@@ -46,9 +97,25 @@ time** — wait for each answer before asking the next:
 5. **Verdict:**
    > "PROCEED, PIVOT, or KILL — and one sentence why."
 
-Collect all answers before moving to report generation. If any answer is vague
-("it felt fine", "pretty good"), ask a follow-up: "Can you be more specific?
-What exactly felt fine about it?" Precise observations make the report useful.
-Vague ones make it useless.
+Collect all answers before moving to report generation. If any answer is vague ("it felt
+fine"), ask one follow-up: "Can you be more specific? What exactly felt fine about it?"
 
----
+Their best moment, and anything else they say they love, become Keep lines in the brief, in
+their words; what they say after play goes on In your words as `After play:` lines. Write them
+and say so in one line.
+
+## 4. Changes and reactions
+
+**A change they ask for**, during the debrief or after it ("make the jump higher", "slower
+enemies"): name the one or two places it touches in one line, make it in
+`prototypes/<name>/`, then run the check's parse, runs and shot rows again
+(`references/5b-check.md` section 2) and show the new shot. A change that would undo a Keep line
+asks first. Then the debrief goes on where it was. Each change is one commit when they said
+yes to commits (`fix:` or `feat: prototype <name>: <the change>`).
+
+**They love it:** a Keep line, and the debrief goes on. **They hate it:** it is still the
+prototype they have: offer to fix what put them off (recommended), pivot or kill, and ask what
+put them off most when they have not said. A fix is a change, above.
+
+A change never grows the prototype past its question: a new system or a second level is a
+PIVOT or a PROCEED, not a change.

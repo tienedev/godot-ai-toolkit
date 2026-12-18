@@ -1,6 +1,6 @@
 # Chipset: sailing
 
-There is no tested way to build a real sea simulation yet: a one-shot ship turns, speeds and slows from
+There is no tested way to build a real sea simulation yet: a prototype ship turns, speeds and slows from
 simple rules of its own, one wind and a sail setting, never a simulation of waves or buoyancy.
 
 **Camera:** `chase`, behind and above the ship; `topdown` for a sea seen from above.
@@ -41,7 +41,7 @@ broadside cannons, sails as the throttle, or a goal for the voyage.
 - **Feeling:** the player feels seamanship by catching the wind to close on a fleeing ship and
   turning to fire, because the wind's rule was theirs to learn.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Real waves and buoyancy, ships that flood and list → not tested yet: ask for it after play and the AI will try it untested
 - Waves that hide ships and spoil aim → not tested yet: ask for it after play and the AI will try it untested

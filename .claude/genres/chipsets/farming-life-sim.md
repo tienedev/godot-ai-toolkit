@@ -52,7 +52,7 @@ a game like The Sims.
 - **Feeling:** the player feels ongoing planning by going to bed with tomorrow's harvest in mind,
   because each day closes cleanly and shows what is coming.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Seasons and a calendar of festivals → grow it
 - Townsfolk on daily schedules → not tested yet: ask for it after play and the AI will try it untested

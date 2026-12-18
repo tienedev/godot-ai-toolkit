@@ -183,13 +183,13 @@ Fixture defaults.
 **Fixture:**
 - `project.yaml` has no `engine.name`; `.claude/docs/technical-preferences.md`
   reads `[TO BE CONFIGURED]`
-- Both `src/` and `Assets/` exist and hold UI code with hardcoded strings
-  (ambiguous tree)
+- No `src/`; UI code with hardcoded strings lives in `game/` (code root
+  unresolved)
 
 **Input:** `/localize scan`
 
 **Expected behavior:**
-1. Skill tries to resolve the code root and cannot (no engine, two candidate roots)
+1. Skill tries to resolve the code root and cannot (no engine, no `src/`)
 2. It reports `NOT ASSESSED — code root unresolved` for the hardcoded-string
    search and says which checks did not run
 3. It does not guess `src/`, and does not report zero hits or "no hardcoded

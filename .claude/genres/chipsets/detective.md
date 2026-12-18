@@ -1,6 +1,6 @@
 # Chipset: detective
 
-A one-shot is one case: one scene or a few rooms, a handful of clues and one deduction. The
+A prototype is one case: one scene or a few rooms, a handful of clues and one deduction. The
 case is kept fair and solvable; there is no tested way to build many cases or suspects who talk back yet.
 
 **Camera:** `static`, one drawn scene; `first` for a room you walk through in 3D.
@@ -53,7 +53,7 @@ case is kept fair and solvable; there is no tested way to build many cases or su
 - **Feeling:** the player feels independent deduction by naming who did it from clues no one
   explained, because the game confirms only when the reasoning is right.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - A case that turns midway into a different problem → add it as a feature
 - Several cases and a story across them → grow it

@@ -50,11 +50,11 @@ report the release gate reads.
 - No argument — run `full`
 
 Read `project.yaml` to determine the following, falling back to `.claude/docs/technical-preferences.md` for engine/language/platforms when a key is absent or empty:
-- `engine.name` and `engine.language` — **load-bearing: they select the Phase 3
-  pattern set, and an engine with no sourced set for a category makes that
-  category `NOT ASSESSED`.** If `engine.name` is absent or empty, say so in the
-  report and treat every grep category as `NOT ASSESSED`; do not fall back to
-  the Godot lists because they are the ones written out in full
+- `engine.name`, `engine.version` and `engine.language` — **load-bearing: the
+  version pins the Phase 3 names, the language adds the C# forms.** If
+  `engine.name` is absent or empty (`/setup-engine` has not run), say so in the
+  report and treat every grep category as `NOT ASSESSED`: no version is pinned
+  to source the names from
 - `platform.targets` (affects which attack surfaces apply)
 - `platform.multiplayer` and `platform.online` — whether multiplayer/networking is
   in scope. `technical-preferences.md` has no equivalent fields, so the legacy
@@ -106,7 +106,7 @@ platform.multiplayer: {true | false | unset}    platform.online: {true | false |
 Code root: {the resolved code root, or "unresolved"}
 Also scan: {assets/data/ and the config files that exist, or "none"}
 Categories to run, with their checks and grep patterns for this engine:
-{each Phase 3 category this scope runs, copied as written, with the table's row for this engine}
+{each Phase 3 category this scope runs, copied as written, with the C# forms when `engine.language` is C#}
 NOT SOURCEABLE on this engine: {categories, or "none"} — report each NOT ASSESSED; never call it reviewed, verified safe or passed
 Skipped, with reason: {e.g. "Category 2 — platform.multiplayer and platform.online are false", or "none"}
 Report: production/security/security-audit-{date}-{scope}.md — return the report as text; /security-audit writes the file after asking
@@ -142,37 +142,24 @@ applicable to the project scope, and name each skipped category and why in the
 Executive Summary (`Category 2 — skipped: platform.multiplayer and
 platform.online are false`).
 
-### Engine pattern sets — read this before any Category below
+### Pattern sets — read this before any Category below
 
-**Every pattern list in Categories 1–3 is written for Godot.** On a Unity or
-Unreal project they match nothing, and a zero-hit scan renders the report clean,
-"the most dangerous possible failure for a security audit". Use the table for
-`engine.name` resolved in Phase 1.
+**The pattern lists in Categories 1–3 are Godot 4's.** On a C# project
+(`engine.language`), also grep the C# forms: `FileAccess.Open`, `GetVar`,
+`BytesToVar`, `Json.ParseString`, `[Rpc]`, `Rpc(`, `RpcId(`, `Input.Is`,
+`GD.Print`; GDExtension sources (`.cpp`, `.rs`) are grepped for the same class
+names. Category 4 applies to every language; 5 and 6 are judgement and manifests,
+not greps.
 
-| Category | Godot | Unity | Unreal |
-|---|---|---|---|
-| 1 — Save / serialization | the Godot list below | **NOT SOURCEABLE** | **NOT SOURCEABLE** |
-| 2 — Network / multiplayer | the Godot list below | `ServerRpc`, `ClientRpc`, `NetworkVariable`, `NetworkObject`, `NetworkManager`, `NetworkBehaviour`, `IsServer`, `IsOwner` | `UFUNCTION`, `Server`, `Client`, `NetMulticast`, `Replicated`, `DOREPLIFETIME`, `GetLifetimeReplicatedProps`, `HasAuthority` |
-| 3 — Input | the Godot list below | `InputSystem`, `PlayerInput`, `ReadValue`, `InputValue` | `EnhancedInput`, `UInputAction`, `InputMappingContext`, `BindAction`, `FInputActionValue` |
-| 4 — Data exposure | engine-agnostic — the list below applies to all three | | |
-| 5, 6 | judgement and manifests, not greps — no engine set needed | | |
-
-The Unity and Unreal names above are **sourced from this repo's pinned
-references** (`docs/engine-reference/unity/modules/{networking,input}.md`,
-`docs/engine-reference/unreal/modules/{networking,input}.md`), not from recall.
-Verify them against the pin before use and add what the reference documents that
-this table omits — it is a floor, not a complete set.
-
-> **`NOT SOURCEABLE` is a verdict, not a gap to fill from memory.** Neither
-> reference tree carries a serialization/save module, so the save-API names for
-> Unity and Unreal cannot be confirmed here. **Do not write them from training
-> data.** A confidently wrong pattern list is worse in this skill than in any
-> other: it produces a scan that looks thorough, finds nothing, and reads as a
-> pass. Where the table says NOT SOURCEABLE, that category is **`NOT ASSESSED`**
-> for this engine — see Phase 5. To close it properly, add a save/serialization
-> module, sourced like the others, to `docs/engine-reference/<engine>/modules/`;
-> when one is there, take the category's pattern names from it, cite it in the
-> report, and the category runs.
+> **`NOT SOURCEABLE` is a verdict, not a gap to fill from memory.** Every name
+> comes from `docs/engine-reference/godot/` for the pinned version. A category
+> whose names the reference does not confirm is **`NOT ASSESSED`** — see Phase 5.
+> **Do not write the names from training data.** A confidently wrong pattern list
+> is worse in this skill than in any other: it produces a scan that looks
+> thorough, finds nothing, and reads as a pass. To close a gap, add the module,
+> sourced like the others, to `docs/engine-reference/godot/modules/`; when one is
+> there, take the category's pattern names from it, cite it in the report, and
+> the category runs.
 
 
 ### Category 1: Save File and Serialization Security
@@ -190,7 +177,7 @@ Grep patterns — **check the pinned engine reference before trusting this list*
 > **API names are version-specific and this list is a starting point, not a
 > complete set.** `File.open` is **Godot 3.x**; Godot 4 renamed the class to
 > `FileAccess` (`docs/engine-reference/godot/breaking-changes.md`). Before relying
-> on these patterns, read `docs/engine-reference/<engine>/` for the version this
+> on these patterns, read `docs/engine-reference/godot/` for the version this
 > project pins and add the names it documents. A grep for a class that no longer
 > exists returns zero hits, and **zero hits in this category renders the report
 > clean** — which is the most dangerous possible failure for a security audit.
@@ -232,8 +219,7 @@ Grep for: `get_input`, `Input.get_`, `input_map`, user-facing text fields — ch
 
 Grep case-insensitively in release-facing code for: `api[_-]?key`, `secret`,
 `password`, `token`, `private[_-]?key`, `sk_live`, `BEGIN PRIVATE KEY`, `DEBUG`,
-and the engine's print call (`print(` on Godot, `Debug.Log` on Unity, `UE_LOG`
-on Unreal).
+and the print calls (`print(`, `print_debug(`, `push_error(`; `GD.Print` in C#).
 
 ### Category 5: Cheat and Anti-Tamper Vectors
 - Are gameplay-critical values stored only in memory, not in easily-editable files?
@@ -311,12 +297,11 @@ Choose it by the open findings, first match wins:
 > health, and `CLEAR TO SHIP` must never be reachable by having nothing to look
 > at. Name what was missing and which skill produces it.
 >
-> **The engine axis is part of that rule, not a separate one.** If
-> the Phase 3 table marks a category `NOT SOURCEABLE` for this project's
-> `engine.name`, that category is `NOT ASSESSED` — state it by name in the
+> **The sourcing axis is part of that rule, not a separate one.** If
+> Phase 3 marks a category `NOT SOURCEABLE` for the pinned version, that category is `NOT ASSESSED` — state it by name in the
 > Executive Summary, and **`CLEAR TO SHIP` is unreachable for the run**. The
 > category reads `NOT ASSESSED — <category> has no sourced pattern set for
-> <engine>`; the release recommendation is still the first match above, so it is
+> Godot <version>`; the release recommendation is still the first match above, so it is
 > NOT ASSESSED only where the run would otherwise have been CLEAR TO SHIP. Never
 > report the category as reviewed by other means: files it covers may still be
 > read for another category, and a finding that read turns up is reported, but
@@ -421,10 +406,9 @@ If it is **NOT ASSESSED**:
 > but those categories stay unscanned until [the missing input] is supplied."
 >
 > Name the missing input for each category: `engine.name`, the code root, the
-> multiplayer scope (`/project-settings platform.multiplayer=…`), or — for a category the
-> Phase 3 table marks NOT SOURCEABLE on this engine, the usual cause on Unity and
-> Unreal — a save/serialization module in `docs/engine-reference/<engine>/modules/`
-> (Phase 3), naming that category.
+> multiplayer scope (`/project-settings platform.multiplayer=…`), or — for a category
+> Phase 3 marks NOT SOURCEABLE — the missing module in
+> `docs/engine-reference/godot/modules/` (Phase 3), naming that category.
 
 If it is **CLEAR TO SHIP**:
 > "✅ No blocking security findings. Report written to `production/security/`. Include this path when running `/gate-check release`."

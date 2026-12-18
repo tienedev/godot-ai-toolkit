@@ -1,6 +1,6 @@
 # Chipset: turn-based-jrpg
 
-A one-shot is a short dungeon of a few battles and a boss.
+A prototype is a short dungeon of a few battles and a boss.
 
 **Camera:** `topdown` for the world, `static` for battles; `fixed` for a 3D battle stage.
 **Research:** needs primary research: our research on JRPGs holds a few entries, on direct battle
@@ -50,7 +50,7 @@ enemy weaknesses, and none on turn order beyond showing an enemy's next move.
 - **Feeling:** the player feels like a careful leader by guarding the turn before a big hit and
   winning, because the turn order and the warning showed it coming.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - A story told in scenes and dialogue → grow it
 - Towns, shops and side quests → grow it

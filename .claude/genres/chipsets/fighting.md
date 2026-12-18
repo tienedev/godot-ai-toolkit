@@ -52,7 +52,7 @@ fighters; `fixed` for a 3D fighter seen from the side.
 - **Feeling:** the player feels sharp mastery by blocking a heavy and punishing it, because the
   opening was readable and the counter came out on the press.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Online versus with rollback → needs a server: not built yet
 - Ranked ladders and matchmaking

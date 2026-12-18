@@ -123,7 +123,7 @@
 
 | Command | Purpose |
 |---------|---------|
-| `/prototype` | A few questions, a one-page brief, then a playable browser game built from it at the session's effort and given a short scripted check before handover; with an engine set, a throwaway engine or paper prototype (Phase 1) |
+| `/prototype` | A few questions, a one-page brief, then a throwaway Godot or paper prototype that answers one question, run and screenshotted before handover (Phase 1) |
 | `/vertical-slice` | Pre-Production validation — production-quality end-to-end build before committing to Production (Phase 4) |
 | `/onboard` | Generate contextual onboarding document for a new contributor or agent |
 | `/localize` | Localization workflow: string extraction, validation, translation readiness |

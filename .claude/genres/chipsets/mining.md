@@ -51,7 +51,7 @@ entries from other genres, and no entry comes from a game about digging down and
 - **Feeling:** the player feels greedy tension by digging one block deeper for a rare ore with the
   tank nearly dry, because the way up is long and the haul is safe only once it is sold.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Monster waves to defend between digs → add it as a feature
 - New tools that open new materials and regions → grow it

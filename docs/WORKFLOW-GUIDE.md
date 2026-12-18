@@ -3,7 +3,7 @@
 > **How to go from zero to a shipped game using the Agent Architecture.**
 >
 > This guide walks you through every phase of game development using the
-> 49-agent system, 75 slash commands, and 15 automated hooks. It assumes you
+> 39-agent system, 75 slash commands, and 15 automated hooks. It assumes you
 > have Claude Code installed and are working from the project root.
 >
 > The pipeline has 7 phases. At `rigor: standard` and `full`, each phase has
@@ -40,6 +40,7 @@
 Before you start, make sure you have:
 
 - **Claude Code** installed and working
+- **Godot 4** (4.7 is the pinned default) -- on `PATH`, or its path set by `/setup-engine`
 - **Git** with Git Bash (Windows) or standard terminal (Mac/Linux)
 - **jq** (optional but recommended -- hooks fall back to `grep` if missing)
 - **Python 3** (required -- every skill and hook reads `project.yaml` through it; without it every setting silently falls back to its default)
@@ -61,13 +62,13 @@ If this is your first session:
 
 This guided onboarding asks where you are and routes you to the right phase:
 
-- **Path A** -- Make me a game (playable in your browser): routes to `/prototype`,
-  which asks a few quick questions and builds a browser game
+- **Path A** -- Make me a game: routes to `/prototype`, which asks a few quick
+  questions and builds a throwaway Godot prototype
 - **Path B** -- An idea, or none yet: routes to `/brainstorm`, with your idea as
   the seed when you have one
-- **Path C** -- Clear concept: routes to `/prototype` to build it now (with no
-  engine set), `/brainstorm` to write it down, or straight to `/setup-engine`
-- **Path D** -- Existing work: routes to `/setup-engine` when no engine is set
+- **Path C** -- Clear concept: routes to `/prototype` to build it now,
+  `/brainstorm` to write it down, or straight to `/setup-engine`
+- **Path D** -- Existing work: routes to `/setup-engine` when Godot is not set up
   and there is no more than a concept; otherwise to `/project-stage-detect`,
   then `/adopt` for brownfield migration
 
@@ -106,7 +107,7 @@ OPTIONAL opportunities.
 Directories are created as needed. The system expects this layout:
 
 ```
-src/                  # Game source code (Godot; Unity: Assets/, Unreal: Source/<Module>/)
+src/                  # Game source code (GDScript, C#)
   core/               # Engine/framework code
   gameplay/           # Gameplay systems
   ai/                 # AI systems
@@ -130,7 +131,7 @@ docs/                 # Technical documentation
   api/                # API documentation
   postmortems/        # Post-mortems
 tests/                # Test suites
-prototypes/           # One-shot browser games and throwaway engine prototypes
+prototypes/           # Throwaway Godot prototypes
 production/           # Sprint plans, milestones, releases
   sprints/
   milestones/
@@ -145,28 +146,25 @@ production/           # Sprint plans, milestones, releases
 > reach the phase that needs them. The important thing is to follow this
 > structure when you do create them, because the **rules system** enforces
 > standards based on file paths. Code in `src/gameplay/` gets gameplay rules,
-> code in `src/ai/` gets AI rules, and so on — and the same for C# and C++ in
-> Unity and Unreal `Gameplay/` and `AI/` folders.
+> code in `src/ai/` gets AI rules, and so on.
 
 ---
 
 ## The Default Path: Rigor Minimal
 
-The main path starts with a game, not an engine:
+The main path starts with a playable prototype, not design documents:
 
-1. `/prototype` (or just say "make me a game") -- a few quick questions, then the
-   one-page `design/game-brief.md` and a playable browser game built from it, played
-   and screenshotted before it is handed over
-2. Play it, then ask for changes in plain words ("make the jump higher"). Each
-   change is checked, and you accept or undo it
-3. Grow it: say "grow it" when you like the game, and `/prototype` turns it into a
-   web project at the project root
-4. One feature a sitting: say the next feature in your own words, and `/prototype` builds it, checks what it touched and asks to keep it as a commit.
-   Stories (`/create-stories`, then `/dev-story` and `/story-done`) only when you
-   ask for them, or in studio mode. `/next-step` knows this route
+1. `/setup-engine` -- pins Godot (4.7 by default) and the language
+2. `/prototype` (or just say "make me a game") -- a few quick questions, then the
+   one-page `design/game-brief.md` and a throwaway Godot prototype in
+   `prototypes/<name>/`, parse-checked, run through the `godot` MCP server and
+   screenshotted before it is handed over. The handover says "Not yet played by a
+   person"
+3. Play it, then debrief: PROCEED, PIVOT or KILL
+4. On PROCEED, build the game properly at the code root, one story at a time
+   (`/create-stories`, then `/dev-story` and `/story-done`); the brief's build order
+   is the plan. `/next-step` knows this route
 
-`/setup-engine` is for an engine other than web (Godot, Unity, Unreal), or for later;
-with an engine set, `/prototype` builds a throwaway prototype in it instead.
 `/prototype --spike` is the quick test of one mechanic. `/brainstorm` helps when you
 have no idea yet.
 
@@ -208,7 +206,7 @@ with defined pillars and a player journey. This is where you figure out
                                                                    |
                                                                    v
                                                              /prototype
-                                                  (browser game, or a 1-day engine prototype)
+                                                  (a throwaway Godot prototype, about a day)
                                                         PROCEED ↓     PIVOT → /brainstorm
                                                                    |
                                                                    v (PROCEED)
@@ -264,13 +262,13 @@ The concept document includes:
 
 Validates structure and completeness before you proceed.
 
-### Step 1.3: Choose Your Engine
+### Step 1.3: Set Up Godot
 
 ```
 /setup-engine
 ```
 
-Or with a specific engine:
+Or with a specific version:
 
 ```
 /setup-engine godot 4.7
@@ -278,17 +276,19 @@ Or with a specific engine:
 
 **What /setup-engine does:**
 
+- Pins the Godot version (4.7 by default) and asks the language (GDScript, C#,
+  optional GDExtension)
 - Writes engine, language, specialists, naming conventions, and performance
   budgets to `project.yaml` (the source of truth) and mirrors them to
   `.claude/docs/technical-preferences.md` (the human-readable legacy fallback)
 - Detects knowledge gaps (engine version newer than LLM training data) and
   advises cross-referencing `docs/engine-reference/`
-- Creates version-pinned reference docs in `docs/engine-reference/`
+- Creates version-pinned reference docs in `docs/engine-reference/godot/`
 
-**Why this matters:** Once you set the engine, the system knows which
-engine-specialist agents to use. If you pick Godot, agents like
-`godot-specialist`, `godot-gdscript-specialist`, and `godot-shader-specialist`
-become your go-to experts.
+**Why this matters:** Once the language is set, the system knows which Godot
+specialist to route code to: `godot-gdscript-specialist` or
+`godot-csharp-specialist`, with `godot-specialist` and `godot-shader-specialist`
+alongside.
 
 ### Step 1.4: Decompose Your Concept Into Systems
 
@@ -738,7 +738,7 @@ fantasy within a few minutes, without developer guidance?
 **What it builds:** A near-production-quality playable build covering at least
 one complete [start → challenge → resolution] cycle. Uses real architecture
 layers, real naming conventions, no hardcoded values — but not final art or
-audio. Unlike an engine concept prototype, it is not thrown away; it demonstrates
+audio. Unlike a `/prototype` build, it is not thrown away; it demonstrates
 production pipeline feasibility.
 
 **Note on concept prototyping:** If you ran `/prototype` in Phase 1 (Concept)
@@ -1392,12 +1392,7 @@ Tier 3 (Specialists):  gameplay-programmer, engine-programmer,
                        live-ops-designer, prototyper, security-engineer,
                        community-manager, godot-specialist,
                        godot-gdscript-specialist, godot-shader-specialist,
-                       godot-csharp-specialist, godot-gdextension-specialist,
-                       unity-specialist, unity-dots-specialist,
-                       unity-shader-specialist, unity-addressables-specialist,
-                       unity-ui-specialist, unreal-specialist,
-                       ue-blueprint-specialist, ue-gas-specialist,
-                       ue-replication-specialist, ue-umg-specialist
+                       godot-csharp-specialist, godot-gdextension-specialist
 ```
 
 **Coordination rules:**
@@ -1424,7 +1419,7 @@ The system has 15 hooks that run automatically:
 | `validate-read.sh` | Before a file read | Refuses a whole-file read of a design doc over 40 KB and answers with its headings |
 | `validate-write.sh` | Before a file write | Warns when a write would break a rule the skills state (never blocks) |
 | `validate-registry.sh` | Before an entity or TR-ID registry write | Warns when an entry would be deleted or renumbered, or a status is not in the header's list |
-| `validate-assets.sh` | After a file write | Checks data-file JSON, and asset naming in Godot's `assets/` |
+| `validate-assets.sh` | After a file write | Checks data-file JSON, and asset naming in `assets/` |
 | `validate-skill-change.sh` | Skill file written | Advises running `/skill-test` after `.claude/skills/` changes |
 | `log-agent.sh` | Agent start | Logs agent invocations for audit trail |
 | `log-agent-stop.sh` | Agent stop | Completes agent audit trail (start + stop) |
@@ -1567,16 +1562,6 @@ Reads existing code and generates GDD-format design documentation from it.
 | GDScript-specific help | `godot-gdscript-specialist` | 3 |
 | Godot shader help | `godot-shader-specialist` | 3 |
 | GDExtension modules | `godot-gdextension-specialist` | 3 |
-| Unity-specific help | `unity-specialist` | 3 |
-| Unity DOTS/ECS | `unity-dots-specialist` | 3 |
-| Unity shaders/VFX | `unity-shader-specialist` | 3 |
-| Unity Addressables | `unity-addressables-specialist` | 3 |
-| Unity UI Toolkit | `unity-ui-specialist` | 3 |
-| Unreal-specific help | `unreal-specialist` | 3 |
-| Unreal GAS | `ue-gas-specialist` | 3 |
-| Unreal Blueprints | `ue-blueprint-specialist` | 3 |
-| Unreal replication | `ue-replication-specialist` | 3 |
-| Unreal UMG/CommonUI | `ue-umg-specialist` | 3 |
 
 ### Agent Hierarchy
 
@@ -1611,7 +1596,7 @@ conflicts go to `producer`.
 | `/start` | Guided onboarding, routes to right workflow | Any (first session) |
 | `/next-step` | Context-aware "what do I do next?" | Any |
 | `/project-stage-detect` | Full project audit to determine current phase | Any |
-| `/setup-engine` | Configure engine, pin version, set preferences | 1 |
+| `/setup-engine` | Pin the Godot version and language, set preferences | 1 |
 | `/adopt` | Brownfield audit and migration plan | Any (existing projects) |
 | `/project-settings` | View or change project config (rigor, review mode, ...) | Any |
 | `/skill-improve` | Improve a skill via test-fix-retest loop | Any |
@@ -1683,7 +1668,7 @@ conflicts go to `producer`.
 | `/soak-test` | Soak test protocol for extended play sessions | 6 |
 | `/regression-suite` | Map test coverage, identify fixed bugs lacking regression tests | 5-6 |
 | `/test-setup` | Scaffold test framework and CI/CD pipeline | 3 |
-| `/test-helpers` | Generate engine-specific test helper libraries | 3-5 |
+| `/test-helpers` | Generate gdUnit4 test helper libraries | 3-5 |
 | `/test-evidence-review` | Quality review of test files and manual evidence | 5 |
 | `/test-flakiness` | Detect non-deterministic tests from CI logs | 5-6 |
 | `/skill-test` | Validate skill files for structural and behavioral correctness | Any |
@@ -1715,7 +1700,7 @@ conflicts go to `producer`.
 
 | Command | Purpose | Phase |
 |---------|---------|-------|
-| `/prototype` | A playable browser game, or a throwaway engine prototype | 1 |
+| `/prototype` | A throwaway Godot prototype from a one-page brief | 1 |
 | `/art-bible` | Guided Art Bible authoring — visual identity spec | 1-4 |
 | `/vertical-slice` | Production-quality end-to-end build before Production | 4 |
 | `/localize` | String extraction and validation | 6-7 |
@@ -1743,7 +1728,7 @@ conflicts go to `producer`.
 ```
 1. /start (routes you based on where you are)
 2. /brainstorm (collaborative ideation, pick a concept)
-3. /setup-engine (pin engine and version)
+3. /setup-engine (pin the Godot version and language)
 4. /design-review on concept doc (optional, recommended)
 5. /map-systems (decompose concept into systems with deps and priorities)
 6. /gate-check systems-design (verify you're ready for Systems Design)

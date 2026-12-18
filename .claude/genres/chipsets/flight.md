@@ -1,6 +1,6 @@
 # Chipset: flight
 
-There is no tested way to build a real flight model yet: a one-shot flies with simple, readable arcade
+There is no tested way to build a real flight model yet: a prototype flies with simple, readable arcade
 handling of its own; lift, stalls and orbits wait for it.
 
 **Camera:** `chase`, behind the craft; `first` for the cockpit; `follow2d` for a side-view
@@ -52,7 +52,7 @@ glider.
 - **Feeling:** the player feels free by trading a long dive for the climb over a ridge, because
   speed and height are theirs to spend.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - A real flight model with lift, stalls and spins → not tested yet: ask for it after play and the AI will try it untested
 - Orbits and gravity around planets → not tested yet: ask for it after play and the AI will try it untested

@@ -5,35 +5,61 @@
 
 ## Phase 5: Implement
 
-Ask: "May I create the prototype directory at `prototypes/[concept-name]-concept/`
-and begin implementation?"
+After Build it, the folder is already agreed. Otherwise ask: "May I create the
+prototype at `prototypes/<name>/` and begin implementation?"
 
-If yes, create the directory. Every file must begin with:
+### Engine path: the Godot project
+
+`prototypes/<name>/` is its own Godot project, never part of the game's:
+
+- `prototypes/.gdignore`: an empty file, written when missing, so the game's own
+  project never imports the prototypes (`.claude/rules/prototype-code.md`).
+- `project.godot`: `config_version=5`, the name, `run/main_scene="res://main.tscn"`,
+  `config/features` with the pinned Godot version (`engine.version` in `project.yaml`), a
+  1280x720 window, and the input actions the controls need (or add them from code with
+  `InputMap.add_action` at startup). 3D uses the Forward+ renderer; 2D may use
+  Compatibility.
+- `main.tscn` and `main.gd`: a small root scene whose script builds the rest in
+  `_ready()` (nodes from code keep the `.tscn` files tiny and hand-written text
+  valid). The `godot` MCP server's `create_scene`, `add_node` and `save_scene` may make
+  the scenes instead.
+- 2D or 3D as the brief's Look says. Placeholder art: primitive meshes
+  (`BoxMesh`, `CapsuleMesh`) with plain materials in 3D, `Polygon2D` or `ColorRect`
+  shapes in 2D, each enemy kind with its own outline and colour, lit and framed as the
+  Look line asks; a `WorldEnvironment` with a sky or a colour, never the default void.
+- The slice the brief's Build order step 1 names, with its goal, its way to lose and a
+  restart key. The feel numbers (speeds, timings, damage) are consts at the top of the
+  script that uses them.
+- `README.md`: the hypothesis, how to run it (`godot --path prototypes/<name>`, or open
+  `project.godot` in the editor), the controls, status in-progress.
+- GDScript, statically typed where it costs nothing; the API is the pinned version's
+  (`docs/engine-reference/godot/`), never from memory where they differ.
+
+Every script begins with:
 
 ```
-[comment] PROTOTYPE - NOT FOR PRODUCTION
-[comment] Question: [Core question being tested]
-[comment] Date: [Current date]
+# PROTOTYPE - NOT FOR PRODUCTION
+# Question: [Core question being tested]
+# Date: [Current date]
 ```
 
-Write `[comment]` in each file's own comment syntax — `#` in GDScript (`.gd`) and
-Python, `//` in C#, C++ and JavaScript, `--` in Lua, `<!-- … -->` in HTML and
-Markdown. A header in another language's syntax is a parse error, not a label.
-Files that cannot hold a comment (JSON, engine-generated scene and project
-files) are exempt.
+In each file's own comment syntax: `#` in GDScript, `//` in C# and `.gdshader`,
+`<!-- … -->` in Markdown. A header in another language's syntax is a parse error, not a
+label. The scene, resource and project files Godot writes are exempt.
 
 Standards are intentionally relaxed:
 
 - Hardcode values freely
-- Use placeholder assets (colored rectangles, debug shapes)
+- Use placeholder assets (primitive meshes, colored shapes, debug draws)
 - Skip error handling entirely
 - Use the simplest approach that works
 - Copy code rather than importing from production
 - No architecture, no patterns, no abstractions
 
-**Do not add polish.** No menus, no game over screens, no music, no tutorial text
-unless the tutorial IS the mechanic being tested. Every addition beyond the
-hypothesis is waste.
+**Do not add polish.** No menus, no music, no settings, no tutorial text unless the
+tutorial IS the mechanic being tested. Every addition beyond the hypothesis is waste.
+
+**Then check it before anyone plays it:** `references/5b-check.md`, then Phase 6.
 
 **Playtesting tip:** If you have access to anyone who hasn't seen the game —
 friends, family, strangers online — watching them play without explanation gives
@@ -63,24 +89,11 @@ you validate whether your AI design *feels right* before writing a single line o
 pathfinding or decision tree code. When you observe what responses the human
 controller naturally produces, you learn exactly what the AI needs to do.
 
-### Engine path: multi-turn loop
-
-After writing the initial code:
-
-> "The prototype files are written. Run the project in your engine now.
-> If there are errors, paste them here and I'll fix them. If it runs,
-> describe what you see and whether it feels like it's answering the question."
-
-Iterate until the prototype is playable. Each loop:
-1. User runs → reports errors or observations
-2. You fix errors or adjust the mechanic
-3. Repeat until playable or sunk cost rule triggers
-
 ### Paper path: document + log
 
-Write `prototypes/[concept-name]-concept/rules.md` (the game rules) and
-`prototypes/[concept-name]-concept/play-log.md` (a simulated session walking
+Write `prototypes/<name>/rules.md` (the game rules) and
+`prototypes/<name>/play-log.md` (a simulated session walking
 through one complete play cycle step by step with dice rolls, decisions, and
-outcomes narrated).
+outcomes narrated). Then Phase 6.
 
 ---

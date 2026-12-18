@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # references-save.sh — save images the person pasted into this Claude Code session into the
-# project's references/ folder, so the one-shot and every later change can look at them again.
+# project's references/ folder, so the prototype and every later change can look at them again.
 #
 # Claude Code hands a pasted image to the model as picture data, never as a file: the only copy
 # is in the session's log, <config>/projects/<project>/<session id>.jsonl, where the message the

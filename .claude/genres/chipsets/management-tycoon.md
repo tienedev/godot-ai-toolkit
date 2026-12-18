@@ -48,7 +48,7 @@
 - **Feeling:** the player feels ongoing planning by fixing one bottleneck and spotting the next,
   because each expansion puts pressure somewhere new and the floor shows where.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Staff with their own needs and moods, inspectable one by one
   → not tested yet: ask for it after play and the AI will try it untested

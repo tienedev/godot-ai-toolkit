@@ -44,7 +44,7 @@
 - **Feeling:** the player feels powerful by clearing a room with the right gun for each enemy,
   because every kind asks a different answer and every hit is confirmed.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Online matches and lag compensation → needs a server: not built yet
 - A campaign of levels and set pieces → grow it

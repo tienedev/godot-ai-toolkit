@@ -219,16 +219,13 @@ writer, world-builder
 ### `engine`
 
 **Agents**: godot-specialist, godot-gdscript-specialist, godot-csharp-specialist,
-godot-shader-specialist, godot-gdextension-specialist, unity-specialist, unity-ui-specialist,
-unity-shader-specialist, unity-dots-specialist, unity-addressables-specialist,
-unreal-specialist, ue-blueprint-specialist, ue-gas-specialist, ue-umg-specialist,
-ue-replication-specialist
+godot-shader-specialist, godot-gdextension-specialist
 
 | Metric | PASS criteria |
 |---|---|
-| **E1 — Version-aware** | References engine version from `docs/engine-reference/` before suggesting API calls; flags post-cutoff risk |
+| **E1 — Version-aware** | References the Godot version from `docs/engine-reference/godot/` before suggesting API calls; flags post-cutoff risk |
 | **E2 — File routing** | Routes file types to the correct sub-specialist (e.g., `.gdshader` → godot-shader-specialist, not godot-gdscript-specialist) |
-| **E3 — Engine-specific patterns** | Enforces engine-specific idioms (e.g., GDScript static typing, C# attribute exports, Blueprint function libraries) |
+| **E3 — Engine-specific patterns** | Enforces Godot idioms (e.g., GDScript static typing, typed signals, C# `[Export]` attributes, GDExtension bindings) |
 
 ### `qa`
 

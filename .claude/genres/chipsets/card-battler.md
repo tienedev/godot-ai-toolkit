@@ -1,6 +1,6 @@
 # Chipset: card-battler
 
-A one-shot is one match against an AI opponent, or a short run of them.
+A prototype is one match against an AI opponent, or a short run of them.
 
 **Camera:** `static`; `fixed` for cards on a 3D table.
 
@@ -26,8 +26,8 @@ A one-shot is one match against an AI opponent, or a short run of them.
 - **one-at-a-time**: Each card played, by you or the AI, shows large for a moment, and its effects
   resolve one by one in the order they happen; a key speeds the AI's turn. Why: the player sees why
   the board changed. Break it when: a speed duel where cards resolve at once and pace is the fun.
-- **rising-chain**: When effects chain, each step climbs in pitch and the total counts up, on top of
-  the starter's pitch variation, and crossing the winning blow or a big total lands with a burst.
+- **rising-chain**: When effects chain, each step climbs in pitch and the total counts up, and
+  crossing the winning blow or a big total lands with a burst.
   Why: a combo builds instead of arriving as one number. Break it when: cards never chain, a plain
   duel of single effects.
 - **read-any-card**: A card under the pointer lifts, and holding on any card, yours or the AI's,
@@ -55,7 +55,7 @@ A one-shot is one match against an AI opponent, or a short run of them.
 - **Feeling:** the player feels clever by winning with a turn set up a few turns before, because
   each effect played out in order and the plan was theirs.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - A collection grown by opening packs, safe from long bad-luck streaks
   → add it as a feature

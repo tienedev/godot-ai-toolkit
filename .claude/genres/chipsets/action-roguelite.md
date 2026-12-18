@@ -44,7 +44,7 @@
 - **Feeling:** the player feels clever and strong by finding upgrades that combine, because each
   room offers a choice and the build shows how they stack.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - A hub between runs with characters and a story → grow it
 - Many biomes and bosses → grow it

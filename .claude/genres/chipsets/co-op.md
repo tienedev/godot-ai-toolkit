@@ -54,7 +54,7 @@ matchmaking need a server: not built yet.
 - **Feeling:** the player feels camaraderie by reviving a partner just in time and getting a cheer
   back, because helping is easy and each player's part shows on the end screen.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Co-op with a friend on another machine, drop-in and matchmaking
   → needs a server: not built yet

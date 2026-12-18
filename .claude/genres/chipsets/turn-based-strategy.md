@@ -55,7 +55,7 @@ small map that fits the window.
 - **Feeling:** the player feels ongoing planning by finishing one project and choosing the next,
   because near and far goals stay connected.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Diplomacy, trade and alliances with rivals → not tested yet: ask for it after play and the AI will try it untested
 - Rising costs for wide empires → add it as a feature

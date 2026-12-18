@@ -1,6 +1,6 @@
 # Chipset: walking-sim
 
-There is no tested way to build large authored and branching stories yet: a one-shot is one small place
+There is no tested way to build large authored and branching stories yet: a prototype is one small place
 (a house, a lookout, a shore) and one story found in it.
 
 **Camera:** `first`; `orbit` behind a figure you can see, `fixed` for a set angle that follows.
@@ -55,7 +55,7 @@ the speed of the walk itself.
 - **Feeling:** the player feels quiet discovery by finding the last piece of a story in a place,
   because each object they held added a piece.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Talking back to a voice, with choices → add it as a feature
 - Many rooms and a long story → grow it

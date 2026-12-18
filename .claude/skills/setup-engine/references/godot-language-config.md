@@ -1,8 +1,7 @@
 # Godot Language Configuration — setup-engine reference
 
-Lookup tables for `/setup-engine`, split out of the skill body so they cost
-nothing on invocations that are not Godot. Read this file only when the
-chosen engine is Godot, and then only the subsection for the chosen language.
+Lookup tables for `/setup-engine`, split out of the skill body. Read only the
+subsection for the chosen language.
 
 Referenced from Sections 4, 5 and 5.5 of `/setup-engine` by the names A1, A2
 and A3.
@@ -25,12 +24,12 @@ and A3.
 - **Asset Pipeline**: Godot Import System + custom resource pipeline
 ```
 
-> **Guardrail**: When using this GDScript template, write the Language field as exactly "`GDScript`" — no additions. Do NOT append "C++ via GDExtension" or any other language. The C# template below includes GDExtension because C# projects commonly wrap native code; GDScript projects do not.
+> **Guardrail**: When using this GDScript template, write the Language field as exactly "`GDScript`", plus ", C++ via GDExtension (native modules)" only when the user answered yes to the GDExtension question in Section 4. Never add any other language.
 
 **C#:**
 ```markdown
 - **Engine**: Godot [version]
-- **Language**: C# (.NET 8+, primary), C++ via GDExtension (native plugins only)
+- **Language**: C# (.NET 8+, primary)[, C++ via GDExtension (native modules) — only on a GDExtension yes]
 - **Build System**: .NET SDK + Godot Export Templates
 - **Asset Pipeline**: Godot Import System + custom resource pipeline
 ```
@@ -38,7 +37,7 @@ and A3.
 **Both — GDScript + C#:**
 ```markdown
 - **Engine**: Godot [version]
-- **Language**: GDScript (gameplay/UI scripting), C# (performance-critical systems), C++ via GDExtension (native only)
+- **Language**: GDScript (gameplay/UI scripting), C# (performance-critical systems)[, C++ via GDExtension (native modules) — only on a GDExtension yes]
 - **Build System**: .NET SDK + Godot Export Templates
 - **Asset Pipeline**: Godot Import System + custom resource pipeline
 ```

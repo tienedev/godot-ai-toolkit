@@ -25,8 +25,8 @@ the window.
   big, fast and easy to follow. Why: the gun feels strong without a word on screen. Break it when:
   the weapon is soft and silent on purpose, a toy or a beam of light.
 - **spawn-warning**: New enemies flash in place a moment before they are real and never appear right
-  beside the player, adding to the starter's enemy fairness. Why: a death comes from a choice, never
-  from a spawn. Break it when: enemies walk in through set doors at the edges.
+  beside the player. Why: a death comes from a choice, never from a
+  spawn. Break it when: enemies walk in through set doors at the edges.
 
 ## Feel variants
 
@@ -49,7 +49,7 @@ the window.
 - **Feeling:** the player feels fearless aggression by diving into a crowd to keep the multiplier,
   because each kill keeps it climbing and each enemy reads at a glance.
 
-## Later, never in a one-shot
+## Later, never in a prototype
 
 - Enemies that flank, take cover and call to each other → not tested yet: ask for it after play and the AI will try it untested
 - Bosses with phases → change it after play

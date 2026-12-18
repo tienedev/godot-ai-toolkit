@@ -13,9 +13,8 @@ Resolved above — use as-is; `--review` overrides `review_mode`. No block →
 defaults in `.claude/docs/config-resolution.md`.
 
 **Engine and roots** come from the `engine_values` and `engine_row` lines, never from
-anything else in context. `name=unset` means no engine is set: never assume one (not
-Godot, not web). The Engine field reads `not set (/setup-engine picks one; web for a new
-project)`, test paths take no engine's naming, and code and test roots are the ones
+anything else in context. `name=unset` means `/setup-engine` has not run: never assume a
+version. The Engine field reads `not set (/setup-engine pins the Godot version)`, test paths take no engine's naming, and code and test roots are the ones
 `engine_row` gives (`unset` stays `unset`, per `.claude/docs/code-root-resolution.md`).
 
 Ask with the question tool. Without one, list the options numbered and end your turn
@@ -107,12 +106,11 @@ named.
      `story-*.md`. Add stories only for brief items they do not cover, or new ones
      the user names, and number on from the highest existing `story-NNN`.
 4. **One story per Features item not built yet (`[ ]`), in Build order**, each
-   traced to the brief. An item marked `[x]` is built already (the one-shot made
-   it): it gets no story, and the Phase 6 summary names it. An older brief's MVP
+   traced to the brief. An item marked `[x]` is built already (`/prototype` or
+   earlier work made it): it gets no story, and the Phase 6 summary names it. An older brief's MVP
    items are all unbuilt. No story is blocked on ADR grounds: this tier has none.
    **Nothing left to build** (every Features item `[x]` or cut, and no `thin
-   stand-in` or `later` system without its stories): never write 0 stories. A
-   grown game is often here, since the one-shot built every item. Say "Every
+   stand-in` or `later` system without its stories): never write 0 stories. Say "Every
    feature in the brief is built." Ask what to add next, in their own words. Then
    ask "May I add these to the brief's Features as `[ ]` items: <each item, one
    line>?" and write them into `design/game-brief.md` only on a yes. They are
@@ -304,8 +302,8 @@ exactly:
 | Build step | with a `## Your systems` list only: `core`, `thin — <system>` or `deepen — <system>`, as Phase 2 set it |
 | ADR Governing Implementation, ADR Decision Summary, ADR Version | `N/A (minimal — no ADRs)` |
 | Manifest Version, Control Manifest Rules | `N/A (minimal — no control manifest)` |
-| Engine | `engine.name` + `engine.version`; with no engine set, `not set (/setup-engine picks one; web for a new project)` |
-| Risk | the level `docs/engine-reference/<engine>/VERSION.md` gives the pinned version (its timeline row, or its overall rating). No file or no level: `NOT ASSESSED (no VERSION.md risk rating)`, never a guess. `/dev-story` reads NOT ASSESSED as HIGH |
+| Engine | `engine.name` + `engine.version`; with no engine set, `not set (/setup-engine pins the Godot version)` |
+| Risk | the level `docs/engine-reference/godot/VERSION.md` gives the pinned version (its timeline row, or its overall rating). No file or no level: `NOT ASSESSED (no VERSION.md risk rating)`, never a guess. `/dev-story` reads NOT ASSESSED as HIGH |
 | Engine Notes | `none (no ADR engine-compatibility analysis at minimal)` |
 | Acceptance Criteria | from the brief's **Goal & fail state** (Player goal & fail state in older briefs) and the Features item, made concrete and testable; never invented from a bare bullet |
 

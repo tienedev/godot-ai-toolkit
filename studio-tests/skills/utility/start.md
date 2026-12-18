@@ -4,8 +4,7 @@
 
 `/start` is the first-time onboarding skill. Phase 1 reads the project with
 `project-state.sh` without printing it (engine, code root and source files,
-concept or brief, GDDs, ADRs, other work, and whether `origin` still points at
-the template repo); `source_files: unknown` is reported as an unknown code root,
+concept or brief, GDDs, ADRs, other work); `source_files: unknown` is reported as an unknown code root,
 never as no code. When the message that started the skill already asks for a game
 in plain words (the person did not type `/start`), it asks and reads nothing and
 starts `/prototype` with the Skill tool: the one step it runs itself, because a
@@ -16,9 +15,8 @@ the engine is not asked here, `/setup-engine` chooses it.
 
 Phase 3 routes by answer and names only the immediate next step. Route A asks
 nothing more, skips Phases 4 to 6 and writes no setting: `/prototype`'s card is its
-assumptions card, and Phase 7 names `/prototype`. Route C with no engine offers
-`Build it now (Recommended)`, which goes on as route A; with an engine set or named
-it offers `Browser sketch first`, not recommended. Phase 4 works
+assumptions card, and Phase 7 names `/prototype`. Route C offers
+`Build it now (Recommended)`, which goes on as route A. Phase 4 works
 out the stage (B/C: `Concept`; D: from the GDD and ADR counts), the rigor and the
 goal. The rigor is kept when `modes.rigor` is set, otherwise inferred from what the
 user said (`settings-guidance.md` §3; no signal or no idea → `minimal`). The goal is
@@ -141,21 +139,20 @@ Fixture defaults.
 
 ---
 
-### Case 3: Existing Work on Unity — Path D, stage from the files, rigor already set
+### Case 3: Existing Work — Path D, stage from the files, rigor already set
 
 **Fixture:**
-- `project.yaml` has `engine.name: Unity`, `project.goal: sell`,
+- `project.yaml` has `engine.name: Godot`, `project.goal: sell`,
   `modes.rigor: standard` and `modes.automation: collaborative`
-- C# scripts exist under `Assets/Scripts/`; `design/gdd/` holds 3 system GDDs;
+- GDScript files exist under `src/`; `design/gdd/` holds 3 system GDDs;
   no `design/gdd/game-concept.md`, no `docs/architecture/`
 - The user picks `D) Existing work` and `Save them`
 
 **Input:** `/start`
 
 **Expected behavior:**
-1. Phase 1 resolves the code root as `Assets/` and finds source files there (it
-   does not scan `src/` and conclude there is no code)
-2. Phase 3 D shares what it found (source files, 3 GDDs, engine Unity) and names
+1. Phase 1 resolves the code root as `src/` and finds source files there
+2. Phase 3 D shares what it found (source files, 3 GDDs, engine Godot) and names
    `/project-stage-detect` as the immediate step
 3. Phase 4's card shows stage `Systems Design` (GDDs, no ADRs), and rigor
    `standard` and goal `sell` as already set
@@ -167,7 +164,7 @@ Fixture defaults.
    `/architecture-review`, `/gate-check`
 
 **Assertions:**
-- [ ] Source files are found under `Assets/`, not reported as absent
+- [ ] Source files are found under `src/`, not reported as absent
 - [ ] Stage `Systems Design` is written to both `project.yaml` and `production/stage.txt`, after the yes
 - [ ] No rigor or automation question is asked, and neither key is rewritten
 - [ ] With `project.goal` already set, the card keeps `sell` without a guess, and `config-set.sh project.goal` does not run
@@ -176,36 +173,7 @@ Fixture defaults.
 
 ---
 
-### Case 4: Clone Still Wired to the Template Repo — remote note, never run
-
-**Fixture:**
-- Fresh project as in Case 1
-- `.git/config` has `[remote "origin"]` with url
-  `https://github.com/Donchitos/Claude-Code-Game-Studios.git`
-- The user picks `B) An idea, or none yet` with the hint "a small weekend puzzler", then `Save them`
-
-**Input:** `/start`
-
-**Expected behavior:**
-1. `origin_url` matches the template repo case-insensitively
-2. Path B names `/brainstorm a small weekend puzzler` as the immediate step
-3. The card infers rigor `minimal` from "weekend" and "small"
-4. After the Phase 6 path, the skill adds once that `origin` still points at the
-   Claude Code Game Studios template repo, suggests `git remote rename origin template` then
-   `git remote add origin <your repo URL>`, and says to skip `UPGRADING.md`'s own
-   `git remote add template` step since that remote now exists
-5. The commands are suggested only; no git command is run
-
-**Assertions:**
-- [ ] The template-origin note appears exactly once, after the path
-- [ ] Both suggested commands are given as written above
-- [ ] The note says to skip `UPGRADING.md`'s `git remote add template` step after the rename, and why
-- [ ] No git command is executed
-- [ ] The card's rigor is `minimal`, with the user's words as the reason
-
----
-
-### Case 5: Director Gate Check — No gate; start is a utility setup skill
+### Case 4: Director Gate Check — No gate; start is a utility setup skill
 
 **Fixture:**
 - Fresh project and answers as in Case 1
@@ -224,7 +192,7 @@ Fixture defaults.
 
 ---
 
-### Case 6: Path D With Rigor Unset — inferred from the description, not asked
+### Case 5: Path D With Rigor Unset — inferred from the description, not asked
 
 **Fixture:**
 - `project.yaml` has `engine.name: Godot` and no `modes` block
@@ -256,7 +224,7 @@ Fixture defaults.
 
 ---
 
-### Case 7: Existing `modes:` Block — rigor and automation go into it, never a second one
+### Case 6: Existing `modes:` Block — rigor and automation go into it, never a second one
 
 **Fixture:**
 - `project.yaml` has `engine.name: Godot` and an existing block `modes:` with
@@ -282,7 +250,7 @@ Fixture defaults.
 
 ---
 
-### Case 8: Path D at `minimal` With No Brief — names where the brief comes from
+### Case 7: Path D at `minimal` With No Brief — names where the brief comes from
 
 **Fixture:**
 - `project.yaml` has `engine.name: Godot`, `modes.rigor: minimal` and
@@ -312,7 +280,7 @@ Fixture defaults.
 
 ---
 
-### Case 9: Make Me a Game, Typed `/start` — handed over by name, nothing written
+### Case 8: Make Me a Game, Typed `/start` — handed over by name, nothing written
 
 **Fixture:**
 - Fresh project as in Case 1 (no `project.yaml`, runs without the Fixture Defaults block)
@@ -333,11 +301,11 @@ Fixture defaults.
 - [ ] Nothing is written: no `project.yaml`, no `production/stage.txt`
 - [ ] The last line is "Type `/prototype` to begin."
 - [ ] No Skill tool call is made; Verdict is COMPLETE
-- [ ] Variant — `engine.name: Godot` is set (and no concept): the first answer reads `A) Make me a game`, without "(playable in minutes)", and says it is a throwaway Godot prototype with a browser sketch as one option
+- [ ] Variant — `engine.name: Godot` is set (and no concept): the first answer reads `A) Make me a game`, without "(playable in minutes)", and says it is a throwaway Godot prototype
 
 ---
 
-### Case 10: A Game Asked For in Plain Words — straight to `/prototype`
+### Case 9: A Game Asked For in Plain Words — straight to `/prototype`
 
 **Fixture:**
 - Fresh project as in Case 1
@@ -361,7 +329,7 @@ Fixture defaults.
 
 ---
 
-### Case 11: Clear Concept — Build it now with no engine, a sketch not recommended with one
+### Case 10: Clear Concept — Build it now
 
 **Fixture:**
 - Fresh project as in Case 1
@@ -372,7 +340,7 @@ Fixture defaults.
 
 **Expected behavior:**
 1. Path C asks for the concept as plain text, then "How would you like to proceed?"
-2. With no engine set and none named, the options are `Build it now (Recommended)` /
+2. The options are `Build it now (Recommended)` /
    `Formalize it first` / `Jump straight in`
 3. `Build it now` goes on as route A: no card, no save, no automation question
 4. Phase 7 prints only "Type `/prototype` to begin."
@@ -381,10 +349,9 @@ Fixture defaults.
 - [ ] `Build it now (Recommended)` is the first option
 - [ ] Nothing is written after `Build it now`
 - [ ] The last line is "Type `/prototype` to begin."
-- [ ] Variant — `engine.name: Unity` is set (no concept): the options are `Formalize it first` / `Jump straight in` / `Browser sketch first`, the last saying it is not recommended because the game is rebuilt in the engine
-- [ ] Variant — no engine set, but the sentence names one ("a Godot racing game"): the same three options as the Unity variant
+- [ ] Variant — `engine.name: Godot` is set (no concept): the same three options, `Build it now` still first
 
-### Case 12: A Guessed Goal Changed on the Card — saved as the user said
+### Case 11: A Guessed Goal Changed on the Card — saved as the user said
 
 **Fixture:**
 - Fresh project as in Case 1
@@ -410,7 +377,7 @@ Fixture defaults.
 - [ ] The written goal is `sell`, through `config-set.sh`
 - [ ] Variant — `project.goal: jam` is already set and the user changes it on the card to `portfolio`: `config-set.sh project.goal portfolio` runs, since a value changed on the card is saved even when it was already set
 
-### Case 13: Path Shown at `standard` — main path first, the ladder labelled studio mode
+### Case 12: Path Shown at `standard` — main path first, the ladder labelled studio mode
 
 **Fixture:**
 - Fresh project as in Case 1, but `project.yaml` sets `modes.rigor: standard`
@@ -446,7 +413,7 @@ Fixture defaults.
 - [ ] Writes through `set-stage.sh` and `config-set.sh`, never by editing YAML by hand
 - [ ] Prints the existing-work path only in Phase 6, after the rigor is known
 - [ ] Starts the next skill only for a game asked for in plain words (Phase 1, through the Skill tool); every other completed run (not the returning-user skip, which ends at its `/next-step` pointer) ends with "Type `[skill]` to begin." and Verdict COMPLETE
-- [ ] Route A, and C's `Build it now` and `Browser sketch first`, write no setting (`project.goal` included: `/prototype`'s card shows that route's goal) and skip the stage, rigor and goal card
+- [ ] Route A, and C's `Build it now`, write no setting (`project.goal` included: `/prototype`'s card shows that route's goal) and skip the stage, rigor and goal card
 
 ---
 

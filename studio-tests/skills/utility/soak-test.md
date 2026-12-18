@@ -109,27 +109,26 @@ Fixture defaults.
 
 ---
 
-### Case 3: Narrow Focus on Unreal — 4-hour memory soak
+### Case 3: Narrow Focus — 4-hour memory soak
 
 **Fixture:**
-- `project.yaml` has `engine.name: Unreal`
+- `project.yaml` has `engine.name: Godot`
 
 **Input:** `/soak-test 4h memory`
 
 **Expected behavior:**
 1. Checkpoints for `4h`: T+0, T+30, T+60, T+90, T+120, T+180, T+240
-2. Unreal memory items: a memory readout at each checkpoint — `stat memory`,
-   marked NOT SOURCEABLE since `docs/engine-reference/unreal/` does not cover
-   it; record Physical Memory Used and Available (units as displayed)
-3. Alert threshold: Physical Memory Used growth > 20% over the full soak,
-   against this run's T+0 — no absolute MB threshold
+2. Godot memory items as in Case 1 (Static Memory, Object Count, Orphan Nodes),
+   names marked NOT SOURCEABLE; units as displayed
+3. Alert threshold: memory growth > 20% from T+0 after the first 15 minutes —
+   no absolute MB threshold
 4. Balance/fatigue observation items are not generated (focus is `memory`)
 5. Output path `production/qa/soak-test-[date]-4h.md`
 
 **Assertions:**
 - [ ] Checkpoints are exactly T+0, T+30, T+60, T+90, T+120, T+180, T+240
-- [ ] The Unreal threshold is a relative > 20% growth, not an absolute size
-- [ ] `stat memory` is marked NOT SOURCEABLE, a pointer to confirm rather than a verified command
+- [ ] The threshold is a relative > 20% growth, not an absolute size
+- [ ] The memory counter names are marked NOT SOURCEABLE, pointers to confirm rather than verified paths
 - [ ] Balance/fatigue items are omitted for focus `memory`
 - [ ] "May I write" names the `-4h.md` path
 
@@ -138,7 +137,7 @@ Fixture defaults.
 ### Case 4: No Performance Budgets — "not set", never invented
 
 **Fixture:**
-- `project.yaml` has `engine.name: Unity` and no `performance` block
+- `project.yaml` has `engine.name: Godot` and no `performance` block
 - `technical-preferences.md` Performance Budgets are `[TO BE CONFIGURED]`
 
 **Input:** `/soak-test 30m memory`
@@ -148,16 +147,14 @@ Fixture defaults.
 2. Budget notes read `Memory ceiling: not set`, `Target FPS: not set`,
    `Frame budget: not set` — no number is supplied in their place
 3. Checkpoints: T+0, T+10, T+20, T+30
-4. Unity memory items: a memory profiler, marked NOT SOURCEABLE (not covered by
-   `docs/engine-reference/unity/`); record Total Reserved Memory, GC Allocated,
-   Object Count (units as displayed); alert when GC Allocated grows
-   monotonically across 3+ checkpoints
+4. Godot memory items as in Case 1, marked NOT SOURCEABLE; units as displayed;
+   thresholds relative to T+0
 5. Skill asks "May I write" before writing `production/qa/soak-test-[date]-30m.md`
 
 **Assertions:**
 - [ ] Missing budgets are recorded as "not set", not filled with defaults
 - [ ] Checkpoints are exactly T+0, T+10, T+20, T+30
-- [ ] The Unity threshold is the unit-free monotonic-growth check
+- [ ] Memory thresholds are relative to T+0, not an absolute ceiling
 - [ ] "May I write" is asked before the file is written
 
 ---
