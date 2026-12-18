@@ -16,6 +16,9 @@ git submodule add https://github.com/tienedev/godot-ai-toolkit.git toolkit
 bash toolkit/setup/link.sh        # relie .claude/, .mcp.json, copie project.yaml
 ```
 
+`setup/install-tools.sh <version>` installe ce qui manque sur la machine (Godot à la
+version exacte, vérifié par SHA-512 ; node, uv, jq via Homebrew sur macOS).
+
 `setup/link.sh` crée dans le jeu un lien par skill, agent, règle, hook et script du
 toolkit. Le jeu peut ajouter ses propres skills à côté (dossiers réels) ; un fichier du
 jeu portant le même nom qu'un élément du toolkit a la priorité. Les liens sont commités

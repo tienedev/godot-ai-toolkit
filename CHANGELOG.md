@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 — 2026-12-18
+
+- `setup/install-tools.sh` : installe Godot (version exacte, SHA-512 vérifié), node, uv, jq.
+- `godot-bin.sh` choisit la version de Godot du projet (`project.godot`) quand plusieurs sont installées.
+
 ## 0.1.0 — 2026-12-18
 
 Première version, dérivée de Claude Code Game Studios v1.3.0 (MIT).
