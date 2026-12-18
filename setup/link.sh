@@ -37,6 +37,7 @@ MODE=${TOOLKIT_LINK_MODE:-}
 
 DIRS="agents skills rules docs hooks scripts genres engines"
 ROOT_FILES="settings.json statusline.sh"
+ROOT_LINKS="docs/engine-reference"
 COPY_ONCE=".claude/docs/technical-preferences.md project.yaml"
 MANIFEST=".claude/.toolkit-managed"
 MCP_VERSION="0.1.1"   # @coding-solo/godot-mcp, pinned: bump after reading its changelog
@@ -73,6 +74,8 @@ entries() {
     done
   done
   for f in $ROOT_FILES; do [ -e "$TK/.claude/$f" ] && echo ".claude/$f|$TK/.claude/$f"; done
+  # Curated Godot API notes that agents read at docs/engine-reference/.
+  for f in $ROOT_LINKS; do [ -e "$TK/$f" ] && echo "$f|$TK/$f"; done
 }
 
 problems=0; placed=0; own=0; removed=0; copied=0
@@ -101,7 +104,7 @@ fi
 if [ -f "$MANIFEST" ]; then
   while IFS= read -r p; do
     [ -n "$p" ] || continue
-    case "$p" in .claude/*|.mcp.json) ;; *) continue ;; esac
+    case "$p" in .claude/*|.mcp.json|docs/engine-reference) ;; *) continue ;; esac
     is_override "$p" && continue
     if [ -L "$p" ] || [ -e "$p" ]; then rm -rf "$p"; removed=$((removed + 1)); fi
   done < "$MANIFEST"

@@ -141,7 +141,8 @@ case "$ENGINE_LC" in
     # Godot binary found on PATH" even on a correctly configured project.
     # commands.test's program counts only when its file name says godot: a
     # wrapper such as `bash run-tests.sh` is not the editor, and probing it
-    # compared bash's version with engine.version.
+    # compared bash's version with engine.version. godot-bin.sh (the toolkit's
+    # per-machine finder, used by commands.* in games set up by setup.sh) next.
     godot_named() {
       case "$(printf '%s' "${1##*/}" | tr 'A-Z' 'a-z')" in *godot*) printf '%s' "$1" ;; esac
     }
@@ -150,6 +151,7 @@ case "$ENGINE_LC" in
       "$(godot_named "$(yaml_block_value commands test | grep -oE '"[^"]*"' | head -1 | tr -d '"')")" \
       "$(godot_named "$(yaml_block_value commands test | awk '{print $1}')")" \
       "$(yaml_block_value engine path)" \
+      "$(bash "$(dirname "$0")/godot-bin.sh" 2>/dev/null)" \
       "godot"; do
       [ -n "$GCAND" ] || continue
       if command -v "$GCAND" >/dev/null 2>&1 || [ -x "$GCAND" ]; then

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.1 — 2026-12-18
+
+- `setup/link.sh` relie aussi `docs/engine-reference/` dans le jeu : les ~60 agents et
+  skills qui lisent `docs/engine-reference/godot/` (notes Godot 4.5–4.7, après la date de
+  connaissance des modèles) ne trouvaient rien dans un jeu.
+- `project-coherence.sh` trouve l'éditeur via `godot-bin.sh` (les `commands.*` d'un jeu
+  installé par `setup.sh` l'appellent).
+- `VERSION.md` : version installée renseignée (4.7.2, installée par `setup.sh`).
+
 ## 0.3.0 — 2026-12-18
 
 - Windows (Git Bash) en plus de macOS et Linux : installation de Godot, outils via
