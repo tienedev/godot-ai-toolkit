@@ -4,7 +4,7 @@ description: "Closes a finished story: verifies each acceptance criterion, check
 argument-hint: "[story-file-path] [--review full|lean|solo]"
 user-invocable: true
 disable-model-invocation: true
-allowed-tools: Read, Glob, Grep, Write, Edit, AskUserQuestion, Agent, Bash(bash "*/.claude/skills/story-done/../../hooks/yaml-helper.sh" resolve_config *), Bash(bash .claude/scripts/story-facts.sh *), Bash(bash .claude/scripts/story-status.sh*), Bash(bash .claude/scripts/adr-status.sh *), Bash(bash .claude/scripts/md-section.sh *), Bash(bash .claude/scripts/review-receipts.sh check *), Bash(bash .claude/scripts/session-state.sh *), Bash(git status --porcelain*), Bash(git add -- *), Bash(git commit -m *)
+allowed-tools: Read, Glob, Grep, Write, Edit, AskUserQuestion, Agent, Bash(bash "*/.claude/skills/story-done/../../hooks/yaml-helper.sh" resolve_config *), Bash(bash .claude/scripts/story-facts.sh *), Bash(bash .claude/scripts/story-status.sh*), Bash(bash .claude/scripts/adr-status.sh *), Bash(bash .claude/scripts/md-section.sh *), Bash(bash .claude/scripts/review-receipts.sh check *), Bash(bash .claude/scripts/session-state.sh *), Bash(git status --porcelain*), Bash(git add -- *), Bash(git commit -m *), Bash(bash .claude/scripts/ship-pr.sh *)
 model: sonnet
 ---
 
@@ -338,10 +338,15 @@ close.
 6. On close, set this story's Status cell in `production/epics/[epic-slug]/EPIC.md`'s
    Stories table to `Complete`, when the table lists it.
 7. Ask "Commit this story? (`feat: [story title]`)" with `Yes, commit` / `Not now`, in
-   every mode, so each closed story is a point the person can go back to. On a yes, run
+   every mode, so each closed story is a point the person can go back to. When
+   `bash .claude/scripts/ship-pr.sh check` prints `ok`, add the option `Commit on a new
+   branch + pull request` (branch `story/[story file name without .md]`) as
+   `.claude/docs/commit-and-pr.md` describes. On a yes, run
    git add -- [the story's `## Files` paths] [story path] (with any other file this close
    changed), then `git commit -m "feat: [story title] ([TR-ID])"`. Never `git add -A` or
-   `.`: other changes stay out of it. The yes is the instruction a commit needs.
+   `.`: other changes stay out of it. The yes is the instruction a commit needs. On the
+   pull request option, the same add and commit run between `ship-pr.sh branch` and
+   `ship-pr.sh open`, as that file says.
 
 **On "Don't close yet":** change no story file. List what the user flagged. Never
 fix a failing criterion yourself: report it and ask what to do.

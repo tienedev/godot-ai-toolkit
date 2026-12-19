@@ -45,7 +45,9 @@ The first build is the point every later change can go back to. Run `git rev-par
 --is-inside-work-tree` to see whether the project has git. Ask with the question tool: "Commit
 this prototype and tag it `prototype/<name>`, so any later change can be undone back to it?"
 Options: Commit and tag / Not now. With no git, the first option is "Start git here, commit and
-tag".
+tag". When `bash .claude/scripts/ship-pr.sh check` prints `ok`, add "Commit and tag on a new branch
++ pull request" (branch `proto/<name>`), as `.claude/docs/commit-and-pr.md` describes: steps 2-4
+below run between `ship-pr.sh branch` and `ship-pr.sh open`.
 
 On an explicit yes only:
 

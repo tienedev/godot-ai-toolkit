@@ -2422,6 +2422,21 @@ User reads the report before running `--finalize`.
 
 ---
 
+## git.pr_reviewers
+
+**Controls:** Who is asked to review the pull request a skill opens when the person picks
+"Commit on a new branch + pull request" (`/story-done`, `/prototype`, `/cut`)
+**Values:** GitHub logins, comma-separated (`"tienedev"`, `"alice, bob"`)
+**Default:** unset: the pull request is opened with no reviewer
+**Set by:** the user, by hand or via `/project-settings`
+**Read by:** `.claude/scripts/ship-pr.sh open` (from `project.yaml` only: a team setting, not on
+the local whitelist). The procedure is `.claude/docs/commit-and-pr.md`.
+
+> GitHub refuses a review request to the pull request's author, so the logged-in `gh` user is
+> left out of the list and reported as `skipped_author`.
+
+---
+
 ## Complete example `project.yaml`
 
 A full project.yaml with every setting, showing sensible defaults for a solo
@@ -2541,6 +2556,9 @@ features:
 
 updates:
   check: true                # false: no new-release line at session start
+
+git:
+  pr_reviewers: "tienedev"   # GitHub logins asked to review the pull requests skills open
 ```
 
 And a minimal sparse `project.local.yaml` example — a single developer who wants autonomous mode locally:

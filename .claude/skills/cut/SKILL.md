@@ -3,7 +3,7 @@ name: cut
 description: "Proposes cuts and a polish list to finish the game from its brief and what is built; the person picks each cut. A game to sell also gets a release date and a feature freeze. Use when asked what to cut, how to finish or ship it, or for a polish list."
 argument-hint: "[no arguments]"
 user-invocable: true
-allowed-tools: Read, Glob, Grep, AskUserQuestion, Bash(bash "*/.claude/skills/cut/../../hooks/yaml-helper.sh" resolve_config *), Bash(bash .claude/scripts/cut-read.sh*), Bash(bash .claude/scripts/cut-apply.sh *), Bash(bash .claude/scripts/config-set.sh project.goal *), Bash(bash .claude/scripts/with-timeout.sh 900 godot --headless *), Bash(git rev-parse *), Bash(git add design/*), Bash(git commit -m *)
+allowed-tools: Read, Glob, Grep, AskUserQuestion, Bash(bash "*/.claude/skills/cut/../../hooks/yaml-helper.sh" resolve_config *), Bash(bash .claude/scripts/cut-read.sh*), Bash(bash .claude/scripts/cut-apply.sh *), Bash(bash .claude/scripts/config-set.sh project.goal *), Bash(bash .claude/scripts/with-timeout.sh 900 godot --headless *), Bash(git rev-parse *), Bash(git add design/*), Bash(git commit -m *), Bash(bash .claude/scripts/ship-pr.sh *)
 model: sonnet
 ---
 
@@ -124,7 +124,11 @@ Moving an item renumbers the Features after it, so the stories traced to them ar
 nothing was written: fix the arguments and run it again. A cut built item stays in the game until
 it is taken out, an ordinary change: say "say 'take out <item>' to remove it".
 
-Commit when `git rev-parse --is-inside-work-tree` succeeds, the pick being the commit instruction:
+When `bash .claude/scripts/ship-pr.sh check` prints `ok`, ask first with the question tool:
+"Commit on main / Commit on a new branch + pull request" (branch `docs/cut-<date>`), as
+`.claude/docs/commit-and-pr.md` describes; on the second, the add and commit below run between
+`ship-pr.sh branch` and `ship-pr.sh open`. On the first, or with no `ok`,
+commit when `git rev-parse --is-inside-work-tree` succeeds, the pick being the commit instruction:
 `git add <each wrote path, design/ ones first>`, then `git commit -m "docs: cut <items> · dates ·
 polish list (<n> rows)" -m "Brief: design/game-brief.md" -- <the same paths>`. Leave out
 `cut <items> · ` when nothing was cut, and `dates · ` when the Dates line did not change. No git:
