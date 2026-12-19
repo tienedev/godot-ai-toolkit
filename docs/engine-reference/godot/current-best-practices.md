@@ -41,6 +41,25 @@ This supplements (not replaces) the agent's built-in knowledge.
 
 - **Script backtracing**: Detailed call stacks available even in Release builds
 
+## New in 4.8
+
+Source: https://godotengine.org/releases/4.8/ (checked 2026-12-19). Items marked *(summary)* come from a summarised
+read of the release page, not its verbatim text: verify before relying on them.
+
+- **Rendering**: `Trail3D` node; texture mip-level streaming in Forward+ and Mobile
+  (*Rendering > Textures > Streaming > Enabled*). *(summary)* multi-bounce AO,
+  screen-space contact shadows for directional lights, directional lightmap specular.
+- **Physics** *(summary)*: non-allocating query methods on
+  `PhysicsDirectSpaceState3D` (much faster for many raycasts per frame); velocity at a
+  position on `RigidBody3D`. Jolt and multiplayer: not stated in the release page.
+- **GridMap**: viewports can override the GridMap editor axis; `debug_show_octants` /
+  debug octant colour; default octant size 16×16×16.
+- **Editor**: games run embedded in the editor by default in *new* projects;
+  experimental symbol renaming; doc-comment admonitions `[note]`, `[warning]`,
+  `[tip]`, `[important]`.
+- **macOS**: the editor ships as separate Apple silicon (`macos.arm64`) and Intel
+  (`macos.x86_64`) downloads; there is no `macos.universal` zip for 4.8 (https://github.com/godotengine/godot/releases/tag/4.8-stable).
+
 ## GDScript (4.7)
 
 - **An override of a typed method inherits its return type**, so it needs an

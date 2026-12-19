@@ -2,7 +2,7 @@
 # game-setup.sh — everything a fresh clone of a game repo needs, on macOS,
 # Linux and Windows (Git Bash). Idempotent: run it again after a pull or a
 # toolkit update. Called by the game's own setup.sh, which sets:
-#   GODOT_FULL       Godot version to install and require, e.g. 4.7.2
+#   GODOT_FULL       Godot version to install and require, e.g. 4.8
 #   GDUNIT_VERSION   gdUnit4 tag for addons/gdUnit4, e.g. v6.2.3 (optional)
 #
 # Usage (from the game repo root): bash toolkit/setup/game-setup.sh [--no-install] [--doctor]

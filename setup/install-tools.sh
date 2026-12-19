@@ -2,7 +2,7 @@
 # install-tools.sh — installs what a game repo needs, on macOS, Linux and
 # Windows (Git Bash, which Claude Code on Windows already requires).
 #
-# Usage: bash toolkit/setup/install-tools.sh <godot-version>     e.g. 4.7.2
+# Usage: bash toolkit/setup/install-tools.sh <godot-version>     e.g. 4.8 or 4.7.2
 #
 # Installs only what is missing:
 #   Godot <version>   the official build from github.com/godotengine/godot,
@@ -53,6 +53,7 @@ godot_ok() {
 install_godot() {
   local asset url sum tmp dest
   case "$OS-$ARCH" in
+    # Up to 4.7 one universal build; from 4.8 one per CPU (picked below).
     mac-*) asset="Godot_v${VERSION}-stable_macos.universal.zip" ;;
     linux-x86_64) asset="Godot_v${VERSION}-stable_linux.x86_64.zip" ;;
     linux-aarch64|linux-arm64) asset="Godot_v${VERSION}-stable_linux.arm64.zip" ;;
@@ -62,11 +63,15 @@ install_godot() {
   esac
   url="https://github.com/godotengine/godot/releases/download/${VERSION}-stable"
   tmp=$(mktemp -d)
+  curl -fsSL --retry 5 --retry-all-errors -o "$tmp/SHA512-SUMS.txt" "$url/SHA512-SUMS.txt" \
+    || { say "✗ Godot $VERSION introuvable : $url/SHA512-SUMS.txt (version ou réseau ?)"; rm -rf "$tmp"; return 1; }
+  if [ $OS = mac ] && ! grep -q " $asset\$" "$tmp/SHA512-SUMS.txt"; then
+    case $ARCH in arm64|aarch64) asset="Godot_v${VERSION}-stable_macos.arm64.zip" ;;
+      *) asset="Godot_v${VERSION}-stable_macos.x86_64.zip" ;; esac
+  fi
   say "… téléchargement de Godot $VERSION ($asset)"
   curl -fsSL --retry 5 --retry-all-errors -o "$tmp/$asset" "$url/$asset" \
     || { say "✗ téléchargement impossible : $url/$asset (réseau ?)"; rm -rf "$tmp"; return 1; }
-  curl -fsSL --retry 5 --retry-all-errors -o "$tmp/SHA512-SUMS.txt" "$url/SHA512-SUMS.txt" \
-    || { say "✗ sommes SHA-512 introuvables"; rm -rf "$tmp"; return 1; }
   sum=$(grep " $asset\$" "$tmp/SHA512-SUMS.txt" | awk '{print $1}')
   [ -n "$sum" ] && [ "$(sha512 "$tmp/$asset")" = "$sum" ] \
     || { say "✗ Godot : la somme SHA-512 ne correspond pas, fichier rejeté"; rm -rf "$tmp"; return 1; }
@@ -74,7 +79,7 @@ install_godot() {
   case $OS in
     mac)
       dest="$HOME/Applications/Godot_${VERSION}.app"
-      mkdir -p "$HOME/Applications"; rm -rf "$dest"; mv "$tmp/x/Godot.app" "$dest"
+      mkdir -p "$HOME/Applications"; rm -rf "$dest"; mv "$tmp"/x/*.app "$dest"
       xattr -dr com.apple.quarantine "$dest" 2>/dev/null ;;
     linux)
       dest="$HOME/.local/share/godot/$VERSION"

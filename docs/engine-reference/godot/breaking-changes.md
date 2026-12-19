@@ -1,8 +1,31 @@
 # Godot — Breaking Changes
 
-Last verified: 2026-10-17 (4.6 → 4.7 and the section dates); 2026-02-12 (older sections)
+Last verified: 2026-12-19 (4.7 → 4.8); 2026-10-17 (4.6 → 4.7 and the section dates); 2026-02-12 (older sections)
 
 Changes between Godot versions, focused on post-LLM-cutoff changes (4.4+).
+
+## 4.7 → 4.8 (Dec 2026 — POST-CUTOFF, HIGH RISK)
+
+From the official migration guide (https://docs.godotengine.org/en/latest/tutorials/migrating/upgrading_to_godot_4.8.html, `latest` branch, checked 2026-12-19).
+**GDScript breaks** marks what stops existing GDScript from working.
+
+| Subsystem | Change | Details |
+|-----------|--------|---------|
+| GDScript | A script can no longer extend its own inner classes | Inheriting by path (`extends "res://..."`) still works. **GDScript breaks** |
+| Core | `ClassDB.can_instantiate()` ignores global script class names | Use `ProjectSettings.get_global_class_list()` for `class_name` scripts |
+| 3D | Undocumented `Node3D._enter_world()` / `_exit_world()` removed | Use `NOTIFICATION_ENTER_WORLD` / `NOTIFICATION_EXIT_WORLD`. **GDScript breaks** if used |
+| Image | `Image.compress()` / `compress_from_channels()`: `astc_format` → `profile` | **GDScript breaks** for callers passing it |
+| Editor | `ScriptEditor` now inherits `EditorDock` (was `PanelContainer`) | **GDScript breaks** for plugins relying on the old base |
+| Editor | `EditorInterface.get_editor_main_screen()` deprecated | No longer returns a real main screen; main screens are docks (`add_dock()`, https://godotengine.org/releases/4.8/) |
+| Animation | `AnimationNodeBlendSpace2D.triangles` removed | **GDScript breaks** if used |
+| Display | `DisplayServer.orientation_changed(orientation)` | Parameter typed `DisplayServer.SensorOrientation` (was `int`) |
+| Rendering | Depth buffer resolved after the transparent pass only when `access_resolved_depth` is true | Behaviour change for shaders reading resolved depth |
+| Input | Built-in fullscreen toggle: Alt+Enter (Ctrl+Cmd+F on macOS), action `ui_toggle_fullscreen` | Disable with `display/window/size/enable_toggle_fullscreen_shortcut` |
+| Input | Gyro auto-calibration on by default | `Input.set_joy_motion_sensors_auto_calibration_enabled(id, false)` |
+| GDExtension | Classes can no longer shadow superclass members | Error "Object 'X' already has member 'Y'" |
+| Defaults (new projects only) | `gui/common/auto_focus_strategy` = Balloon; `input_devices/joypads/ignore_joypad_on_unfocused_application` on; `rendering/lights_and_shadows/multi_bounce_occlusion/enabled` on | Existing projects keep their values |
+| Optional parameters | `DisplayServer.get_display_cutouts/get_display_safe_area(screen)`, `Image.generate_mipmaps(preserve_alpha_test_coverage, alpha_test_threshold)`, `RenderingDevice.texture_create_shared_from_slice(layers)`, `Skeleton3D.reset_bone_pose(s)(reset_bone_skin_scale)` | Source-compatible |
+| C# / .NET | Minimum .NET 10.0, Visual Studio 2026 | Not relevant to GDScript-only projects |
 
 ## 4.6 → 4.7 (Jun 2026 — POST-CUTOFF, HIGH RISK)
 
@@ -116,3 +139,4 @@ change behaviour or defaults. The guide lists no deprecations.
 - Changelog: https://github.com/godotengine/godot/blob/master/CHANGELOG.md
 - Release notes: https://godotengine.org/releases/4.7/ (4.6: https://godotengine.org/releases/4.6/)
 - Releases and dates: https://github.com/godotengine/godot/releases
+- 4.8: migration guide https://docs.godotengine.org/en/latest/tutorials/migrating/upgrading_to_godot_4.8.html (checked 2026-12-19); release notes https://godotengine.org/releases/4.8/; release https://github.com/godotengine/godot/releases/tag/4.8-stable

@@ -1,6 +1,6 @@
 ---
 name: setup-engine
-description: "Sets up and pins the Godot version (default 4.7), the language (GDScript, C#, GDExtension) and the engine reference. Use to configure or upgrade Godot."
+description: "Sets up and pins the Godot version (default 4.8), the language (GDScript, C#, GDExtension) and the engine reference. Use to configure or upgrade Godot."
 argument-hint: "godot [version] | refresh | upgrade [old-version] [new-version] | no args for guided setup"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, WebSearch, WebFetch, Agent, AskUserQuestion, Bash(bash "*/.claude/skills/setup-engine/../../hooks/yaml-helper.sh" resolve_config *), Bash(godot --version), Bash(godot --headless --path . --import), Bash(command -v godot), Bash(uname -s), Bash(bash .claude/scripts/project-coherence.sh*)
@@ -31,10 +31,10 @@ to wait. A skipped or dismissed question is not an answer: ask again in plain te
 
 Modes:
 
-The engine is always Godot. The default version is **4.7**.
+The engine is always Godot. The default version is **4.8**.
 
-- **Full spec**: `/setup-engine godot 4.7` — version provided
-- **Engine only**: `/setup-engine godot` — version 4.7 unless Section 3 finds a
+- **Full spec**: `/setup-engine godot 4.8` — version provided
+- **Engine only**: `/setup-engine godot` — version 4.8 unless Section 3 finds a
   reason to propose another
 - **No args**: `/setup-engine` — guided mode (Section 2): an existing Godot
   project keeps its pinned version

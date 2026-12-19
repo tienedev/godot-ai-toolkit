@@ -23,7 +23,7 @@ shape that Sections 5 and 5.5 need.
   `config/features` line (`PackedStringArray("4.7", ...)`) for the major.minor it
   was saved with. Say what you found and carry on with that version.
 
-Otherwise the version is 4.7 (Section 3 checks it against what is installed).
+Otherwise the version is 4.8 (Section 3 checks it against what is installed).
 
 ### Check for existing game concept
 Read the design artifact for the resolved tier (see **Tier awareness** above), by

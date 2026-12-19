@@ -6,8 +6,8 @@
 ## 3. Look Up Current Version
 
 - If a version was provided (argument, `engine.version`, or `project.godot`), use it
-- Otherwise use **4.7**, the toolkit's pinned version. If a web search shows a
-  newer stable Godot, say so in one line and ask: "Pin 4.7 (the toolkit default)
+- Otherwise use **4.8**, the toolkit's pinned version. If a web search shows a
+  newer stable Godot, say so in one line and ask: "Pin 4.8 (the toolkit default)
   or [newer]?"
 
 ### Check the chosen version against what is actually installed

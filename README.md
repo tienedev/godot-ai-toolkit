@@ -14,7 +14,7 @@ avec deux fichiers à sa racine, copiés depuis `setup/template/` :
 
 - `setup.sh` : le seul point d'entrée, identique sur macOS, Linux et Windows (Git Bash,
   déjà requis par Claude Code sous Windows) : `bash setup.sh`.
-- `.toolkit.env` : les versions du jeu (`GODOT_FULL=4.7.2`, `GDUNIT_VERSION=v6.2.3`).
+- `.toolkit.env` : les versions du jeu (`GODOT_FULL=4.8`, `GDUNIT_VERSION=v6.2.3`).
 
 ```bash
 git submodule add https://github.com/tienedev/godot-ai-toolkit.git toolkit

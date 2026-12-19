@@ -9,6 +9,17 @@ renames and removals from it
 If an agent suggests any API in the "Deprecated" column, it MUST be replaced
 with the "Use Instead" column.
 
+## 4.8 (Dec 2026)
+
+Source: https://docs.godotengine.org/en/latest/tutorials/migrating/upgrading_to_godot_4.8.html and https://godotengine.org/releases/4.8/, checked 2026-12-19.
+
+| Don't use | Use instead | Since |
+|-----------|-------------|-------|
+| `EditorInterface.get_editor_main_screen()` | main screens are docks: `EditorPlugin.add_dock()` | 4.8 |
+| `SpinBox.prefix` / `suffix` | the SpinBox Format property (Plural Format for localization) | 4.8 |
+| `Node3D._enter_world()` / `_exit_world()` (removed) | `NOTIFICATION_ENTER_WORLD` / `NOTIFICATION_EXIT_WORLD` | 4.8 |
+| `Image.compress(..., astc_format)` | `Image.compress(..., profile)` | 4.8 |
+
 ## Nodes & Classes
 
 | Deprecated | Use Instead | Since | Notes |

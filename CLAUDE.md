@@ -6,7 +6,7 @@ Forked from Claude Code Game Studios v1.3.0 (MIT) and cut down to Godot only.
 
 ## Technology Stack
 
-- **Engine**: Godot 4 (pinned by `/setup-engine`, default 4.7)
+- **Engine**: Godot 4 (pinned by `/setup-engine`, default 4.8)
 - **Language**: GDScript first; C# and GDExtension supported
 - **Tests**: gdUnit4 (`tests/`)
 - **Run and look**: the `godot` MCP server (`.mcp.json`, generated per machine by `setup/link.sh`: run the project, read its

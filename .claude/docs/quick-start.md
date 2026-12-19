@@ -12,7 +12,7 @@ Flow State, Bartle Player Types).
 
 ## The Default Path: Rigor Minimal
 
-1. `/setup-engine godot` -- pins the Godot version (default 4.7), the language and the
+1. `/setup-engine godot` -- pins the Godot version (default 4.8), the language and the
    test framework (gdUnit4)
 2. `/prototype` (or just say "make me a game") -- a few quick questions, then the
    one-page `design/game-brief.md` and a throwaway Godot prototype in
@@ -257,7 +257,7 @@ If you already know what you need, jump directly to the relevant path:
 If you already have a game concept:
 
 1. **Set up the engine** — Run `/setup-engine godot [version]`
-   (e.g., `/setup-engine godot 4.7`) — also creates technical preferences
+   (e.g., `/setup-engine godot 4.8`) — also creates technical preferences
 2. **Write the Game Pillars** — delegate to `creative-director`
 3. **Decompose into systems** — Run `/map-systems` to enumerate systems and dependencies
 4. **Design each system** — Run `/design-system [system-name]` for GDDs in dependency order

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 — 2026-12-19
+
+- Godot **4.8** par défaut (`setup/template/.toolkit.env`, `/setup-engine`, fixture).
+- `setup/install-tools.sh` : Godot 4.8 ne publie plus de build macOS universel ; l'installeur
+  prend le build Apple silicon ou Intel quand le universel n'existe pas.
+- `docs/engine-reference/godot/` : section 4.7 → 4.8 (ruptures, API dépréciées,
+  nouveautés), sourcée sur le guide de migration et les notes de version officiels.
+
 ## 0.3.1 — 2026-12-18
 
 - `setup/link.sh` relie aussi `docs/engine-reference/` dans le jeu : les ~60 agents et
