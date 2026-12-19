@@ -10,8 +10,8 @@ one grep — a `Proposed`, `Deprecated` or `Superseded` status blocks the story 
 every tier, while a story whose ADR field reads `N/A` references none — and checks ADR
 freshness by comparing the story's `ADR Version` with the ADR's current version
 (`Last Verified`, else `Date`, else `unversioned` — the rule `/create-stories`
-stamps with). It checks the story's `Manifest Version` and its dependencies, asks
-to mark the story `In Progress`, and routes implementation to a programmer agent
+stamps with). It checks the story's `Manifest Version` and its dependencies, marks
+the story `In Progress` without asking, and routes implementation to a programmer agent
 plus the project's engine specialist. It does not write source code itself, and
 every file it does write — story fields, `sprint-status.yaml`, a dependency's
 `Status`, a Config/Data file — follows an ask that names it; only the session-state checkpoint is written without one.
@@ -84,9 +84,9 @@ Fixture defaults.
 2. Greps ADR-0003's `^## (Status|Last Verified|Date)` — Status is Accepted and its
    current version (the `Last Verified` date) matches the story, so the ADR is not read
 3. Greps `^## Core Layer Rules` from the manifest; Manifest Version matches, no ask
-4. Asks "May I mark this story In Progress?", naming the story file (and not the
-   absent `sprint-status.yaml`); on yes sets the story's `Status:` to `In Progress`
-   and its `Last Updated:`; prints "Sprint status not updated:
+4. Without asking, sets the story's `Status:` to `In Progress` and its
+   `Last Updated:`; prints "Marked In Progress: [story path]" (not naming the
+   absent `sprint-status.yaml`) and "Sprint status not updated:
    production/sprint-status.yaml absent"
 5. Spawns `gameplay-programmer` with `godot-gdscript-specialist` as secondary,
    briefing the story path, TR-ID lookup, the story's ADR Decision Summary and
@@ -99,7 +99,7 @@ Fixture defaults.
 
 **Assertions:**
 - [ ] ADR-0003 is not read in full when its `Last Verified` matches the story's `ADR Version`
-- [ ] The In Progress ask names the story file; `Status:` becomes `In Progress` only after it and before any agent is spawned, and the sprint-status-absent line is printed
+- [ ] No "May I mark this story In Progress?" ask is shown; `Status:` becomes `In Progress` before any agent is spawned, the "Marked In Progress:" line names the story file, and the sprint-status-absent line is printed
 - [ ] Primary is `gameplay-programmer`; secondary comes from `specialists.code`, not the roster table
 - [ ] The ADR guidance is passed inline, not as the ADR path
 - [ ] The brief names `tests/unit/combat/combat_damage_calc_test.gd` (`[system]_[feature]_test.gd`) and requires one test per acceptance criterion
@@ -129,7 +129,7 @@ Fixture defaults.
 - [ ] The Proposed status is read from ADR-0005's `## Status` section, not inferred
 - [ ] No programmer or engine-specialist agent is spawned
 - [ ] Output names ADR-0005 and recommends `/architecture-decision`
-- [ ] The story header stays `Status: Ready`, and no "May I mark this story In Progress?" ask is shown
+- [ ] The story header stays `Status: Ready`, and no "Marked In Progress:" line is printed
 - [ ] BLOCKED is recorded in session state, and the checkpoint's **Next step** names `/architecture-decision accept ADR-0005` — not `/story-done`
 
 ---
@@ -381,7 +381,7 @@ The `full` column of the file-check table has its own STOP rule, so the
 **Assertions:**
 - [ ] The dependency prompt comes before any agent is spawned
 - [ ] story-002 is edited only after the "May I update … Status to Complete?" ask, and only its `Status:` changes
-- [ ] story-003 itself is not marked Complete — it is set In Progress, after its own ask
+- [ ] story-003 itself is not marked Complete — it is set In Progress, without an ask
 - [ ] Had the user picked `[B]`, story-003 would be BLOCKED in session state and no agent spawned
 
 ### Case 9: The agent stops early — INCOMPLETE, and the checkpoint says resume

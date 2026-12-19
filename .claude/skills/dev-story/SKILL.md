@@ -22,8 +22,8 @@ Implements one story: checks it can start, marks it In Progress, hands the code 
 the right programmer agent with a brief built from the story, then checks the
 result parses and looks right, and hands off.
 
-**Writes** (each after an ask that names it): the story's `Status`, `Last Updated`
-and `## Files`, and its `production/sprint-status.yaml` entry. The programmer agents
+**Writes without an ask** (typing `/dev-story` is the consent): the story's `Status`,
+`Last Updated` and `## Files`, and its `production/sprint-status.yaml` entry. The programmer agents
 write the code and tests under the code root and test root
 (`.claude/docs/code-root-resolution.md`). The session checkpoint and the evidence
 stamp are written without an ask.
@@ -39,7 +39,7 @@ Checklist (copy it and tick as you go):
 ```
 - [ ] Phase 1: story found, tier resolved
 - [ ] Phase 2: prerequisites checked (ADR, manifest, dependencies)
-- [ ] Phase 3: story marked In Progress (one ask)
+- [ ] Phase 3: story marked In Progress (no ask)
 - [ ] Phase 4: programmer and engine specialist chosen
 - [ ] Phase 5: work handed out with a full brief
 - [ ] Phase 6: finished? parse check, run and look, one Run result line
@@ -111,11 +111,11 @@ Any stop above: no agent runs. Go to Phase 7 and write the BLOCKED checkpoint.
 
 ## Phase 3: Mark it In Progress
 
-Before any agent, ask once: "May I mark this story In Progress? This sets `Status`
-and `Last Updated` in [story path] and its entry in `production/sprint-status.yaml`,
-and at the end lists the files changed under its `## Files`." Leave the sprint file
-out of the question when it does not exist. Put what you will do next before the
-question: the question is the last thing in the reply. On yes:
+Before any agent, mark it **without asking**, in every automation mode: the person
+typed `/dev-story` on this story, and that is the consent to start it. Never ask
+"May I mark this story In Progress?". Say it in one line instead:
+`Marked In Progress: [story path][, production/sprint-status.yaml]` (the sprint file
+only when it exists), and at the end the changed files go under its `## Files`.
 
 - `bash .claude/scripts/md-section.sh set-field <story> Status "In Progress"`, then
   `set-field <story> "Last Updated" <YYYY-MM-DD> --after Status`. At `minimal` the
@@ -124,8 +124,8 @@ question: the question is the last thing in the reply. On yes:
   the top-level `updated` today. No file: say `Sprint status not updated:
   production/sprint-status.yaml absent`.
 
-Declined: change neither, print `Story not marked In Progress — declined` in the
-summary, and go on.
+This covers only the story being started. A dependency's `Status`, a version
+refresh and a Config/Data file still ask, as their sections say.
 
 ## Phase 4: Who implements it
 
@@ -289,11 +289,10 @@ or UI story with no retained image, add: "A retained screenshot under
 Visual/Feel, the sign-off in `production/qa/evidence/[story-slug]-evidence.md`).
 
 **`## Files`.** Replace the section's body with the list of changed code and test
-files, one per line, as the Phase 3 ask said:
+files, one per line, as the Phase 3 line said:
 `bash .claude/scripts/md-section.sh replace <story> "Files"` with the list on stdin.
 A story with no such section: add `## Files` and the list at its end, with a file
-edit, never a shell command (a shell write skips the project's write checks). Skip
-this when the Phase 3 ask was declined.
+edit, never a shell command (a shell write skips the project's write checks).
 
 **The checkpoint**, on every outcome. Pipe the block to
 `bash .claude/scripts/session-state.sh checkpoint`, which replaces the old one:
