@@ -1281,8 +1281,10 @@ Coordinates release-manager, QA, and DevOps through:
 
 ### Step 7.3: Ship
 
-The `validate-push` hook will warn you when pushing to `main` or a `release/*` branch.
-This is intentional -- release pushes should be deliberate:
+The `validate-push` hook will warn you when pushing to `main` or a `release/*` branch,
+and blocks a force push or a delete aimed at one (a force push to any other branch,
+such as a rebased feature branch, passes). This is intentional -- release pushes
+should be deliberate:
 
 ```bash
 git tag v1.0.0
@@ -1415,7 +1417,7 @@ The system has 15 hooks that run automatically:
 | `pre-compact.sh` | Before compaction | Logs the compaction (its output does not reach Claude) |
 | `notify.sh` | Permission prompt, or idle about a minute | Shows Windows toast notification via PowerShell |
 | `validate-commit.sh` | Before commit | Checks design doc sections, valid JSON, hardcoded values, TODO format |
-| `validate-push.sh` | Before push, tag, merge or deploy | Warns on pushes to main, master or release/*, and on `git tag`, `git merge`, `gh release`, `butler push` and `steamcmd +run_app_build` |
+| `validate-push.sh` | Before push, tag, merge or deploy | Warns on pushes to main, master or release/*, blocks a force push or delete aimed at one, and warns on `git tag`, `git merge`, `gh release`, `butler push` and `steamcmd +run_app_build` |
 | `validate-read.sh` | Before a file read | Refuses a whole-file read of a design doc over 40 KB and answers with its headings |
 | `validate-write.sh` | Before a file write | Warns when a write would break a rule the skills state (never blocks) |
 | `validate-registry.sh` | Before an entity or TR-ID registry write | Warns when an entry would be deleted or renumbered, or a status is not in the header's list |

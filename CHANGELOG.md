@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.1 — 2026-12-19
+
+- Force push : les règles `deny` de `.claude/settings.json` refusaient tout force push,
+  y compris sur une branche de travail (impossible de pousser une branche rebasée avant
+  sa PR). Elles sont retirées ; `validate-push.sh` bloque maintenant (exit 2) un push qui
+  réécrirait ou supprimerait `main`, `master` ou `release/*` (`--force`,
+  `--force-with-lease`, `-f`, `+refspec`, `--delete`, `:branche`, `--mirror`, `--all`
+  avec force). Le force push sur toute autre branche passe.
+
 ## 0.4.0 — 2026-12-19
 
 - Godot **4.8** par défaut (`setup/template/.toolkit.env`, `/setup-engine`, fixture).

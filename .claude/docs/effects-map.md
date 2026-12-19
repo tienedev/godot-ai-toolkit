@@ -1903,7 +1903,7 @@ Users override per-project as needed via `/project-settings commands.<field>=<va
 |-------|------------------------|
 | **smoke-check** | Runs `commands.test`, or the engine's default when it is unset. Critical path for QA hand-off. |
 | **launch-checklist** | Emits a checklist **item** asking whether the build produces a valid artifact. It does **not** run `commands.build`; the verification is a human step. |
-| **validate-push.sh** | Does **not** read `commands.*`. It warns on pushes to protected branches (`main`/`master`/`release/*`) and runs no build or smoke command — the block path in it is commented out, so it never fails a push. |
+| **validate-push.sh** | Does **not** read `commands.*`. It warns on pushes to protected branches (`main`/`master`/`release/*`) and runs no build or smoke command. It fails a push (exit 2) only when the push would force-push to or delete a protected branch; an ordinary push to one is never failed. |
 | **dev-story** | Phase 6 step 2 is the parse check: `.claude/scripts/godot-parse-check.gd`. Phase 6 step 4 runs `commands.run` — the windowed game launch — to observe the feature and retain a screenshot (`.claude/docs/run-and-observe.md`). |
 | **regression-suite** | Maps coverage by **globbing test filenames**. It does **not** invoke `commands.test`, so coverage here means "a test file exists", never "a test passed". |
 

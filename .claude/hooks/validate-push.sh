@@ -241,6 +241,58 @@ fi
 CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
 MATCHED_BRANCH=""
 
+# Force pushes are allowed on any other branch (a rebased feature branch), but
+# a push that rewrites or deletes a protected branch is blocked: --force,
+# --force-with-lease, -f in a flag cluster, a +refspec, --delete, a :branch
+# refspec, or --mirror. --all/--branches/--mirror push main too. With no
+# refspec the destination is the current branch. Prints the protected branch
+# the push would rewrite, or nothing.
+protected_rewrite() {
+    printf '%s\n' "$1" | LC_ALL=C awk -v cur="$2" '
+        function prot(b) { sub(/^refs\/heads\//, "", b); return (b == "main" || b == "master" || b ~ /^release\/./) ? b : "" }
+        {
+            n = split($0, t, /[ \t]+/); seen = 0; force = 0; del = 0; all = 0; pos = 0; skip = 0
+            for (i = 1; i <= n; i++) {
+                w = t[i]; if (w == "") continue
+                if (!seen) { if (w == "push") seen = 1; continue }
+                if (skip) { skip = 0; continue }
+                if (w ~ /^--force($|-with-lease)/) { force = 1; continue }
+                if (w == "--delete") { del = 1; continue }
+                if (w == "--mirror") { force = 1; all = 1; continue }
+                if (w == "--all" || w == "--branches") { all = 1; continue }
+                if (w ~ /^--(repo|receive-pack|exec|push-option|signed)$/) { skip = 1; continue }
+                if (w ~ /^--/) continue
+                if (w ~ /^-[A-Za-z0-9]+$/) {
+                    if (w ~ /f/) force = 1
+                    if (w ~ /d/) del = 1
+                    if (w ~ /o$/) skip = 1
+                    continue
+                }
+                if (++pos == 1) continue
+                spec[pos] = w
+            }
+            if (!seen) next
+            if (all && (force || del)) { print "main"; exit }
+            if (pos < 2) { if ((force || del) && prot(cur) != "") { print prot(cur); exit } ; next }
+            for (k = 2; k <= pos; k++) {
+                r = spec[k]; plus = sub(/^\+/, "", r)
+                c = index(r, ":"); src = (c ? substr(r, 1, c - 1) : r); dst = (c ? substr(r, c + 1) : r)
+                if (dst == "HEAD") dst = cur
+                b = prot(dst)
+                if (b != "" && (force || plus || del || (c && src == ""))) { print b; exit }
+            }
+        }'
+}
+
+PUSH_CMD=$(printf '%s\n' "$COMMAND" | sed -E "s/\"([^\" \t;&|()\`']*)\"/\\1/g; s/'([^' \t;&|()\`\"]*)'/\\1/g")
+PUSH_CMD=$(mask_quoted "$PUSH_CMD" 2>/dev/null) || PUSH_CMD="$ACT_CMD"
+REWRITE=$(git_segment push "$PUSH_CMD" \
+  | while IFS= read -r seg; do protected_rewrite "$seg" "$CURRENT_BRANCH"; done | head -1)
+if [ -n "$REWRITE" ]; then
+    echo "BLOCKED: this push would force-push to or delete the protected branch '$REWRITE'. Force pushes are allowed on other branches only. Push a branch and open a pull request, or let the user run it themselves (! git push ...)." >&2
+    exit 2
+fi
+
 # Check if pushing to a protected branch: main, master, or any release/*
 # branch (the trunk model's only other protected line -- no GitFlow develop).
 for branch in main master; do
