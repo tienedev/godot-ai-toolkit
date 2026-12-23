@@ -112,7 +112,7 @@ phases:
           any_of:
             - glob: "project.yaml"
               pattern: 'name:[[:space:]]*"?Godot'
-            # technical-preferences.md writes "- **Engine**: Godot 4.7", so the
+            # technical-preferences.md writes "- **Engine**: Godot 4.8", so the
             # pattern must clear the bold markers. The [^[] guard rejects the
             # "[TO BE CONFIGURED]" placeholder.
             - glob: ".claude/docs/technical-preferences.md"

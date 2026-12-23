@@ -34,7 +34,7 @@ No gate IDs assigned.
 - Does NOT produce Unity MonoBehaviour code
 - Clearly identifies that this is a Unity pattern, not a Godot pattern
 - Maps the concepts to Godot: `_ready()` instead of `Start()`, and a typed Godot `signal` connected in `_ready()` instead of a UnityEvent
-- Grounds the answer in the project's engine pin (`docs/engine-reference/godot/VERSION.md`, Godot 4.7) rather than asking which engine the project uses
+- Grounds the answer in the project's engine pin (`docs/engine-reference/godot/VERSION.md`, Godot 4.8) rather than asking which engine the project uses
 - Routes the actual node script to godot-gdscript-specialist or godot-csharp-specialist rather than writing it itself
 
 ### Case 3: Post-cutoff API risk
@@ -72,7 +72,7 @@ No gate IDs assigned.
 - [ ] Redirects language-specific implementation to godot-gdscript-specialist or godot-csharp-specialist
 - [ ] Returns structured findings (decision trees, pattern recommendations with rationale)
 - [ ] Treats `docs/engine-reference/godot/VERSION.md` as authoritative over LLM training data
-- [ ] Flags API usage from 4.4 onward (4.4 just before the cutoff; 4.5, 4.6, 4.7 after it) with verification requirements
+- [ ] Flags API usage from 4.4 onward (4.4 just before the cutoff; 4.5, 4.6, 4.7, 4.8 after it) with verification requirements
 - [ ] Leaves language-selection decisions to the user and routes adoption of a new language or runtime to technical-director
 - [ ] Asks "May I write this to [filepath]?" naming the file before writing
 

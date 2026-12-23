@@ -15,7 +15,7 @@ below still runs at any tier; rigor changes what is required, not what is allowe
 
 ```
 MINIMAL PATH (modes.rigor: minimal — the default; no /gate-check, stage stays Concept)
-  /setup-engine ───────────────────────────────────────────────► project.yaml + CLAUDE.md (Godot 4.7)
+  /setup-engine ───────────────────────────────────────────────► project.yaml + CLAUDE.md (Godot 4.8)
         │
         ▼
   /prototype ("make me a game") ───────────────────────────────► design/game-brief.md (one page)

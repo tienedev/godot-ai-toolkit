@@ -20,7 +20,7 @@ shape that Sections 5 and 5.5 need.
   on with it, as if `/setup-engine godot <that version>` had been typed. Moving to
   another version is `/setup-engine upgrade`.
 - **No version set, but a `project.godot` is on disk:** read the
-  `config/features` line (`PackedStringArray("4.7", ...)`) for the major.minor it
+  `config/features` line (`PackedStringArray("4.8", ...)`) for the major.minor it
   was saved with. Say what you found and carry on with that version.
 
 Otherwise the version is 4.8 (Section 3 checks it against what is installed).
