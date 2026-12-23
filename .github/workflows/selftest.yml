@@ -61,7 +61,8 @@ jobs:
         run: |
           set -o pipefail
           export MSYS2_ARG_CONV_EXCL="res://"
-          GODOT=$(GODOT_VERSION=4.7.2 bash toolkit/.claude/scripts/godot-bin.sh)
+          . ./.toolkit.env
+          GODOT=$(GODOT_VERSION=$GODOT_FULL bash toolkit/.claude/scripts/godot-bin.sh)
           echo "Godot: $GODOT"
           "$GODOT" --headless --path . -s -d --remote-debug tcp://127.0.0.1:0 \
             res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests --ignoreHeadlessMode | tail -20

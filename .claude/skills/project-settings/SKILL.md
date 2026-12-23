@@ -212,7 +212,7 @@ qa:
 
 engine:
   name: Godot               (project.yaml, locked)
-  version: 4.7              (project.yaml, locked)
+  version: 4.8              (project.yaml, locked)
 
 testing:
   strict:

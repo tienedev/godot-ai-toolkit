@@ -40,7 +40,7 @@
 Before you start, make sure you have:
 
 - **Claude Code** installed and working
-- **Godot 4** (4.7 is the pinned default) -- on `PATH`, or its path set by `/setup-engine`
+- **Godot 4** (4.8 is the pinned default) -- on `PATH`, or its path set by `/setup-engine`
 - **Git** with Git Bash (Windows) or standard terminal (Mac/Linux)
 - **jq** (optional but recommended -- hooks fall back to `grep` if missing)
 - **Python 3** (required -- every skill and hook reads `project.yaml` through it; without it every setting silently falls back to its default)
@@ -154,7 +154,7 @@ production/           # Sprint plans, milestones, releases
 
 The main path starts with a playable prototype, not design documents:
 
-1. `/setup-engine` -- pins Godot (4.7 by default) and the language
+1. `/setup-engine` -- pins Godot (4.8 by default) and the language
 2. `/prototype` (or just say "make me a game") -- a few quick questions, then the
    one-page `design/game-brief.md` and a throwaway Godot prototype in
    `prototypes/<name>/`, parse-checked, run through the `godot` MCP server and
@@ -271,12 +271,12 @@ Validates structure and completeness before you proceed.
 Or with a specific version:
 
 ```
-/setup-engine godot 4.7
+/setup-engine godot 4.8
 ```
 
 **What /setup-engine does:**
 
-- Pins the Godot version (4.7 by default) and asks the language (GDScript, C#,
+- Pins the Godot version (4.8 by default) and asks the language (GDScript, C#,
   optional GDExtension)
 - Writes engine, language, specialists, naming conventions, and performance
   budgets to `project.yaml` (the source of truth) and mirrors them to

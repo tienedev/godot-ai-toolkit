@@ -2509,7 +2509,7 @@ platform:
 
 engine:
   name: "Godot"              # always Godot — set by /setup-engine
-  version: "4.7"
+  version: "4.8"
   language: "GDScript"       # GDScript | C# | GDExtension
   rendering: "Forward+"
   physics: "Jolt"

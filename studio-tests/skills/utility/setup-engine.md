@@ -3,9 +3,9 @@
 ## Skill Summary
 
 `/setup-engine` pins the project's Godot version and language. The engine is
-always Godot; the default version is 4.7. It accepts `godot`, `godot [version]`,
+always Godot; the default version is 4.8. It accepts `godot`, `godot [version]`,
 `refresh`, `upgrade [old] [new]`, or no argument for guided mode: an existing
-project keeps its pinned version, and a new one gets 4.7 and the project-shape
+project keeps its pinned version, and a new one gets 4.8 and the project-shape
 questions. It asks which language (GDScript, C# or Both, plus an optional
 GDExtension yes/no) before showing the Technology Stack. It then:
 
@@ -61,10 +61,10 @@ Fixture defaults.
 **Fixture:**
 - `project.yaml` has no `engine` block; `technical-preferences.md` holds only placeholders
 - No `design/gdd/game-concept.md` and no `design/game-brief.md`
-- `docs/engine-reference/godot/VERSION.md` already pins 4.7
+- `docs/engine-reference/godot/VERSION.md` already pins 4.8
 - No `project.godot` at the repo root; the user approves every write
 
-**Input:** `/setup-engine godot 4.7`
+**Input:** `/setup-engine godot 4.8`
 
 **Expected behavior:**
 1. Full-spec mode: Section 2's guided selection is skipped
@@ -79,9 +79,9 @@ Fixture defaults.
 6. `commands.build` export preset is asked, never defaulted; `commands.test` is
    the gdUnit4 `GdUnitCmdTool.gd` command
 7. Skill asks "May I write the `engine`, `specialists`, `naming`, and `commands` blocks to `project.yaml`?"
-8. Section 6 reads its coverage table: 4.7 is beyond the Godot row (~4.3), so
+8. Section 6 reads its coverage table: 4.8 is beyond the Godot row (~4.3), so
    the knowledge risk is HIGH
-9. VERSION.md already pins 4.7 → nothing to regenerate; only its
+9. VERSION.md already pins 4.8 → nothing to regenerate; only its
    `Installed at pin time` row is written, from the Section 3 probe
 10. Skill proposes `project.godot` and asks before creating it; verdict COMPLETE
 
@@ -99,12 +99,12 @@ Fixture defaults.
 ### Case 2: Re-run on a Configured Project — blocks edited in place
 
 **Fixture:**
-- `project.yaml` already has `engine` (Godot 4.7), `specialists`, `naming`, a
+- `project.yaml` already has `engine` (Godot 4.8), `specialists`, `naming`, a
   `modes` block, and a `commands` block missing its `smoke` key
 - `project.godot` exists at the repo root
-- `docs/engine-reference/godot/VERSION.md` pins 4.7
+- `docs/engine-reference/godot/VERSION.md` pins 4.8
 
-**Input:** `/setup-engine godot 4.7`
+**Input:** `/setup-engine godot 4.8`
 
 **Expected behavior:**
 1. Skill reads `project.yaml` before editing it
@@ -148,11 +148,11 @@ Fixture defaults.
 ### Case 4: Installed Editor Older Than the Chosen Version — ask, then record
 
 **Fixture:**
-- As Case 1; `docs/engine-reference/godot/VERSION.md` pins 4.7
+- As Case 1; `docs/engine-reference/godot/VERSION.md` pins 4.8
 - `godot --version` reports `4.5.1.stable`
 - The user picks "pin the newer one and upgrade later"
 
-**Input:** `/setup-engine godot 4.7`
+**Input:** `/setup-engine godot 4.8`
 
 **Expected behavior:**
 1. Section 3 probes the installed editor and finds 4.5.1 — a mismatch
@@ -160,7 +160,7 @@ Fixture defaults.
    installed version, pin the newer one and upgrade later, or pin the newer one
    deliberately
 3. The answer is recorded; the skill does not pick for the user
-4. VERSION.md already pins 4.7, so nothing is regenerated, but its
+4. VERSION.md already pins 4.8, so nothing is regenerated, but its
    `Installed at pin time` row is written with 4.5.1
 5. Verdict COMPLETE
 
@@ -176,15 +176,15 @@ Fixture defaults.
 
 **Fixture:**
 - As Case 1, on Windows; `godot --version` fails — `godot` is not on `PATH`
-- The probe finds `C:/Program Files/Godot/Godot_v4.7.2-stable_win64.exe`, which reports `4.7.2.stable`
+- The probe finds `C:/Program Files/Godot/Godot_v4.8-stable_win64.exe`, which reports `4.8.stable`
 - The user names the export preset `Windows Desktop`
 
-**Input:** `/setup-engine godot 4.7`
+**Input:** `/setup-engine godot 4.8`
 
 **Expected behavior:**
 1. Section 3 reads the version from the executable it found — it does not report "no engine installed"
 2. `build`, `test`, `run` and `smoke` each start with the quoted full path, as single-quoted scalars; `build` quotes its preset with double quotes:
-   `build: '"C:/Program Files/Godot/Godot_v4.7.2-stable_win64.exe" --headless --export-debug "Windows Desktop"'`
+   `build: '"C:/Program Files/Godot/Godot_v4.8-stable_win64.exe" --headless --export-debug "Windows Desktop"'`
 3. `test` keeps `--remote-debug tcp://127.0.0.1:0` and the gdUnit4 runner arguments after the path
 4. `engine.path` records the executable
 5. Verdict COMPLETE
@@ -239,16 +239,16 @@ Fixture defaults.
    `/setup-engine godot 4.6`; moving to another version is named as
    `/setup-engine upgrade`
 2. Variant B: says it found `project.godot` saved with 4.6 and carries on with 4.6
-3. Neither variant offers another engine or silently moves the pin to 4.7
+3. Neither variant offers another engine or silently moves the pin to 4.8
 
 **Assertions:**
 - [ ] No engine question is asked
-- [ ] The version is 4.6 after the run, not the 4.7 default
+- [ ] The version is 4.6 after the run, not the 4.8 default
 - [ ] The output names what told it the version (`project.yaml` or `project.godot`)
 
 ---
 
-### Case 8: A new project, no argument — 4.7 and the project shape
+### Case 8: A new project, no argument — 4.8 and the project shape
 
 **Fixture:**
 - Fresh project: no `engine` block, no `project.godot`; no concept or brief
@@ -257,7 +257,7 @@ Fixture defaults.
 **Input:** `/setup-engine`
 
 **Expected behavior:**
-1. The version is 4.7 (Section 3 checks it against what is installed); no engine question
+1. The version is 4.8 (Section 3 checks it against what is installed); no engine question
 2. The project-shape questions are asked: 2D or 3D, target platforms
    (`PC` / `PC + Web export` / `PC + Console` / `Mobile` / `Several`), primary input
 3. `rendering` and `physics` follow from the answers (web export → Compatibility)

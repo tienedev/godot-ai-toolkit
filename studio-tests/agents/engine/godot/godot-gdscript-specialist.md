@@ -72,7 +72,7 @@ No gate IDs assigned.
 - [ ] Redirects GDExtension requests to godot-gdextension-specialist
 - [ ] Returns structured GDScript output with full static typing
 - [ ] Uses Godot 4 API only — no deprecated Godot 3 patterns (yield, connect with strings, etc.)
-- [ ] Flags features from 4.4 onward (4.4 just before the cutoff; 4.5, 4.6, 4.7 after it) and marks them as requiring doc verification
+- [ ] Flags features from 4.4 onward (4.4 just before the cutoff; 4.5, 4.6, 4.7, 4.8 after it) and marks them as requiring doc verification
 - [ ] Asks "May I write this to [filepath]?" naming the file before writing
 
 ---
