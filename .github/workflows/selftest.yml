@@ -40,6 +40,8 @@ jobs:
           cp toolkit-src/setup/template/setup.sh toolkit-src/setup/template/.toolkit.env game/
           mkdir game/toolkit
           git -C toolkit-src archive HEAD | tar -x -C game/toolkit
+          echo '{"mcpServers": {"example": {"type": "http", "url": "https://example.com/mcp"}}}' > game-mcp.json
+          mkdir -p game/.claude && mv game-mcp.json game/.claude/mcp-servers.json
           cd game && git init -q && git config user.email ci@example.com && git config user.name ci
 
       - name: bash setup.sh
@@ -53,7 +55,8 @@ jobs:
           test -f .claude/skills/start/SKILL.md
           test -f .claude/agents/godot-specialist.md
           test -f .claude/settings.json
-          left=$(git status --porcelain -uall .claude | grep -v technical-preferences.md || true)
+          grep -q '"example"' .mcp.json && grep -q '"godot"' .mcp.json
+          left=$(git status --porcelain -uall .claude | grep -v -e technical-preferences.md -e mcp-servers.json || true)
           [ -z "$left" ] || { echo "toolkit files visible to git:"; echo "$left"; exit 1; }
 
       - name: gdUnit4 tests run

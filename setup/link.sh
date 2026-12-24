@@ -13,7 +13,10 @@
 #                           Developer Mode there). TOOLKIT_LINK_MODE=copy|symlink
 #                           overrides.
 #   .mcp.json               the godot MCP server, with this machine's Godot path
-#                           and the right npx call (Windows needs `cmd /c npx`).
+#                           and the right npx call (Windows needs `cmd /c npx`),
+#                           plus the servers the game lists in
+#                           .claude/mcp-servers.json (committed, same format as
+#                           .mcp.json: {"mcpServers": {...}}).
 #   .claude/.toolkit-managed  the list of what this script owns, so a refresh
 #                           removes what the toolkit dropped and never touches
 #                           the game's own files.
@@ -41,6 +44,8 @@ ROOT_LINKS="docs/engine-reference"
 COPY_ONCE=".claude/docs/technical-preferences.md project.yaml"
 MANIFEST=".claude/.toolkit-managed"
 MCP_VERSION="0.1.1"   # @coding-solo/godot-mcp, pinned: bump after reading its changelog
+GAME_MCP=".claude/mcp-servers.json"
+PYBIN=python3; "$PYBIN" --version >/dev/null 2>&1 || PYBIN=python
 
 OVERRIDES=".claude/toolkit-overrides"
 is_override() { [ -f "$OVERRIDES" ] && grep -qxF "$1" "$OVERRIDES"; }
@@ -93,6 +98,19 @@ if [ $CHECK = 1 ]; then
 $(entries)
 EOF
   [ -f .mcp.json ] || { echo "missing: .mcp.json"; problems=$((problems + 1)); }
+  if [ -f .mcp.json ] && [ -f "$GAME_MCP" ]; then
+    stale=$(GAME_MCP="$GAME_MCP" "$PYBIN" - <<'PY'
+import json, os
+try:
+    want = json.load(open(os.environ["GAME_MCP"], encoding="utf-8"))["mcpServers"]
+    have = json.load(open(".mcp.json", encoding="utf-8")).get("mcpServers", {})
+    print(" ".join(n for n, s in want.items() if n != "godot" and have.get(n) != s))
+except (ValueError, KeyError, AttributeError, TypeError):
+    print("unreadable")
+PY
+)
+    [ -z "$stale" ] || { echo "mcp servers of $GAME_MCP not in .mcp.json: $stale"; problems=$((problems + 1)); }
+  fi
   for f in $COPY_ONCE; do [ -e "$TK/$f" ] && [ ! -e "$f" ] && { echo "missing: $f"; problems=$((problems + 1)); }; done
   printf 'toolkit\t%s\nmode\t%s\nown\t%s (game files that shadow the toolkit)\nproblems\t%s\n' "$TK" "$MODE" "$own" "$problems"
   [ $problems = 0 ] || { echo "fix: bash setup.sh"; exit 1; }
@@ -141,9 +159,8 @@ else
   GODOT_BIN=$(bash "$TK/.claude/scripts/godot-bin.sh" 2>/dev/null)
   [ -n "$GODOT_BIN" ] || echo "note: Godot not found; .mcp.json has no GODOT_PATH (run setup.sh)" >&2
   [ $OS = windows ] && [ -n "$GODOT_BIN" ] && GODOT_BIN=$(cygpath -w "$GODOT_BIN")
-  PYBIN=python3; "$PYBIN" --version >/dev/null 2>&1 || PYBIN=python
-  GODOT_BIN="$GODOT_BIN" OS="$OS" MCP_VERSION="$MCP_VERSION" "$PYBIN" - <<'PY'
-import json, os
+  GODOT_BIN="$GODOT_BIN" OS="$OS" MCP_VERSION="$MCP_VERSION" GAME_MCP="$GAME_MCP" "$PYBIN" - <<'PY'
+import json, os, sys
 pkg = "@coding-solo/godot-mcp@" + os.environ["MCP_VERSION"]
 if os.environ["OS"] == "windows":
     server = {"command": "cmd", "args": ["/c", "npx", "-y", pkg]}
@@ -151,8 +168,17 @@ else:
     server = {"command": "npx", "args": ["-y", pkg]}
 if os.environ.get("GODOT_BIN"):
     server["env"] = {"GODOT_PATH": os.environ["GODOT_BIN"]}
+servers = {"godot": server}
+extra = os.environ["GAME_MCP"]
+if os.path.isfile(extra):
+    try:
+        added = dict(json.load(open(extra, encoding="utf-8"))["mcpServers"])
+        added.pop("godot", None)
+        servers.update(added)
+    except (ValueError, KeyError, TypeError) as e:
+        print(f"note: {extra} ignored, it needs {{\"mcpServers\": {{...}}}} ({e})", file=sys.stderr)
 with open(".mcp.json", "w") as f:
-    json.dump({"mcpServers": {"godot": server}}, f, indent=2)
+    json.dump({"mcpServers": servers}, f, indent=2)
     f.write("\n")
 PY
   new_manifest="$new_manifest.mcp.json
