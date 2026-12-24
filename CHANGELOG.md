@@ -1,5 +1,12 @@
 # Changelog
 
+## Non publié
+
+- `setup/link.sh` : un jeu peut déclarer ses propres serveurs MCP dans
+  `.claude/mcp-servers.json` (commité, même format que `.mcp.json`) ; ils sont ajoutés au
+  `.mcp.json` généré à côté de `godot`. `setup.sh --doctor` signale un serveur déclaré qui
+  n'y est pas encore.
+
 ## 0.4.1 — 2026-12-19
 
 - Force push : les règles `deny` de `.claude/settings.json` refusaient tout force push,

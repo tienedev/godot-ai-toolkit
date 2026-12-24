@@ -30,7 +30,8 @@ bash setup.sh
 2. met les fichiers Claude Code du toolkit dans le jeu (`setup/link.sh`) : liens
    symboliques sur macOS/Linux, copies sur Windows. Ils ne sont **jamais commités**
    (exclus localement via `.git/info/exclude`) et sont régénérés à chaque `setup.sh` ;
-3. écrit `.mcp.json` pour cette machine (chemin de Godot, `cmd /c npx` sous Windows) ;
+3. écrit `.mcp.json` pour cette machine (chemin de Godot, `cmd /c npx` sous Windows), avec
+   les serveurs MCP que le jeu liste dans `.claude/mcp-servers.json` (même format, commité) ;
 4. installe gdUnit4, importe le projet Godot, puis affiche ce qui manque.
 
 Le jeu peut ajouter ses propres skills et agents à côté (dossiers réels, commités). Pour
